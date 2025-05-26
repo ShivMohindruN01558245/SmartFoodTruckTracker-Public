@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FEF1E1"
+    tools:context=".MainActivity">
+
+    <!-- MapView as background -->
+    <com.google.android.gms.maps.MapView
+        android:id="@+id/mapView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+
+    <!-- Floating Action Button -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabMyLocation"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end|center_vertical"
+        android:layout_margin="16dp"
+        android:src="@drawable/ic_my_location"
+        app:backgroundTint="#FC350B"
+        app:tint="#FFFFFF"
+        android:contentDescription="My Location" />
+
+    <!-- Manually movable layout starts here -->
+    <LinearLayout
+        android:id="@+id/movablePanel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:orientation="vertical"
+        android:background="@drawable/bottom_sheet_background"
+        android:elevation="12dp">
+
+        <!-- Drag Handle -->
+        <View
+            android:layout_width="40dp"
+            android:layout_height="4dp"
+            android:layout_gravity="center_horizontal"
+            android:background="@drawable/drag_handle"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Search & Filter Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="16dp">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                app:boxBackgroundMode="filled"
+                app:boxBackgroundColor="#FEF1E1"
+                app:boxCornerRadiusTopStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusBottomEnd="12dp"
+                app:boxStrokeWidth="0dp"
+                app:boxStrokeWidthFocused="2dp"
+                app:boxStrokeColor="#FC350B"
+                app:hintTextColor="#FC350B"
+                app:startIconDrawable="@drawable/ic_search"
+                app:startIconTint="#FC350B">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/searchEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="       Search food trucks..."
+                    android:textColor="#333333"
+                    android:textColorHint="#888888"
+                    android:textSize="16sp"
+                    android:background="@android:color/transparent" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnFilter"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginTop="-8dp"
+                android:background="@drawable/filter_button_background"
+                app:icon="@drawable/ic_filter"
+                app:iconTint="#FFFFFF"
+                app:iconGravity="textStart"
+                app:iconPadding="0dp"
+                android:contentDescription="Filter" />
+        </LinearLayout>
+
+        <!-- Filter Chips -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="16dp"
+            android:gravity="center_horizontal">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipOpenNow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Open Now"
+                android:layout_marginEnd="8dp"
+                app:chipBackgroundColor="@color/chip_background_selector"
+                app:chipStrokeColor="#FC350B"
+                app:chipStrokeWidth="1dp"
+                app:chipCornerRadius="20dp"
+                android:textColor="@color/chip_text_selector"
+                app:checkable="true" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipNearby"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Nearby"
+                android:layout_marginEnd="8dp"
+                app:chipBackgroundColor="@color/chip_background_selector"
+                app:chipStrokeColor="#FC350B"
+                app:chipStrokeWidth="1dp"
+                app:chipCornerRadius="20dp"
+                android:textColor="@color/chip_text_selector"
+                app:checkable="true" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipFavorites"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Favorites"
+                app:chipBackgroundColor="@color/chip_background_selector"
+                app:chipStrokeColor="#FC350B"
+                app:chipStrokeWidth="1dp"
+                app:chipCornerRadius="20dp"
+                android:textColor="@color/chip_text_selector"
+                app:chipIcon="@drawable/ic_favorite"
+                app:chipIconTint="@color/chip_text_selector"
+                app:checkable="true" />
+        </LinearLayout>
+
+        <!-- Food Truck RecyclerView -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerViewTrucks"
+            android:layout_width="match_parent"
+            android:layout_height="300dp"
+            android:paddingHorizontal="18dp"
+            android:paddingBottom="16dp"
+            android:clipToPadding="false"
+            tools:itemCount="3"
+            tools:listitem="@layout/item_food_truck" />
+    </LinearLayout>
+</FrameLayout>
