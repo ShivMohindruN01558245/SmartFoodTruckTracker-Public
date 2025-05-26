@@ -6,13 +6,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#FEF1E1"
-    tools:context=".MainActivity">
+    tools:context=".MainPage">
 
-    <!-- MapView as background -->
-    <com.google.android.gms.maps.MapView
-        android:id="@+id/mapView"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent" />
 
 
     <!-- Floating Action Button -->
@@ -27,7 +22,7 @@
         app:tint="#FFFFFF"
         android:contentDescription="My Location" />
 
-    <!-- Manually movable layout starts here -->
+    <!-- Bottom Sheet -->
     <LinearLayout
         android:id="@+id/movablePanel"
         android:layout_width="match_parent"
@@ -42,11 +37,11 @@
             android:layout_width="40dp"
             android:layout_height="4dp"
             android:layout_gravity="center_horizontal"
-            android:background="@drawable/drag_handle"
             android:layout_marginTop="12dp"
-            android:layout_marginBottom="16dp" />
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/drag_handle" />
 
-        <!-- Search & Filter Row -->
+        <!-- Search & Filter -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -83,7 +78,6 @@
                     android:background="@android:color/transparent" />
             </com.google.android.material.textfield.TextInputLayout>
 
-
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnFilter"
                 android:layout_width="48dp"
@@ -116,8 +110,8 @@
                 app:chipStrokeColor="#FC350B"
                 app:chipStrokeWidth="1dp"
                 app:chipCornerRadius="20dp"
-                android:textColor="@color/chip_text_selector"
-                app:checkable="true" />
+                android:checkable="true"
+                android:textColor="@color/chip_text_selector" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipNearby"
@@ -129,8 +123,8 @@
                 app:chipStrokeColor="#FC350B"
                 app:chipStrokeWidth="1dp"
                 app:chipCornerRadius="20dp"
-                android:textColor="@color/chip_text_selector"
-                app:checkable="true" />
+                android:checkable="true"
+                android:textColor="@color/chip_text_selector" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipFavorites"
@@ -141,10 +135,10 @@
                 app:chipStrokeColor="#FC350B"
                 app:chipStrokeWidth="1dp"
                 app:chipCornerRadius="20dp"
-                android:textColor="@color/chip_text_selector"
+                android:checkable="true"
                 app:chipIcon="@drawable/ic_favorite"
                 app:chipIconTint="@color/chip_text_selector"
-                app:checkable="true" />
+                android:textColor="@color/chip_text_selector" />
         </LinearLayout>
 
         <!-- Food Truck RecyclerView -->
