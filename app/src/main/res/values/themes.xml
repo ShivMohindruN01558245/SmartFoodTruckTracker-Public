@@ -22,4 +22,13 @@
     <style name="Theme.SmartFoodTruckTracker.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
 
     <style name="Theme.SmartFoodTruckTracker.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
+
+    <!-- Splash Screen Theme -->
+    <style name="SplashTheme" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowBackground">#FAF5EE</item>
+        <item name="android:statusBarColor">#FAF5EE</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">#FAF5EE</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
 </resources>

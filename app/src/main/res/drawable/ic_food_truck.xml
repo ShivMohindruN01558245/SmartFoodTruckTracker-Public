@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Food truck body -->
+    <path
+        android:fillColor="#FAF5EE"
+        android:pathData="M3,10h12v6H3z" />
+
+    <!-- Food truck cab -->
+    <path
+        android:fillColor="#FAF5EE"
+        android:pathData="M15,12h4v4h-4z" />
+
+    <!-- Wheels -->
+    <path
+        android:fillColor="#FAF5EE"
+        android:pathData="M6,18m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0" />
+    <path
+        android:fillColor="#FAF5EE"
+        android:pathData="M16,18m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0" />
+
+    <!-- Service window -->
+    <path
+        android:fillColor="#1D503A"
+        android:pathData="M5,12h6v2H5z" />
+
+    <!-- Food icons -->
+    <path
+        android:fillColor="#FF6B35"
+        android:pathData="M7,8m-1,0a1,1 0,1 1,2 0a1,1 0,1 1,-2 0" />
+    <path
+        android:fillColor="#FFD23F"
+        android:pathData="M9,8m-1,0a1,1 0,1 1,2 0a1,1 0,1 1,-2 0" />
+    <path
+        android:fillColor="#FF6B35"
+        android:pathData="M11,8m-1,0a1,1 0,1 1,2 0a1,1 0,1 1,-2 0" />
+
+</vector>
