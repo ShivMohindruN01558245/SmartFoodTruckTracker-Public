@@ -1,10 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FAF5EE"
+    android:background="#00B5B9"
     android:gravity="center">
 
-    <!-- Main container for centered content -->
+    <!-- Centered content -->
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -12,35 +13,23 @@
         android:orientation="vertical"
         android:gravity="center_horizontal">
 
-        <!-- Food truck icon container -->
-        <RelativeLayout
-            android:layout_width="120dp"
-            android:layout_height="120dp"
-            android:layout_marginBottom="24dp">
-
-            <!-- Circular background for icon -->
-            <View
-                android:layout_width="120dp"
-                android:layout_height="120dp"
-                android:background="@drawable/circle_background" />
-
-            <!-- Food truck icon (on top) -->
-            <ImageView
-                android:layout_width="117dp"
-                android:layout_height="117dp"
-                android:layout_centerInParent="true"
-                android:contentDescription="@string/food_truck_icon_description"
-                android:src="@drawable/truck_logo_translusive" />
-        </RelativeLayout>
+        <!-- Just the icon, larger and no white box -->
+        <ImageView
+            android:layout_width="165dp"
+            android:layout_height="174dp"
+            android:layout_marginBottom="24dp"
+            android:contentDescription="@string/food_truck_icon_description"
+            android:elevation="8dp"
+            android:src="@drawable/app_logo" />
 
         <!-- App title -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="FoodTruck Tracker"
-            android:textSize="28sp"
+            android:textSize="32sp"
             android:textStyle="bold"
-            android:textColor="#1D503A"
+            android:textColor="#FFFFFF"
             android:layout_marginBottom="8dp"
             android:fontFamily="sans-serif-medium" />
 
@@ -49,8 +38,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Find your favorite food trucks nearby"
-            android:textSize="16sp"
-            android:textColor="#1D503A"
+            android:textSize="18sp"
+            android:textColor="#FFFFFF"
             android:alpha="0.8"
             android:fontFamily="sans-serif" />
     </LinearLayout>
@@ -68,7 +57,7 @@
         <ProgressBar
             android:layout_width="32dp"
             android:layout_height="32dp"
-            android:indeterminateTint="#1D503A"
+            android:indeterminateTint="#FFFFFF"
             android:layout_marginBottom="16dp" />
 
         <TextView
@@ -76,8 +65,7 @@
             android:layout_height="wrap_content"
             android:text="Loading..."
             android:textSize="14sp"
-            android:textColor="#1D503A"
+            android:textColor="#FFFFFF"
             android:alpha="0.6" />
     </LinearLayout>
-
 </RelativeLayout>
