@@ -2,6 +2,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Required permissions -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -13,7 +19,12 @@
         android:theme="@style/Theme.SmartFoodTruckTracker"
         tools:targetApi="31">
 
-        <!-- Splash Activity - This is now the launcher activity -->
+        <!-- Google Maps API Key - MUST be here, not inside an activity -->
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="AIzaSyDcplQRBx_NM_VPS65CwcUClC5cuhZmq64" />
+
+        <!-- Splash Activity - This is the launcher activity -->
         <activity
             android:name=".SplashActivity"
             android:theme="@style/SplashTheme"
@@ -24,19 +35,19 @@
             </intent-filter>
         </activity>
 
-        <!-- Main Activity - Removed launcher intent filter -->
+        <!-- Main Page Activity -->
+        <activity
+            android:name=".MainPage"
+            android:exported="false"
+            android:theme="@style/Theme.SmartFoodTruckTracker.NoActionBar" />
+
+        <!-- MainActivity (if you still need it) -->
         <activity
             android:name=".MainActivity"
             android:exported="false"
             android:label="@string/app_name"
-            android:theme="@style/Theme.SmartFoodTruckTracker.NoActionBar">
+            android:theme="@style/Theme.SmartFoodTruckTracker.NoActionBar" />
 
-            <!-- Google Maps API Key -->
-            <meta-data
-                android:name="com.google.android.geo.API_KEY"
-                android:value="AIzaSyDcplQRBx_NM_VPS65CwcUClC5cuhZmq64" />
-
-        </activity>
     </application>
 
 </manifest>
