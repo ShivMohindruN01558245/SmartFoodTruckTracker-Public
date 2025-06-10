@@ -11,10 +11,13 @@ import android.animation.ValueAnimator;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
+import android.util.DisplayMetrics;
 import android.view.View;
 import android.view.WindowManager;
 import android.view.animation.AccelerateDecelerateInterpolator;
+import android.view.animation.AccelerateInterpolator;
 import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
 import android.view.animation.OvershootInterpolator;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -26,10 +29,15 @@ import java.util.List;
 
 public class SplashActivity extends AppCompatActivity {
 
-    private static final int SPLASH_DURATION = 3000; // 3 seconds
+    private static final int SPLASH_DURATION = 7000; // 7 seconds total
+    private static final int DRIVE_IN_DURATION = 1500; // Time to drive in (1.5 seconds)
+    private static final int IDLE_DURATION = 4000; // Time to stay in middle (4 seconds)
+    private static final int DRIVE_OUT_DURATION = 1500; // Time to drive out (1.5 seconds)
+
     private Handler animationHandler = new Handler();
     private List<ImageView> smokeParticles = new ArrayList<>();
-    private AnimatorSet mainAnimatorSet;
+    private float screenWidth;
+    private boolean isExiting = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,6 +48,11 @@ public class SplashActivity extends AppCompatActivity {
                 WindowManager.LayoutParams.FLAG_FULLSCREEN);
 
         setContentView(R.layout.activity_splash);
+
+        // Get screen width
+        DisplayMetrics displayMetrics = new DisplayMetrics();
+        getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
+        screenWidth = displayMetrics.widthPixels;
 
         // Initialize views
         ImageView truckIcon = findViewById(R.id.truck_icon);
@@ -53,88 +66,149 @@ public class SplashActivity extends AppCompatActivity {
         smokeParticles.add(findViewById(R.id.smoke3));
         smokeParticles.add(findViewById(R.id.smoke4));
 
-        // Create main animation set that will run for the entire splash duration
-        mainAnimatorSet = new AnimatorSet();
+        // Start the truck drive animation sequence
+        startTruckDriveSequence(truckIcon);
 
-        // Start all animations
-        startTruckAnimation(truckIcon);
-        startSmokeAnimation();
+        // Start text animations
         startTextAnimations(appTitle, subtitle, loadingText);
-
-        // Set the total duration for the main animation
-        mainAnimatorSet.setDuration(SPLASH_DURATION);
-
-        // Navigate to main activity after splash duration
-        new Handler().postDelayed(new Runnable() {
-            @Override
-            public void run() {
-                Intent intent = new Intent(SplashActivity.this, MainPage.class);
-                startActivity(intent);
-                // Add transition animation
-                overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
-                finish();
-            }
-        }, SPLASH_DURATION);
     }
 
-    private void startTruckAnimation(ImageView truckIcon) {
-        // Initial scale animation - truck enters the scene
-        truckIcon.setScaleX(0.3f);
-        truckIcon.setScaleY(0.3f);
-        ObjectAnimator scaleInX = ObjectAnimator.ofFloat(truckIcon, "scaleX", 0.3f, 1f);
-        ObjectAnimator scaleInY = ObjectAnimator.ofFloat(truckIcon, "scaleY", 0.3f, 1f);
-        scaleInX.setDuration(800);
-        scaleInY.setDuration(800);
-        scaleInX.setInterpolator(new OvershootInterpolator());
-        scaleInY.setInterpolator(new OvershootInterpolator());
+    private void startTruckDriveSequence(final ImageView truckIcon) {
+        // Position truck off-screen to the left (further away for longer travel)
+        truckIcon.setTranslationX(-screenWidth * 0.6f);
 
-        // Continuous bouncing animation for the entire duration
-        ObjectAnimator bounceY = ObjectAnimator.ofFloat(truckIcon, "translationY", 0f, -8f, 0f);
-        bounceY.setDuration(1000);
-        bounceY.setRepeatCount(ValueAnimator.INFINITE);
+        // Add slight tilt during movement
+        truckIcon.setRotation(-2f); // Slight forward tilt while driving
+
+        // Phase 1: Drive in from left (0-1500ms)
+        ObjectAnimator driveIn = ObjectAnimator.ofFloat(truckIcon, "translationX",
+                -screenWidth * 0.6f, 0f);
+        driveIn.setDuration(DRIVE_IN_DURATION);
+        driveIn.setInterpolator(new DecelerateInterpolator(1.5f)); // Smooth deceleration
+
+        // Rotation animation - straighten up as truck stops
+        ObjectAnimator rotateIn = ObjectAnimator.ofFloat(truckIcon, "rotation", -2f, 0f);
+        rotateIn.setDuration(DRIVE_IN_DURATION);
+        rotateIn.setInterpolator(new DecelerateInterpolator());
+
+        // Start smoke during drive in
+        driveIn.addListener(new AnimatorListenerAdapter() {
+            @Override
+            public void onAnimationStart(Animator animation) {
+                startSmokeAnimation();
+            }
+        });
+
+        // Phase 2: Idle in center with animations
+        driveIn.addListener(new AnimatorListenerAdapter() {
+            @Override
+            public void onAnimationEnd(Animator animation) {
+                startIdleAnimations(truckIcon);
+
+                // Schedule drive out
+                animationHandler.postDelayed(new Runnable() {
+                    @Override
+                    public void run() {
+                        startDriveOut(truckIcon);
+                    }
+                }, IDLE_DURATION);
+            }
+        });
+
+        // Start both animations
+        driveIn.start();
+        rotateIn.start();
+    }
+
+    private void startIdleAnimations(ImageView truckIcon) {
+        // Gentle bouncing animation while idling
+        ObjectAnimator bounceY = ObjectAnimator.ofFloat(truckIcon, "translationY", 0f, -4f, 0f);
+        bounceY.setDuration(800);
+        bounceY.setRepeatCount(5); // Will bounce about 5 times during 4 second idle
         bounceY.setRepeatMode(ValueAnimator.REVERSE);
         bounceY.setInterpolator(new AccelerateDecelerateInterpolator());
-        bounceY.setStartDelay(800); // Start after scale in
 
-        // Slight rotation to simulate engine vibration
-        ObjectAnimator rotation = ObjectAnimator.ofFloat(truckIcon, "rotation", -0.5f, 0.5f);
-        rotation.setDuration(150);
-        rotation.setRepeatCount(ValueAnimator.INFINITE);
-        rotation.setRepeatMode(ValueAnimator.REVERSE);
-        rotation.setStartDelay(800); // Start after scale in
+        // Very subtle engine vibration (rotation)
+        ObjectAnimator vibration = ObjectAnimator.ofFloat(truckIcon, "rotation", -0.2f, 0.2f);
+        vibration.setDuration(120);
+        vibration.setRepeatCount(ValueAnimator.INFINITE);
+        vibration.setRepeatMode(ValueAnimator.REVERSE);
 
-        // Horizontal movement - truck moving slightly forward and back
-        ObjectAnimator moveX = ObjectAnimator.ofFloat(truckIcon, "translationX", 0f, 5f, 0f);
-        moveX.setDuration(2000);
-        moveX.setRepeatCount(ValueAnimator.INFINITE);
-        moveX.setRepeatMode(ValueAnimator.REVERSE);
-        moveX.setStartDelay(800);
+        // Slight forward/back movement while idling (like engine running)
+        ObjectAnimator idleMove = ObjectAnimator.ofFloat(truckIcon, "translationX", 0f, 2f, 0f);
+        idleMove.setDuration(500);
+        idleMove.setRepeatCount(8); // More repetitions for 4 second idle
+        idleMove.setRepeatMode(ValueAnimator.REVERSE);
 
-        // Start all truck animations
-        scaleInX.start();
-        scaleInY.start();
+        // Start all idle animations
         bounceY.start();
-        rotation.start();
-        moveX.start();
+        vibration.start();
+        idleMove.start();
+
+        // Store vibration animator to stop it later
+        truckIcon.setTag(vibration);
+    }
+
+    private void startDriveOut(final ImageView truckIcon) {
+        isExiting = true;
+
+        // Stop idle animations
+        ObjectAnimator vibration = (ObjectAnimator) truckIcon.getTag();
+        if (vibration != null) {
+            vibration.cancel();
+        }
+
+        // Reset rotation for drive out
+        truckIcon.animate().rotation(0f).setDuration(200).withEndAction(new Runnable() {
+            @Override
+            public void run() {
+                // Phase 3: Drive out to the right
+                // Add forward tilt as truck accelerates
+                ObjectAnimator rotateOut = ObjectAnimator.ofFloat(truckIcon, "rotation", 0f, 2f);
+                rotateOut.setDuration(DRIVE_OUT_DURATION);
+                rotateOut.setInterpolator(new AccelerateInterpolator());
+
+                ObjectAnimator driveOut = ObjectAnimator.ofFloat(truckIcon, "translationX",
+                        0f, screenWidth * 0.6f);
+                driveOut.setDuration(DRIVE_OUT_DURATION);
+                driveOut.setInterpolator(new AccelerateInterpolator(1.5f)); // Smooth acceleration
+
+                // Transition to main activity when truck exits
+                driveOut.addListener(new AnimatorListenerAdapter() {
+                    @Override
+                    public void onAnimationEnd(Animator animation) {
+                        Intent intent = new Intent(SplashActivity.this, MainPage.class);
+                        startActivity(intent);
+                        overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
+                        finish();
+                    }
+                });
+
+                // Start both animations
+                driveOut.start();
+                rotateOut.start();
+            }
+        }).start();
     }
 
     private void startSmokeAnimation() {
-        // Continuously emit smoke particles for the entire splash duration
         animationHandler.post(new Runnable() {
             @Override
             public void run() {
-                for (int i = 0; i < smokeParticles.size(); i++) {
-                    final ImageView smoke = smokeParticles.get(i);
-                    animationHandler.postDelayed(new Runnable() {
-                        @Override
-                        public void run() {
-                            animateSmokeParticle(smoke);
-                        }
-                    }, i * 300); // Stagger the animations
-                }
+                if (!isExiting) {
+                    for (int i = 0; i < smokeParticles.size(); i++) {
+                        final ImageView smoke = smokeParticles.get(i);
+                        animationHandler.postDelayed(new Runnable() {
+                            @Override
+                            public void run() {
+                                animateSmokeParticle(smoke);
+                            }
+                        }, i * 250); // Slightly more spacing between particles
+                    }
 
-                // Repeat the smoke animation every 1.2 seconds
-                animationHandler.postDelayed(this, 1200);
+                    // Continue smoke animation
+                    animationHandler.postDelayed(this, 1000);
+                }
             }
         });
     }
@@ -147,32 +221,33 @@ public class SplashActivity extends AppCompatActivity {
         smoke.setScaleY(0.3f);
         smoke.setAlpha(0f);
 
-        // Fade in quickly
-        ObjectAnimator fadeIn = ObjectAnimator.ofFloat(smoke, "alpha", 0f, 0.7f);
+        // Smoke animation - slower and more realistic
+        ObjectAnimator fadeIn = ObjectAnimator.ofFloat(smoke, "alpha", 0f, 0.5f);
         fadeIn.setDuration(200);
 
-        // Move left and up with some randomness
-        float randomX = -80f - (float)(Math.random() * 40); // Random between -80 and -120
-        float randomY = -20f - (float)(Math.random() * 20); // Random between -20 and -40
+        // Move left and up with more variation
+        float randomX = -70f - (float)(Math.random() * 40);
+        float randomY = -20f - (float)(Math.random() * 20);
 
         ObjectAnimator moveX = ObjectAnimator.ofFloat(smoke, "translationX", 0f, randomX);
-        moveX.setDuration(1500);
-        moveX.setInterpolator(new DecelerateInterpolator());
+        moveX.setDuration(1400);
+        moveX.setInterpolator(new LinearInterpolator());
 
         ObjectAnimator moveY = ObjectAnimator.ofFloat(smoke, "translationY", 0f, randomY);
-        moveY.setDuration(1500);
+        moveY.setDuration(1400);
+        moveY.setInterpolator(new DecelerateInterpolator());
 
-        // Scale up as it moves
-        ObjectAnimator scaleX = ObjectAnimator.ofFloat(smoke, "scaleX", 0.3f, 1.8f);
-        scaleX.setDuration(1500);
+        // Scale up more gradually
+        ObjectAnimator scaleX = ObjectAnimator.ofFloat(smoke, "scaleX", 0.3f, 1.6f);
+        scaleX.setDuration(1400);
 
-        ObjectAnimator scaleY = ObjectAnimator.ofFloat(smoke, "scaleY", 0.3f, 1.8f);
-        scaleY.setDuration(1500);
+        ObjectAnimator scaleY = ObjectAnimator.ofFloat(smoke, "scaleY", 0.3f, 1.6f);
+        scaleY.setDuration(1400);
 
-        // Fade out
-        ObjectAnimator fadeOut = ObjectAnimator.ofFloat(smoke, "alpha", 0.7f, 0f);
+        // Fade out slowly
+        ObjectAnimator fadeOut = ObjectAnimator.ofFloat(smoke, "alpha", 0.5f, 0f);
         fadeOut.setStartDelay(300);
-        fadeOut.setDuration(1200);
+        fadeOut.setDuration(1100);
 
         AnimatorSet smokeAnimation = new AnimatorSet();
         smokeAnimation.playTogether(fadeIn, moveX, moveY, scaleX, scaleY, fadeOut);
@@ -180,48 +255,55 @@ public class SplashActivity extends AppCompatActivity {
     }
 
     private void startTextAnimations(TextView title, TextView subtitle, TextView loadingText) {
-        // Title animation - slide in from top with fade
+        // Title animation - fade in after truck arrives
         title.setAlpha(0f);
-        title.setTranslationY(-50f);
+        title.setTranslationY(-30f);
 
-        ObjectAnimator titleSlide = ObjectAnimator.ofFloat(title, "translationY", -50f, 0f);
+        ObjectAnimator titleSlide = ObjectAnimator.ofFloat(title, "translationY", -30f, 0f);
         ObjectAnimator titleFade = ObjectAnimator.ofFloat(title, "alpha", 0f, 1f);
         titleSlide.setDuration(1000);
         titleFade.setDuration(1000);
-        titleSlide.setStartDelay(500);
-        titleFade.setStartDelay(500);
-        titleSlide.setInterpolator(new OvershootInterpolator());
+        titleSlide.setStartDelay(DRIVE_IN_DURATION + 200); // Start after truck arrives (1700ms)
+        titleFade.setStartDelay(DRIVE_IN_DURATION + 200);
+        titleSlide.setInterpolator(new OvershootInterpolator(1.2f));
 
-        // Add shine effect to title
-        animateTextShine(title, 1500);
-
-        // Subtitle animation - slide in from bottom with fade
+        // Subtitle animation
         subtitle.setAlpha(0f);
-        subtitle.setTranslationY(30f);
+        subtitle.setTranslationY(20f);
 
-        ObjectAnimator subtitleSlide = ObjectAnimator.ofFloat(subtitle, "translationY", 30f, 0f);
+        ObjectAnimator subtitleSlide = ObjectAnimator.ofFloat(subtitle, "translationY", 20f, 0f);
         ObjectAnimator subtitleFade = ObjectAnimator.ofFloat(subtitle, "alpha", 0f, 0.8f);
         subtitleSlide.setDuration(1000);
         subtitleFade.setDuration(1000);
-        subtitleSlide.setStartDelay(800);
-        subtitleFade.setStartDelay(800);
+        subtitleSlide.setStartDelay(DRIVE_IN_DURATION + 500); // 2000ms
+        subtitleFade.setStartDelay(DRIVE_IN_DURATION + 500);
         subtitleSlide.setInterpolator(new DecelerateInterpolator());
 
-        // Loading text animations
+        // Loading text - appears during idle phase
         loadingText.setAlpha(0f);
         ObjectAnimator loadingFadeIn = ObjectAnimator.ofFloat(loadingText, "alpha", 0f, 0.6f);
         loadingFadeIn.setDuration(500);
-        loadingFadeIn.setStartDelay(1200);
+        loadingFadeIn.setStartDelay(DRIVE_IN_DURATION + 800); // 2300ms
 
-        // Pulsing animation for loading text
-        ObjectAnimator loadingPulse = ObjectAnimator.ofFloat(loadingText, "alpha", 0.3f, 0.8f);
+        // Gentle pulsing animation
+        ObjectAnimator loadingPulse = ObjectAnimator.ofFloat(loadingText, "alpha", 0.4f, 0.8f);
         loadingPulse.setDuration(800);
-        loadingPulse.setRepeatCount(ValueAnimator.INFINITE);
+        loadingPulse.setRepeatCount(4); // Pulse more times during longer idle
         loadingPulse.setRepeatMode(ValueAnimator.REVERSE);
-        loadingPulse.setStartDelay(1700);
+        loadingPulse.setStartDelay(DRIVE_IN_DURATION + 1300);
 
-        // Three dots animation for loading text
+        // Animate loading dots
         animateLoadingDots(loadingText);
+
+        // Fade out text just before truck drives away (at 5000ms, 500ms before truck leaves)
+        animationHandler.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                title.animate().alpha(0f).setDuration(500).start();
+                subtitle.animate().alpha(0f).setDuration(500).start();
+                loadingText.animate().alpha(0f).setDuration(500).start();
+            }
+        }, DRIVE_IN_DURATION + IDLE_DURATION - 500); // 5000ms
 
         // Start all text animations
         titleSlide.start();
@@ -232,25 +314,6 @@ public class SplashActivity extends AppCompatActivity {
         loadingPulse.start();
     }
 
-    private void animateTextShine(final TextView textView, long delay) {
-        // Create a subtle shine effect by animating text scale
-        animationHandler.postDelayed(new Runnable() {
-            @Override
-            public void run() {
-                ObjectAnimator scaleX = ObjectAnimator.ofFloat(textView, "scaleX", 1f, 1.05f, 1f);
-                ObjectAnimator scaleY = ObjectAnimator.ofFloat(textView, "scaleY", 1f, 1.05f, 1f);
-                scaleX.setDuration(600);
-                scaleY.setDuration(600);
-                scaleX.setInterpolator(new AccelerateDecelerateInterpolator());
-                scaleY.setInterpolator(new AccelerateDecelerateInterpolator());
-
-                AnimatorSet shineSet = new AnimatorSet();
-                shineSet.playTogether(scaleX, scaleY);
-                shineSet.start();
-            }
-        }, delay);
-    }
-
     private void animateLoadingDots(final TextView loadingText) {
         final String[] loadingStates = {"Loading", "Loading.", "Loading..", "Loading..."};
         final int[] index = {0};
@@ -258,11 +321,13 @@ public class SplashActivity extends AppCompatActivity {
         animationHandler.postDelayed(new Runnable() {
             @Override
             public void run() {
-                loadingText.setText(loadingStates[index[0]]);
-                index[0] = (index[0] + 1) % loadingStates.length;
-                animationHandler.postDelayed(this, 400);
+                if (!isExiting) {
+                    loadingText.setText(loadingStates[index[0]]);
+                    index[0] = (index[0] + 1) % loadingStates.length;
+                    animationHandler.postDelayed(this, 400);
+                }
             }
-        }, 1700); // Start after the loading text fades in
+        }, DRIVE_IN_DURATION + 1300);
     }
 
     @Override
@@ -273,10 +338,6 @@ public class SplashActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        // Clean up animations
-        if (mainAnimatorSet != null && mainAnimatorSet.isRunning()) {
-            mainAnimatorSet.cancel();
-        }
         animationHandler.removeCallbacksAndMessages(null);
     }
 }
