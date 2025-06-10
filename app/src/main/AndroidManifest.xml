@@ -35,6 +35,13 @@
             </intent-filter>
         </activity>
 
+        <!-- Login Activity -->
+        <activity
+            android:name=".LoginActivity"
+            android:exported="false"
+            android:theme="@style/Theme.SmartFoodTruckTracker.NoActionBar" />
+
+
         <!-- Main Page Activity -->
         <activity
             android:name=".MainPage"

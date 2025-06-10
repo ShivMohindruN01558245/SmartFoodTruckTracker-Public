@@ -177,7 +177,7 @@ public class SplashActivity extends AppCompatActivity {
                 driveOut.addListener(new AnimatorListenerAdapter() {
                     @Override
                     public void onAnimationEnd(Animator animation) {
-                        Intent intent = new Intent(SplashActivity.this, MainPage.class);
+                        Intent intent = new Intent(SplashActivity.this, LoginActivity.class);
                         startActivity(intent);
                         overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
                         finish();

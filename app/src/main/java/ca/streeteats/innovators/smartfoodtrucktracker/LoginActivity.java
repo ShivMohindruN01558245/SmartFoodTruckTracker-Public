@@ -24,22 +24,11 @@ public class LoginActivity extends AppCompatActivity {
         loginButton = findViewById(R.id.button_login);
 
         loginButton.setOnClickListener(v -> {
-            String email = emailInput.getText().toString().trim();
-            String password = passwordInput.getText().toString().trim();
-
-            if (email.isEmpty() || password.isEmpty()) {
-                Toast.makeText(this, "Please enter both email and password", Toast.LENGTH_SHORT).show();
-                return;
-            }
-
-            // Dummy role-based login logic for now
-            if (email.equals("owner@example.com")) {
-                startActivity(new Intent(this, OwnerMainActivity.class));
-            } else {
-                startActivity(new Intent(this, CustomerMainActivity.class));
-            }
-
+            Intent intent = new Intent(LoginActivity.this, MainPage.class);
+            startActivity(intent);
             finish();
         });
+
+
     }
 }
