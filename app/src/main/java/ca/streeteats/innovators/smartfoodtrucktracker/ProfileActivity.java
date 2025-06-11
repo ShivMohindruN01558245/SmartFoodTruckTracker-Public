@@ -1,3 +1,6 @@
+/* Full Name: Renz Jubran Abdul Baki, Shiv Mohindru, Arya Ketankumar Patel, Newkarin Rai
+   Student ID: n01556548, n01558245, n01540737, n01558307. Section Number: Group 3 */
+
 package ca.streeteats.innovators.smartfoodtrucktracker;
 
 import android.content.DialogInterface;
@@ -6,6 +9,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
+import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -30,6 +34,7 @@ public class ProfileActivity extends AppCompatActivity {
     private LinearLayout menuPayment;
     private LinearLayout menuRefer;
     private LinearLayout menuPromotions;
+    private LinearLayout menuOrderHistory;
     private LinearLayout menuSettings;
     private LinearLayout menuLogout;
 
@@ -62,6 +67,7 @@ public class ProfileActivity extends AppCompatActivity {
         menuPayment = findViewById(R.id.menu_payment);
         menuRefer = findViewById(R.id.menu_refer);
         menuPromotions = findViewById(R.id.menu_promotions);
+        menuOrderHistory = findViewById(R.id.menu_order_history);
         menuSettings = findViewById(R.id.menu_settings);
         menuLogout = findViewById(R.id.menu_logout);
     }
@@ -70,7 +76,6 @@ public class ProfileActivity extends AppCompatActivity {
         btnBack.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                // Navigate back to MainPage
                 Intent intent = new Intent(ProfileActivity.this, MainPage.class);
                 intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
                 startActivity(intent);
@@ -82,9 +87,6 @@ public class ProfileActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 showToast("Edit Profile");
-                // Navigate to edit profile activity
-                // Intent intent = new Intent(ProfileActivity.this, EditProfileActivity.class);
-                // startActivity(intent);
             }
         });
 
@@ -92,8 +94,6 @@ public class ProfileActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 showToast("Your Favorites");
-                // Intent intent = new Intent(ProfileActivity.this, FavoritesActivity.class);
-                // startActivity(intent);
             }
         });
 
@@ -101,8 +101,6 @@ public class ProfileActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 showToast("Payment Methods");
-                // Intent intent = new Intent(ProfileActivity.this, PaymentActivity.class);
-                // startActivity(intent);
             }
         });
 
@@ -110,8 +108,6 @@ public class ProfileActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 showToast("Tell Your Friend");
-                // Intent intent = new Intent(ProfileActivity.this, ReferralActivity.class);
-                // startActivity(intent);
             }
         });
 
@@ -119,17 +115,22 @@ public class ProfileActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 showToast("Promotions");
-                // Intent intent = new Intent(ProfileActivity.this, PromotionsActivity.class);
-                // startActivity(intent);
+            }
+        });
+
+        menuOrderHistory.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(ProfileActivity.this, OrderHistoryActivity.class);
+                startActivity(intent);
             }
         });
 
         menuSettings.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                showToast("Settings");
-                // Intent intent = new Intent(ProfileActivity.this, SettingsActivity.class);
-                // startActivity(intent);
+                Intent intent = new Intent(ProfileActivity.this, SettingActivity.class);
+                startActivity(intent);
             }
         });
 
@@ -142,8 +143,6 @@ public class ProfileActivity extends AppCompatActivity {
     }
 
     private void loadUserData() {
-        // In a real app, you would load this data from your database/API
-        // For now, we'll use the sample data
         tvProfileAvatar.setText(getUserInitials("Emma Phillips"));
         tvName.setText("Emma Phillips");
         tvSubtitle.setText("Food Enthusiast");
@@ -181,29 +180,17 @@ public class ProfileActivity extends AppCompatActivity {
     }
 
     private void logout() {
-        // Clear user session/preferences
-        // For example:
-        // SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(this);
-        // SharedPreferences.Editor editor = preferences.edit();
-        // editor.clear();
-        // editor.apply();
-
         showToast("Logged out successfully");
-
-        // Navigate to login screen
+        // Navigate to LoginActivity if needed
         // Intent intent = new Intent(this, LoginActivity.class);
         // intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         // startActivity(intent);
         // finish();
     }
 
-    // Data class equivalent for user profile (optional - for better data management)
+    // Optional UserProfile class
     public static class UserProfile {
-        private String name;
-        private String subtitle;
-        private String phone;
-        private String email;
-        private String walletAmount;
+        private String name, subtitle, phone, email, walletAmount;
         private int ordersCount;
 
         public UserProfile(String name, String subtitle, String phone, String email, String walletAmount, int ordersCount) {
@@ -215,23 +202,11 @@ public class ProfileActivity extends AppCompatActivity {
             this.ordersCount = ordersCount;
         }
 
-        // Getters and setters
         public String getName() { return name; }
-        public void setName(String name) { this.name = name; }
-
         public String getSubtitle() { return subtitle; }
-        public void setSubtitle(String subtitle) { this.subtitle = subtitle; }
-
         public String getPhone() { return phone; }
-        public void setPhone(String phone) { this.phone = phone; }
-
         public String getEmail() { return email; }
-        public void setEmail(String email) { this.email = email; }
-
         public String getWalletAmount() { return walletAmount; }
-        public void setWalletAmount(String walletAmount) { this.walletAmount = walletAmount; }
-
         public int getOrdersCount() { return ordersCount; }
-        public void setOrdersCount(int ordersCount) { this.ordersCount = ordersCount; }
     }
 }

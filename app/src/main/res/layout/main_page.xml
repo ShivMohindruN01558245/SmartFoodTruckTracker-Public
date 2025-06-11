@@ -14,7 +14,20 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
-    <!-- Floating Action Button -->
+    <!-- Profile FAB (Left Side - Hamburger Icon) -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabMenu"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start|top"
+        android:layout_marginTop="16dp"
+        android:layout_marginStart="16dp"
+        android:contentDescription="Menu"
+        android:src="@drawable/ic_menu"
+        app:backgroundTint="#FC350B"
+        app:tint="#FFFFFF" />
+
+    <!-- Location FAB (Right Side) -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fabMyLocation"
         android:layout_width="wrap_content"
