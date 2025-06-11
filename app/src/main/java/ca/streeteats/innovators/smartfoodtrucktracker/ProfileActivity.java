@@ -118,12 +118,11 @@ public class ProfileActivity extends AppCompatActivity {
         menuOrderHistory.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                showToast("Order History");
-                // Uncomment when OrderHistoryActivity is ready:
-                // Intent intent = new Intent(ProfileActivity.this, OrderHistoryActivity.class);
-                // startActivity(intent);
+                Intent intent = new Intent(ProfileActivity.this, OrderHistoryActivity.class);
+                startActivity(intent);
             }
         });
+
 
         menuSettings.setOnClickListener(new View.OnClickListener() {
             @Override
