@@ -41,6 +41,12 @@
             android:exported="false"
             android:theme="@style/Theme.SmartFoodTruckTracker.NoActionBar" />
 
+        <!-- Profile Activity -->
+        <activity
+            android:name=".ProfileActivity"
+            android:exported="false"
+            android:theme="@style/Theme.SmartFoodTruckTracker.NoActionBar" />
+
         <!-- MainActivity (if you still need it) -->
         <activity
             android:name=".MainActivity"
