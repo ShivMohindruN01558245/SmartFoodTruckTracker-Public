@@ -11,7 +11,7 @@
         android:id="@+id/tvSettingsTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Settings"
+        android:text="@string/settings"
         android:textSize="30sp"
         android:textStyle="bold"
         app:layout_constraintTop_toTopOf="parent"
@@ -20,12 +20,22 @@
         android:layout_marginTop="32dp"
         android:textColor="@color/primary_green"/>
 
+    <!-- Back to Main Menu Button -->
+    <ImageButton
+        android:id="@+id/btn_back"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:src="@drawable/ic_arrow_back"
+        android:contentDescription="Back"
+        app:tint="@color/primary_green" />
+
     <!-- Lock Screen Orientation -->
     <Switch
         android:id="@+id/switchLockPortrait"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Lock Screen to Portrait"
+        android:text="@string/lock_screen_to_portrait"
         app:layout_constraintTop_toBottomOf="@id/tvSettingsTitle"
         app:layout_constraintStart_toStartOf="parent"
         android:layout_marginTop="32dp"
@@ -39,7 +49,7 @@
         android:id="@+id/switchNotifications"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Enable Notifications"
+        android:text="@string/enable_notifications"
         app:layout_constraintTop_toBottomOf="@id/switchLockPortrait"
         app:layout_constraintStart_toStartOf="parent"
         android:layout_marginTop="16dp"
@@ -53,7 +63,7 @@
         android:id="@+id/tvTheme"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Select Theme"
+        android:text="@string/select_theme"
         android:textSize="24sp"
         app:layout_constraintTop_toBottomOf="@id/switchNotifications"
         app:layout_constraintStart_toStartOf="parent"
@@ -67,7 +77,7 @@
         android:id="@+id/tvFontSize"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Adjust Font Size"
+        android:text="@string/adjust_font_size"
         android:textSize="24sp"
         app:layout_constraintTop_toBottomOf="@id/tvTheme"
         app:layout_constraintStart_toStartOf="parent"
@@ -76,14 +86,6 @@
         android:textStyle="bold"
         android:textColor="@color/primary_green"/>
 
-    <!-- Back to Main Menu Button -->
-    <ImageButton
-        android:id="@+id/btn_back"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:background="?attr/selectableItemBackgroundBorderless"
-        android:src="@drawable/ic_arrow_back"
-        android:contentDescription="Back"
-        app:tint="@color/primary_green" />
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>
