@@ -13,14 +13,14 @@ import android.text.TextWatcher;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.Toast;
-
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
 import com.google.android.gms.maps.CameraUpdateFactory;
@@ -31,12 +31,10 @@ import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.Marker;
 import com.google.android.gms.maps.model.MarkerOptions;
-import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.textfield.TextInputEditText;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -48,7 +46,6 @@ public class MainPage extends AppCompatActivity implements OnMapReadyCallback {
     private GoogleMap googleMap;
     private FusedLocationProviderClient fusedLocationClient;
 
-    // UI Components
     private LinearLayout movablePanel;
     private TextInputEditText searchEditText;
     private RecyclerView recyclerViewTrucks;
@@ -57,7 +54,6 @@ public class MainPage extends AppCompatActivity implements OnMapReadyCallback {
     private Chip chipOpenNow, chipNearby, chipFavorites;
     private BottomSheetBehavior<LinearLayout> bottomSheetBehavior;
 
-    // Data
     private List<FoodTruck> foodTrucks;
     private List<FoodTruck> originalFoodTrucks;
     private List<Marker> truckMarkers;
@@ -73,6 +69,7 @@ public class MainPage extends AppCompatActivity implements OnMapReadyCallback {
         setupMapView(savedInstanceState);
         setupSearchFunctionality();
         setupFilterChips();
+        setupBackPressHandler();
 
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(this);
         initializeFoodTruckData();
@@ -99,17 +96,24 @@ public class MainPage extends AppCompatActivity implements OnMapReadyCallback {
         });
     }
 
+    private void setupBackPressHandler() {
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                new AlertDialog.Builder(MainPage.this)
+                        .setTitle("Exit App")
+                        .setMessage("Are you sure you want to exit?")
+                        .setIcon(R.drawable.ic_exit)
+                        .setPositiveButton("Yes", (dialog, which) -> finish())
+                        .setNegativeButton("No", null)
+                        .show();
+            }
+        });
+    }
+
     private void setupBottomSheet() {
         bottomSheetBehavior = BottomSheetBehavior.from(movablePanel);
         bottomSheetBehavior.setState(BottomSheetBehavior.STATE_COLLAPSED);
-
-        bottomSheetBehavior.addBottomSheetCallback(new BottomSheetBehavior.BottomSheetCallback() {
-            @Override
-            public void onStateChanged(@NonNull View bottomSheet, int newState) {}
-
-            @Override
-            public void onSlide(@NonNull View bottomSheet, float slideOffset) {}
-        });
 
         View dragHandle = movablePanel.findViewById(R.id.dragHandle);
         if (dragHandle != null) {
@@ -336,9 +340,7 @@ public class MainPage extends AppCompatActivity implements OnMapReadyCallback {
         }
     }
 
-    @Override
-    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions,
-                                           @NonNull int[] grantResults) {
+    @Override public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
         if (requestCode == LOCATION_PERMISSION_REQUEST_CODE) {
             if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
