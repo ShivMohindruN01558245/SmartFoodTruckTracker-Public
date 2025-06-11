@@ -1,5 +1,8 @@
-/*Full Name: Renz Jubran Abdul Baki, Shiv Mohindru, Arya Ketankumar Patel, Newkarin Rai
-. student ID: n01556548, n01558245, n01540737, n01558307. Section Number: Group 3 */
+/*
+Full Name: Renz Jubran Abdul Baki, Shiv Mohindru, Arya Ketankumar Patel, Newkarin Rai
+Student ID: N01556548, N01558245, N01540737, N01558307
+Section Number: Group 3
+*/
 
 package ca.streeteats.innovators.smartfoodtrucktracker;
 
@@ -10,7 +13,6 @@ import android.view.View;
 import android.widget.CompoundButton;
 import android.widget.ImageButton;
 import android.widget.Switch;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -60,14 +62,8 @@ public class SettingActivity extends AppCompatActivity {
     private void handleScreenOrientation(boolean isLocked) {
         if (isLocked) {
             setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
-            showToast("Screen locked to portrait");
         } else {
             setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
-            showToast("Screen rotation unlocked");
         }
-    }
-
-    private void showToast(String message) {
-        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
     }
 }
