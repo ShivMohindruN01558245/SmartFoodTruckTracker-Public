@@ -14,7 +14,7 @@ SmartFoodTruckTracker is an Android application designed to help users locate an
 
 ## Screenshots
 ![SplashScreen Intro](screenshots/splash_screen.png)
+![Login Screen](screenshots/login_screen.png)
 ![Fragment Home](screenshots/main_page.png)
 ![Navigation Drawer](screenshots/profile_icon.png)
-![Login Screen](screenshots/login_screen.png)
 
