@@ -1,3 +1,9 @@
+/*
+Full Name: Renz Jubran Abdul Baki, Shiv Mohindru, Arya Ketankumar Patel, Newkarin Rai
+Student ID: N01556548, N01558245, N01540737, N01558307
+Section Number: Group 3
+*/
+
 package ca.streeteats.innovators.smartfoodtrucktracker;
 
 import android.os.Bundle;
