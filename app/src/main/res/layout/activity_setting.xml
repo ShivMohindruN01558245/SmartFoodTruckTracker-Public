@@ -18,9 +18,8 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_marginTop="32dp"
-        android:textColor="@color/primary_green"/>
+        android:textColor="@color/primary_green" />
 
-    <!-- Back to Main Menu Button -->
     <ImageButton
         android:id="@+id/btn_back"
         android:layout_width="40dp"
@@ -30,7 +29,6 @@
         android:contentDescription="Back"
         app:tint="@color/primary_green" />
 
-    <!-- Lock Screen Orientation -->
     <Switch
         android:id="@+id/switchLockPortrait"
         android:layout_width="wrap_content"
@@ -42,9 +40,8 @@
         android:layout_marginStart="16dp"
         android:textSize="24sp"
         android:textStyle="bold"
-        android:textColor="@color/primary_green"/>
+        android:textColor="@color/primary_green" />
 
-    <!-- Notifications Toggle (Visual Only) -->
     <Switch
         android:id="@+id/switchNotifications"
         android:layout_width="wrap_content"
@@ -56,9 +53,8 @@
         android:layout_marginStart="16dp"
         android:textSize="24sp"
         android:textStyle="bold"
-        android:textColor="@color/primary_green"/>
+        android:textColor="@color/primary_green" />
 
-    <!-- Theme Selection (Visual Only) -->
     <TextView
         android:id="@+id/tvTheme"
         android:layout_width="wrap_content"
@@ -70,9 +66,8 @@
         android:layout_marginTop="16dp"
         android:layout_marginStart="16dp"
         android:textStyle="bold"
-        android:textColor="@color/primary_green"/>
+        android:textColor="@color/primary_green" />
 
-    <!-- Font Size Option (Visual Only) -->
     <TextView
         android:id="@+id/tvFontSize"
         android:layout_width="wrap_content"
@@ -84,8 +79,6 @@
         android:layout_marginTop="16dp"
         android:layout_marginStart="16dp"
         android:textStyle="bold"
-        android:textColor="@color/primary_green"/>
-
-
+        android:textColor="@color/primary_green" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

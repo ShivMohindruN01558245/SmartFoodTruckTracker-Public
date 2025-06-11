@@ -1,5 +1,6 @@
-/*Full Name: Renz Jubran Abdul Baki, Shiv Mohindru, Arya Ketankumar Patel, Newkarin Rai
-. student ID: n01556548, n01558245, n01540737, n01558307. Section Number: Group 3 */
+/* Full Name: Renz Jubran Abdul Baki, Shiv Mohindru, Arya Ketankumar Patel, Newkarin Rai
+   Student ID: n01556548, n01558245, n01540737, n01558307. Section Number: Group 3 */
+
 package ca.streeteats.innovators.smartfoodtrucktracker;
 
 import android.content.DialogInterface;
@@ -8,6 +9,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
+import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -74,7 +76,6 @@ public class ProfileActivity extends AppCompatActivity {
         btnBack.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                // Navigate back to MainPage
                 Intent intent = new Intent(ProfileActivity.this, MainPage.class);
                 intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
                 startActivity(intent);
@@ -125,11 +126,11 @@ public class ProfileActivity extends AppCompatActivity {
             }
         });
 
-
         menuSettings.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                showToast("Settings");
+                Intent intent = new Intent(ProfileActivity.this, SettingActivity.class);
+                startActivity(intent);
             }
         });
 
@@ -180,19 +181,16 @@ public class ProfileActivity extends AppCompatActivity {
 
     private void logout() {
         showToast("Logged out successfully");
+        // Navigate to LoginActivity if needed
         // Intent intent = new Intent(this, LoginActivity.class);
         // intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         // startActivity(intent);
         // finish();
     }
 
-    // Optional UserProfile class remains unchanged
+    // Optional UserProfile class
     public static class UserProfile {
-        private String name;
-        private String subtitle;
-        private String phone;
-        private String email;
-        private String walletAmount;
+        private String name, subtitle, phone, email, walletAmount;
         private int ordersCount;
 
         public UserProfile(String name, String subtitle, String phone, String email, String walletAmount, int ordersCount) {
@@ -210,12 +208,5 @@ public class ProfileActivity extends AppCompatActivity {
         public String getEmail() { return email; }
         public String getWalletAmount() { return walletAmount; }
         public int getOrdersCount() { return ordersCount; }
-
-        public void setName(String name) { this.name = name; }
-        public void setSubtitle(String subtitle) { this.subtitle = subtitle; }
-        public void setPhone(String phone) { this.phone = phone; }
-        public void setEmail(String email) { this.email = email; }
-        public void setWalletAmount(String walletAmount) { this.walletAmount = walletAmount; }
-        public void setOrdersCount(int ordersCount) { this.ordersCount = ordersCount; }
     }
 }

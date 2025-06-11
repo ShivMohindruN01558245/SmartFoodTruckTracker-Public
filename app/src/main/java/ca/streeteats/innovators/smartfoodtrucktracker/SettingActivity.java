@@ -1,16 +1,13 @@
-/*
-Full Name: Renz Jubran Abdul Baki, Shiv Mohindru, Arya Ketankumar Patel, Newkarin Rai
-Student ID: N01556548, N01558245, N01540737, N01558307
-Section Number: Group 3
-*/
+/* Full Name: Renz Jubran Abdul Baki, Shiv Mohindru, Arya Ketankumar Patel, Newkarin Rai
+   Student ID: n01556548, n01558245, n01540737, n01558307. Section Number: Group 3 */
 
 package ca.streeteats.innovators.smartfoodtrucktracker;
 
-import android.content.Intent;
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.content.pm.ActivityInfo;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.CompoundButton;
 import android.widget.ImageButton;
 import android.widget.Switch;
 
@@ -18,52 +15,50 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class SettingActivity extends AppCompatActivity {
 
-    // UI Components
     private ImageButton btnBack;
     private Switch switchLockPortrait;
+
+    private static final String PREFS_NAME = "AppSettingsPrefs";
+    private static final String PREF_LOCK_PORTRAIT = "LockPortrait";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        // Load saved preference
+        SharedPreferences sharedPreferences = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        boolean isPortraitLocked = sharedPreferences.getBoolean(PREF_LOCK_PORTRAIT, false);
+
+        // Lock orientation if preference is true
+        if (isPortraitLocked) {
+            setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+        }
+
         setContentView(R.layout.activity_setting);
 
-        initializeViews();
-        setupClickListeners();
-    }
-
-    private void initializeViews() {
         btnBack = findViewById(R.id.btn_back);
         switchLockPortrait = findViewById(R.id.switchLockPortrait);
-    }
 
-    private void setupClickListeners() {
+        // Set switch state based on saved preference
+        switchLockPortrait.setChecked(isPortraitLocked);
+
         btnBack.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                navigateBack();
+                finish(); // Go back to the profile screen
             }
         });
 
-        switchLockPortrait.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                handleScreenOrientation(isChecked);
+        switchLockPortrait.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            SharedPreferences.Editor editor = sharedPreferences.edit();
+            editor.putBoolean(PREF_LOCK_PORTRAIT, isChecked);
+            editor.apply();
+
+            if (isChecked) {
+                setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+            } else {
+                setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
             }
         });
-    }
-
-    private void navigateBack() {
-        Intent intent = new Intent(SettingActivity.this, MainActivity.class);
-        intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-        startActivity(intent);
-        finish();
-    }
-
-    private void handleScreenOrientation(boolean isLocked) {
-        if (isLocked) {
-            setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
-        } else {
-            setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
-        }
     }
 }
