@@ -2,83 +2,142 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:background="@color/background_grey"
+    android:background="@drawable/login_gradient"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center"
         android:orientation="vertical"
-        android:padding="32dp">
+        android:gravity="center_horizontal"
+        android:padding="24dp">
 
-        <!-- App Icon -->
+        <!-- App Logo -->
         <ImageView
-            android:id="@+id/login_logo"
-            android:layout_width="96dp"
-            android:layout_height="96dp"
+            android:id="@+id/app_logo"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
             android:src="@drawable/app_logo"
-            android:layout_gravity="center"
-            android:layout_marginBottom="24dp"
+            android:layout_marginTop="48dp"
+            android:layout_marginBottom="32dp"
             android:contentDescription="@string/app_name" />
 
-        <!-- Login Card -->
-        <androidx.cardview.widget.CardView
+        <!-- Email Field -->
+        <EditText
+            android:id="@+id/input_email"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:hint="aaa@bbb.com"
+            android:padding="12dp"
+            android:inputType="textEmailAddress"
+            android:background="@drawable/edittext_rounded_border"
+            android:textColorHint="#FFFFFF"
+            android:textColor="#FFFFFF"
+            android:drawablePadding="10dp"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Password Field with eye -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginBottom="16dp">
+
+            <EditText
+                android:id="@+id/input_password"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:hint="Password"
+                android:inputType="textPassword"
+                android:background="@drawable/edittext_rounded_border"
+                android:paddingStart="12dp"
+                android:paddingEnd="50dp"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#FFFFFF" />
+
+            <ImageView
+                android:id="@+id/show_password"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_visibility"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="16dp" />
+        </RelativeLayout>
+
+        <!-- Remember Me Checkbox -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="8dp"
-            android:elevation="6dp"
-            android:padding="24dp"
-            app:cardCornerRadius="16dp"
-            app:cardBackgroundColor="@android:color/white">
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="24dp">
 
-            <LinearLayout
-                android:layout_width="match_parent"
+            <CheckBox
+                android:id="@+id/checkbox_remember"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:buttonTint="@android:color/white" />
 
-                <TextView
-                    android:id="@+id/login_title"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Welcome Back!"
-                    android:textSize="24sp"
-                    android:textStyle="bold"
-                    android:textColor="@color/black"
-                    android:layout_gravity="center"
-                    android:layout_marginBottom="16dp" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Remember me"
+                android:textColor="@android:color/white"
+                android:textStyle="bold"
+                android:layout_marginStart="8dp"/>
+        </LinearLayout>
 
-                <EditText
-                    android:id="@+id/input_email"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="Email"
-                    android:inputType="textEmailAddress"
-                    android:background="@drawable/bg_edittext"
-                    android:padding="12dp"
-                    android:layout_marginBottom="16dp" />
+        <!-- Login Button -->
+        <Button
+            android:id="@+id/button_login"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Login"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#FFA726"
+            android:textStyle="bold"
+            android:textAllCaps="false"
+            android:paddingVertical="14dp" />
 
-                <EditText
-                    android:id="@+id/input_password"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="Password"
-                    android:inputType="textPassword"
-                    android:background="@drawable/bg_edittext"
-                    android:padding="12dp"
-                    android:layout_marginBottom="24dp" />
+        <!-- OR Text -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="OR"
+            android:textColor="#FFFFFF"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="16dp"
+            android:layout_gravity="center" />
 
-                <Button
-                    android:id="@+id/button_login"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Login"
-                    android:backgroundTint="@color/primary"
-                    android:textColor="@android:color/white"
-                    android:paddingVertical="12dp"
-                    android:textAllCaps="false" />
-            </LinearLayout>
-        </androidx.cardview.widget.CardView>
+        <!-- Google Sign-In -->
+        <Button
+            android:id="@+id/button_google"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Sign In With Google"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#FFA726"
+            android:textStyle="bold"
+            android:textAllCaps="false"
+            android:paddingVertical="14dp" />
+
+        <!-- Signup Prompt -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Don't have an account?"
+            android:textColor="#FFFFFF"
+            android:layout_marginTop="24dp"
+            android:layout_gravity="center"/>
+
+        <TextView
+            android:id="@+id/signup_link"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Sign Up"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:layout_gravity="center"
+            android:layout_marginTop="4dp"/>
     </LinearLayout>
 </ScrollView>

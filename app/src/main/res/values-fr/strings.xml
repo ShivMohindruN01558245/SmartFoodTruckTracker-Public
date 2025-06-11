@@ -12,4 +12,13 @@
     <string name="menu_home">Maison</string>
     <string name="menu_gallery">Galerie</string>
     <string name="menu_slideshow">Diaporama</string>
+    <string name="checkout">Vérifier</string>
+    <string name="your_cart">Votre panier</string>
+    <string name="item_name">Nom de l\'article</string>
+    <string name="qty_1">Qté : 1</string>
+    <string name="settings">Paramètres</string>
+    <string name="lock_screen_to_portrait">Verrouiller l\'écran en mode portrait</string>
+    <string name="enable_notifications">Activer les notifications</string>
+    <string name="select_theme">Sélectionnez un thème</string>
+    <string name="adjust_font_size">Ajuster la taille de la police</string>
 </resources>

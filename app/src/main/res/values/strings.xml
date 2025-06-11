@@ -14,4 +14,15 @@
     <string name="menu_gallery">Gallery</string>
     <string name="menu_slideshow">Slideshow</string>
     <string name="food_truck_icon_description" translatable="false">/food_truck_icon_description</string>
+    <string name="checkout">Checkout</string>
+    <string name="total_0_00" translatable="false">Total: $0.00</string>
+    <string name="your_cart">Your Cart</string>
+    <string name="item_name">Item Name</string>
+    <string name="qty_1">Qty: 1</string>
+    <string name="_0_00" translatable="false">$0.00</string>
+    <string name="settings">Settings</string>
+    <string name="lock_screen_to_portrait">Lock Screen to Portrait</string>
+    <string name="enable_notifications">Enable Notifications</string>
+    <string name="select_theme">Select Theme</string>
+    <string name="adjust_font_size">Adjust Font Size</string>
 </resources>
