@@ -7,7 +7,7 @@
     android:orientation="vertical"
     android:padding="16dp"
     android:background="@color/background_cream"
-    tools:context=".CartActivity">
+    tools:context=".fragments.customer.CartActivity">
 
     <!-- Back to Main Menu Button -->
 
