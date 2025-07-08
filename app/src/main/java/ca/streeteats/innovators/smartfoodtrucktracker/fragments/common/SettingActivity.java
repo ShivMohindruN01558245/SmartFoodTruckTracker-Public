@@ -11,7 +11,6 @@ import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
-import android.view.View;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.Switch;
@@ -25,6 +24,7 @@ import androidx.core.content.ContextCompat;
 
 import ca.streeteats.innovators.smartfoodtrucktracker.R;
 import ca.streeteats.innovators.smartfoodtrucktracker.activities.LoginActivity;
+import ca.streeteats.innovators.smartfoodtrucktracker.fragments.common.ProfileActivity;
 
 public class SettingActivity extends AppCompatActivity {
 
@@ -155,7 +155,7 @@ public class SettingActivity extends AppCompatActivity {
         getResources().updateConfiguration(getResources().getConfiguration(), getResources().getDisplayMetrics());
     }
 
-    // Inflate menu to add logout option in the toolbar
+    // Inflate menu to add logout and profile options in the toolbar
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         MenuInflater inflater = getMenuInflater();
@@ -163,13 +163,27 @@ public class SettingActivity extends AppCompatActivity {
         return true;
     }
 
-    // Handle menu item clicks (including logout)
+    // Handle menu item clicks (including logout and profile)
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        if (item.getItemId() == R.id.action_logout) {
+        int id = item.getItemId();
+
+        if (id == R.id.action_logout) {
             confirmLogout();
             return true;
+        } else if (id == R.id.user_profile) {
+            Intent intent = new Intent(this, ProfileActivity.class);
+            startActivity(intent);
+            return true;
+        } else if (id == R.id.action_settings) {
+            // Already in Settings, just show a toast or do nothing
+            Toast.makeText(this, "You are already in Settings", Toast.LENGTH_SHORT).show();
+            return true;
+        } else if (id == R.id.action_about) {
+            Toast.makeText(this, "About selected", Toast.LENGTH_SHORT).show();
+            return true;
         }
+
         return super.onOptionsItemSelected(item);
     }
 
@@ -183,14 +197,13 @@ public class SettingActivity extends AppCompatActivity {
     }
 
     private void performLogout() {
-        // Clear your app preferences or session data
+        // Clear preferences or session if any
         SharedPreferences.Editor editor = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).edit();
         editor.clear();
         editor.apply();
 
         Toast.makeText(this, "Logged out successfully", Toast.LENGTH_SHORT).show();
 
-        // Navigate to LoginActivity and clear back stack
         Intent intent = new Intent(this, LoginActivity.class);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);
