@@ -1,11 +1,10 @@
 /*Full Name: Renz Jubran Abdul Baki, Shiv Mohindru, Arya Ketankumar Patel, Newkarin Rai
 . student ID: n01556548, n01558245, n01540737, n01558307. Section Number: Group 3 */
 
-package ca.streeteats.innovators.smartfoodtrucktracker;
+package ca.streeteats.innovators.smartfoodtrucktracker.activities;
 
 import android.os.Bundle;
 import android.view.Menu;
-import android.view.View;
 import android.app.AlertDialog;
 
 import androidx.activity.OnBackPressedCallback;
@@ -19,9 +18,10 @@ import androidx.navigation.ui.NavigationUI;
 import com.google.android.material.navigation.NavigationView;
 import com.google.android.material.snackbar.Snackbar;
 
+import ca.streeteats.innovators.smartfoodtrucktracker.R;
 import ca.streeteats.innovators.smartfoodtrucktracker.databinding.ActivityMainBinding;
 
-public class MainActivity extends AppCompatActivity {
+public class OwnerMainActivity extends AppCompatActivity {
 
     private AppBarConfiguration mAppBarConfiguration;
     private ActivityMainBinding binding;
@@ -55,7 +55,7 @@ public class MainActivity extends AppCompatActivity {
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
-                new AlertDialog.Builder(MainActivity.this)
+                new AlertDialog.Builder(OwnerMainActivity.this)
                         .setTitle("Exit App")
                         .setMessage("Are you sure you want to exit?")
                         .setIcon(R.drawable.ic_exit) // Replace with your actual icon

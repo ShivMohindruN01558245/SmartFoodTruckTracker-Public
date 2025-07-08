@@ -1,7 +1,7 @@
 /* Full Name: Renz Jubran Abdul Baki, Shiv Mohindru, Arya Ketankumar Patel, Newkarin Rai
    Student ID: n01556548, n01558245, n01540737, n01558307. Section Number: Group 3 */
 
-package ca.streeteats.innovators.smartfoodtrucktracker;
+package ca.streeteats.innovators.smartfoodtrucktracker.fragments.common;
 
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -9,12 +9,15 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
-import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+
+import ca.streeteats.innovators.smartfoodtrucktracker.R;
+import ca.streeteats.innovators.smartfoodtrucktracker.activities.CustomerMainActivity;
+import ca.streeteats.innovators.smartfoodtrucktracker.fragments.owner.OrderHistoryActivity;
 
 public class ProfileActivity extends AppCompatActivity {
 
@@ -76,7 +79,7 @@ public class ProfileActivity extends AppCompatActivity {
         btnBack.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(ProfileActivity.this, MainPage.class);
+                Intent intent = new Intent(ProfileActivity.this, CustomerMainActivity.class);
                 intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
                 startActivity(intent);
                 finish();

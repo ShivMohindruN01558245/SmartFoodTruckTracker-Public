@@ -1,7 +1,7 @@
 /*Full Name: Renz Jubran Abdul Baki, Shiv Mohindru, Arya Ketankumar Patel, Newkarin Rai
 . student ID: n01556548, n01558245, n01540737, n01558307. Section Number: Group 3 */
 
-package ca.streeteats.innovators.smartfoodtrucktracker;
+package ca.streeteats.innovators.smartfoodtrucktracker.activities;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
@@ -12,7 +12,6 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.util.DisplayMetrics;
-import android.view.View;
 import android.view.WindowManager;
 import android.view.animation.AccelerateDecelerateInterpolator;
 import android.view.animation.AccelerateInterpolator;
@@ -26,6 +25,8 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import ca.streeteats.innovators.smartfoodtrucktracker.R;
 
 public class SplashActivity extends AppCompatActivity {
 
