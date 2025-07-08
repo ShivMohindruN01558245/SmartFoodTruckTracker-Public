@@ -1,7 +1,7 @@
 /*Full Name: Renz Jubran Abdul Baki, Shiv Mohindru, Arya Ketankumar Patel, Newkarin Rai
 . student ID: n01556548, n01558245, n01540737, n01558307. Section Number: Group 3 */
 
-package ca.streeteats.innovators.smartfoodtrucktracker;
+package ca.streeteats.innovators.smartfoodtrucktracker.activities;
 
 import android.Manifest;
 import android.content.Intent;
@@ -38,7 +38,12 @@ import com.google.android.material.textfield.TextInputEditText;
 import java.util.ArrayList;
 import java.util.List;
 
-public class MainPage extends AppCompatActivity implements OnMapReadyCallback {
+import ca.streeteats.innovators.smartfoodtrucktracker.models.FoodTruck;
+import ca.streeteats.innovators.smartfoodtrucktracker.adapters.FoodTruckAdapter;
+import ca.streeteats.innovators.smartfoodtrucktracker.fragments.common.ProfileActivity;
+import ca.streeteats.innovators.smartfoodtrucktracker.R;
+
+public class CustomerMainActivity extends AppCompatActivity implements OnMapReadyCallback {
 
     private static final int LOCATION_PERMISSION_REQUEST_CODE = 1001;
 
@@ -91,7 +96,7 @@ public class MainPage extends AppCompatActivity implements OnMapReadyCallback {
         truckMarkers = new ArrayList<>();
 
         fabMenu.setOnClickListener(v -> {
-            Intent intent = new Intent(MainPage.this, ProfileActivity.class);
+            Intent intent = new Intent(CustomerMainActivity.this, ProfileActivity.class);
             startActivity(intent);
         });
     }
@@ -100,7 +105,7 @@ public class MainPage extends AppCompatActivity implements OnMapReadyCallback {
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
-                new AlertDialog.Builder(MainPage.this)
+                new AlertDialog.Builder(CustomerMainActivity.this)
                         .setTitle("Exit App")
                         .setMessage("Are you sure you want to exit?")
                         .setIcon(R.drawable.ic_exit)
@@ -142,7 +147,7 @@ public class MainPage extends AppCompatActivity implements OnMapReadyCallback {
             public void onFavoriteClick(FoodTruck truck) {
                 truck.setFavorite(!truck.isFavorite());
                 adapter.notifyDataSetChanged();
-                Toast.makeText(MainPage.this,
+                Toast.makeText(CustomerMainActivity.this,
                         truck.isFavorite() ? "Added to favorites" : "Removed from favorites",
                         Toast.LENGTH_SHORT).show();
             }
@@ -221,7 +226,7 @@ public class MainPage extends AppCompatActivity implements OnMapReadyCallback {
                             googleMap.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLocation, 15f));
                             updateTruckDistances(location);
                         } else {
-                            Toast.makeText(MainPage.this, "Unable to get current location", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(CustomerMainActivity.this, "Unable to get current location", Toast.LENGTH_SHORT).show();
                         }
                     });
         } else {
