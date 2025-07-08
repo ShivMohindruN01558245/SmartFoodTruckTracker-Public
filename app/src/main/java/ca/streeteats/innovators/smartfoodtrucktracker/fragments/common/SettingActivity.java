@@ -2,6 +2,7 @@ package ca.streeteats.innovators.smartfoodtrucktracker.fragments.common;
 
 import android.Manifest;
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
@@ -9,6 +10,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuInflater;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
@@ -22,6 +24,7 @@ import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
 import ca.streeteats.innovators.smartfoodtrucktracker.R;
+import ca.streeteats.innovators.smartfoodtrucktracker.activities.LoginActivity;
 
 public class SettingActivity extends AppCompatActivity {
 
@@ -125,7 +128,7 @@ public class SettingActivity extends AppCompatActivity {
                         sharedPreferences.edit().putInt(PREF_FONT_SIZE, which).apply();
                         Toast.makeText(this, "Font size set to: " + fontSizes[which], Toast.LENGTH_SHORT).show();
                         dialog.dismiss();
-                        recreate(); // reload to apply font
+                        recreate(); // reload to apply font size
                     })
                     .setNegativeButton("Cancel", null)
                     .show();
@@ -135,20 +138,62 @@ public class SettingActivity extends AppCompatActivity {
     private void applyFontSize(int fontSizeIndex) {
         float scale;
         switch (fontSizeIndex) {
-            case 0: scale = 0.85f; break; // Small
-            case 1: scale = 1.0f; break;  // Medium (default)
-            case 2: scale = 1.15f; break; // Large
-            default: scale = 1.0f;
+            case 0:
+                scale = 0.85f; // Small
+                break;
+            case 1:
+                scale = 1.0f;  // Medium (default)
+                break;
+            case 2:
+                scale = 1.15f; // Large
+                break;
+            default:
+                scale = 1.0f;
         }
 
         getResources().getConfiguration().fontScale = scale;
         getResources().updateConfiguration(getResources().getConfiguration(), getResources().getDisplayMetrics());
     }
 
+    // Inflate menu to add logout option in the toolbar
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         MenuInflater inflater = getMenuInflater();
         inflater.inflate(R.menu.main, menu);
         return true;
+    }
+
+    // Handle menu item clicks (including logout)
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == R.id.action_logout) {
+            confirmLogout();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+    private void confirmLogout() {
+        new AlertDialog.Builder(this)
+                .setTitle("Log Out")
+                .setMessage("Are you sure you want to log out?")
+                .setPositiveButton("Log Out", (dialog, which) -> performLogout())
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
+    private void performLogout() {
+        // Clear your app preferences or session data
+        SharedPreferences.Editor editor = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).edit();
+        editor.clear();
+        editor.apply();
+
+        Toast.makeText(this, "Logged out successfully", Toast.LENGTH_SHORT).show();
+
+        // Navigate to LoginActivity and clear back stack
+        Intent intent = new Intent(this, LoginActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
     }
 }

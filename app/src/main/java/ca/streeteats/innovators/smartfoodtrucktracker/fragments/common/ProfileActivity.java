@@ -8,6 +8,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuInflater;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
@@ -78,73 +79,31 @@ public class ProfileActivity extends AppCompatActivity {
     }
 
     private void setupClickListeners() {
-        btnBack.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(ProfileActivity.this, CustomerMainActivity.class);
-                intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-                startActivity(intent);
-                finish();
-            }
+        btnBack.setOnClickListener(v -> {
+            Intent intent = new Intent(ProfileActivity.this, CustomerMainActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            startActivity(intent);
+            finish();
         });
 
-        btnEdit.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                showToast("Edit Profile");
-            }
+        btnEdit.setOnClickListener(v -> showToast("Edit Profile"));
+
+        menuFavorites.setOnClickListener(v -> showToast("Your Favorites"));
+        menuPayment.setOnClickListener(v -> showToast("Payment Methods"));
+        menuRefer.setOnClickListener(v -> showToast("Tell Your Friend"));
+        menuPromotions.setOnClickListener(v -> showToast("Promotions"));
+
+        menuOrderHistory.setOnClickListener(v -> {
+            Intent intent = new Intent(ProfileActivity.this, OrderHistoryActivity.class);
+            startActivity(intent);
         });
 
-        menuFavorites.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                showToast("Your Favorites");
-            }
+        menuSettings.setOnClickListener(v -> {
+            Intent intent = new Intent(ProfileActivity.this, SettingActivity.class);
+            startActivity(intent);
         });
 
-        menuPayment.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                showToast("Payment Methods");
-            }
-        });
-
-        menuRefer.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                showToast("Tell Your Friend");
-            }
-        });
-
-        menuPromotions.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                showToast("Promotions");
-            }
-        });
-
-        menuOrderHistory.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(ProfileActivity.this, OrderHistoryActivity.class);
-                startActivity(intent);
-            }
-        });
-
-        menuSettings.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(ProfileActivity.this, SettingActivity.class);
-                startActivity(intent);
-            }
-        });
-
-        menuLogout.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                showLogoutDialog();
-            }
-        });
+        menuLogout.setOnClickListener(v -> showLogoutDialog());
     }
 
     private void loadUserData() {
@@ -174,26 +133,20 @@ public class ProfileActivity extends AppCompatActivity {
         new AlertDialog.Builder(this)
                 .setTitle("Log Out")
                 .setMessage("Are you sure you want to log out?")
-                .setPositiveButton("Log Out", new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialog, int which) {
-                        logout();
-                    }
-                })
+                .setPositiveButton("Log Out", (dialog, which) -> logout())
                 .setNegativeButton("Cancel", null)
                 .show();
     }
 
     private void logout() {
         showToast("Logged out successfully");
-        // Navigate to LoginActivity if needed
+        // Optional: Navigate to login screen
         // Intent intent = new Intent(this, LoginActivity.class);
         // intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         // startActivity(intent);
         // finish();
     }
 
-    // Optional UserProfile class
     public static class UserProfile {
         private String name, subtitle, phone, email, walletAmount;
         private int ordersCount;
@@ -220,5 +173,26 @@ public class ProfileActivity extends AppCompatActivity {
         MenuInflater inflater = getMenuInflater();
         inflater.inflate(R.menu.main, menu);
         return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        int id = item.getItemId();
+
+        if (id == R.id.action_logout) {
+            showLogoutDialog();
+            return true;
+        } else if (id == R.id.action_settings) {
+            startActivity(new Intent(this, SettingActivity.class));
+            return true;
+        } else if (id == R.id.action_about) {
+            showToast("About coming soon");
+            return true;
+        } else if (id == R.id.user_profile) {
+            showToast("You are already on the profile screen.");
+            return true;
+        }
+
+        return super.onOptionsItemSelected(item);
     }
 }
