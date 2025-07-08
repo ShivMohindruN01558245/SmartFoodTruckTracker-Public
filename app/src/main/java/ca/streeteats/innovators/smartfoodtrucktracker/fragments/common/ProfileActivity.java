@@ -1,15 +1,11 @@
-/* Full Name: Renz Jubran Abdul Baki, Shiv Mohindru, Arya Ketankumar Patel, Newkarin Rai
-   Student ID: n01556548, n01558245, n01540737, n01558307. Section Number: Group 3 */
-
 package ca.streeteats.innovators.smartfoodtrucktracker.fragments.common;
 
-import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
-import android.view.View;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -19,30 +15,16 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import ca.streeteats.innovators.smartfoodtrucktracker.R;
-import ca.streeteats.innovators.smartfoodtrucktracker.activities.CustomerMainActivity;
-import ca.streeteats.innovators.smartfoodtrucktracker.fragments.owner.OrderHistoryActivity;
+import ca.streeteats.innovators.smartfoodtrucktracker.activities.LoginActivity;
+import ca.streeteats.innovators.smartfoodtrucktracker.fragments.common.SettingActivity;
 
 public class ProfileActivity extends AppCompatActivity {
 
-    // UI Components
     private ImageButton btnBack;
-    private ImageButton btnEdit;
-    private TextView tvProfileAvatar;
-    private TextView tvName;
-    private TextView tvSubtitle;
-    private TextView tvPhone;
-    private TextView tvEmail;
-    private TextView tvWalletAmount;
-    private TextView tvOrdersCount;
+    private TextView tvProfileAvatar, tvName, tvSubtitle, tvPhone, tvEmail, tvWalletAmount, tvOrdersCount;
+    private LinearLayout menuFavorites, menuPayment, menuRefer, menuPromotions, menuOrderHistory, menuSettings, menuLogout;
 
-    // Menu items
-    private LinearLayout menuFavorites;
-    private LinearLayout menuPayment;
-    private LinearLayout menuRefer;
-    private LinearLayout menuPromotions;
-    private LinearLayout menuOrderHistory;
-    private LinearLayout menuSettings;
-    private LinearLayout menuLogout;
+    private static final String PREFS_NAME = "AppSettingsPrefs";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -55,11 +37,7 @@ public class ProfileActivity extends AppCompatActivity {
     }
 
     private void initializeViews() {
-        // Header buttons
         btnBack = findViewById(R.id.btn_back);
-        btnEdit = findViewById(R.id.btn_edit);
-
-        // Profile info
         tvProfileAvatar = findViewById(R.id.tv_profile_avatar);
         tvName = findViewById(R.id.tv_name);
         tvSubtitle = findViewById(R.id.tv_subtitle);
@@ -68,7 +46,6 @@ public class ProfileActivity extends AppCompatActivity {
         tvWalletAmount = findViewById(R.id.tv_wallet_amount);
         tvOrdersCount = findViewById(R.id.tv_orders_count);
 
-        // Menu items
         menuFavorites = findViewById(R.id.menu_favorites);
         menuPayment = findViewById(R.id.menu_payment);
         menuRefer = findViewById(R.id.menu_refer);
@@ -79,36 +56,27 @@ public class ProfileActivity extends AppCompatActivity {
     }
 
     private void setupClickListeners() {
-        btnBack.setOnClickListener(v -> {
-            Intent intent = new Intent(ProfileActivity.this, CustomerMainActivity.class);
-            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-            startActivity(intent);
-            finish();
-        });
+        btnBack.setOnClickListener(v -> finish());
 
-        btnEdit.setOnClickListener(v -> showToast("Edit Profile"));
-
-        menuFavorites.setOnClickListener(v -> showToast("Your Favorites"));
-        menuPayment.setOnClickListener(v -> showToast("Payment Methods"));
-        menuRefer.setOnClickListener(v -> showToast("Tell Your Friend"));
-        menuPromotions.setOnClickListener(v -> showToast("Promotions"));
-
+        menuFavorites.setOnClickListener(v -> Toast.makeText(this, "Your Favorites", Toast.LENGTH_SHORT).show());
+        menuPayment.setOnClickListener(v -> Toast.makeText(this, "Payment Methods", Toast.LENGTH_SHORT).show());
+        menuRefer.setOnClickListener(v -> Toast.makeText(this, "Tell Your Friend", Toast.LENGTH_SHORT).show());
+        menuPromotions.setOnClickListener(v -> Toast.makeText(this, "Promotions", Toast.LENGTH_SHORT).show());
         menuOrderHistory.setOnClickListener(v -> {
-            Intent intent = new Intent(ProfileActivity.this, OrderHistoryActivity.class);
-            startActivity(intent);
+            // Your OrderHistoryActivity navigation here
+            Toast.makeText(this, "Open Order History", Toast.LENGTH_SHORT).show();
         });
-
         menuSettings.setOnClickListener(v -> {
             Intent intent = new Intent(ProfileActivity.this, SettingActivity.class);
             startActivity(intent);
         });
-
-        menuLogout.setOnClickListener(v -> showLogoutDialog());
+        menuLogout.setOnClickListener(v -> confirmLogout());
     }
 
     private void loadUserData() {
-        tvProfileAvatar.setText(getUserInitials("Emma Phillips"));
-        tvName.setText("Emma Phillips");
+        String userName = "Emma Phillips"; // example
+        tvProfileAvatar.setText(getUserInitials(userName));
+        tvName.setText(userName);
         tvSubtitle.setText("Food Enthusiast");
         tvPhone.setText("(581) 307-6902");
         tvEmail.setText("emma.phillips@gmail.com");
@@ -125,49 +93,30 @@ public class ProfileActivity extends AppCompatActivity {
         }
     }
 
-    private void showToast(String message) {
-        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
-    }
-
-    private void showLogoutDialog() {
+    private void confirmLogout() {
         new AlertDialog.Builder(this)
                 .setTitle("Log Out")
                 .setMessage("Are you sure you want to log out?")
-                .setPositiveButton("Log Out", (dialog, which) -> logout())
+                .setPositiveButton("Log Out", (dialog, which) -> performLogout())
                 .setNegativeButton("Cancel", null)
                 .show();
     }
 
-    private void logout() {
-        showToast("Logged out successfully");
-        // Optional: Navigate to login screen
-        // Intent intent = new Intent(this, LoginActivity.class);
-        // intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        // startActivity(intent);
-        // finish();
+    private void performLogout() {
+        // Clear preferences or session if any
+        SharedPreferences.Editor editor = getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit();
+        editor.clear();
+        editor.apply();
+
+        Toast.makeText(this, "Logged out successfully", Toast.LENGTH_SHORT).show();
+
+        Intent intent = new Intent(this, LoginActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
     }
 
-    public static class UserProfile {
-        private String name, subtitle, phone, email, walletAmount;
-        private int ordersCount;
-
-        public UserProfile(String name, String subtitle, String phone, String email, String walletAmount, int ordersCount) {
-            this.name = name;
-            this.subtitle = subtitle;
-            this.phone = phone;
-            this.email = email;
-            this.walletAmount = walletAmount;
-            this.ordersCount = ordersCount;
-        }
-
-        public String getName() { return name; }
-        public String getSubtitle() { return subtitle; }
-        public String getPhone() { return phone; }
-        public String getEmail() { return email; }
-        public String getWalletAmount() { return walletAmount; }
-        public int getOrdersCount() { return ordersCount; }
-    }
-
+    // Inflate menu to add top menu bar options
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         MenuInflater inflater = getMenuInflater();
@@ -175,21 +124,24 @@ public class ProfileActivity extends AppCompatActivity {
         return true;
     }
 
+    // Handle top menu bar item clicks
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
 
         if (id == R.id.action_logout) {
-            showLogoutDialog();
-            return true;
-        } else if (id == R.id.action_settings) {
-            startActivity(new Intent(this, SettingActivity.class));
-            return true;
-        } else if (id == R.id.action_about) {
-            showToast("About coming soon");
+            confirmLogout();
             return true;
         } else if (id == R.id.user_profile) {
-            showToast("You are already on the profile screen.");
+            // Already in Profile, maybe just refresh or toast
+            Toast.makeText(this, "You are already on Profile", Toast.LENGTH_SHORT).show();
+            return true;
+        } else if (id == R.id.action_settings) {
+            Intent intent = new Intent(this, SettingActivity.class);
+            startActivity(intent);
+            return true;
+        } else if (id == R.id.action_about) {
+            Toast.makeText(this, "About selected", Toast.LENGTH_SHORT).show();
             return true;
         }
 
