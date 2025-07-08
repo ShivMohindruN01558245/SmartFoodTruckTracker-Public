@@ -6,6 +6,8 @@ package ca.streeteats.innovators.smartfoodtrucktracker;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuInflater;
 import android.view.View;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
@@ -208,5 +210,12 @@ public class ProfileActivity extends AppCompatActivity {
         public String getEmail() { return email; }
         public String getWalletAmount() { return walletAmount; }
         public int getOrdersCount() { return ordersCount; }
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        MenuInflater inflater = getMenuInflater();
+        inflater.inflate(R.menu.main, menu);
+        return true;
     }
 }
