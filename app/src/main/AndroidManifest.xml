@@ -62,6 +62,12 @@
             android:label="@string/app_name"
             android:theme="@style/Theme.SmartFoodTruckTracker.NoActionBar" />
 
+        <!-- Customer Order History Activity -->
+        <activity
+            android:name=".activities.OrderHistoryActivity"
+            android:exported="false"
+            android:theme="@style/Theme.SmartFoodTruckTracker.NoActionBar" />
+
         <!-- Other Activities -->
         <activity
             android:name=".fragments.owner.OrderHistoryActivity"
