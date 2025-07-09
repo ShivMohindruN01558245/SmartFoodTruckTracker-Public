@@ -74,6 +74,12 @@
             android:exported="false"
             android:theme="@style/Theme.SmartFoodTruckTracker.NoActionBar" />
 
+        <!-- Refer Friend Activity -->
+        <activity
+            android:name=".activities.ReferFriendActivity"
+            android:exported="false"
+            android:theme="@style/Theme.SmartFoodTruckTracker.NoActionBar" />
+
         <!-- Other Activities -->
         <activity
             android:name=".fragments.owner.OrderHistoryActivity"
