@@ -5,7 +5,7 @@ import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Patterns;
 import android.widget.*;
-import androidx.annotation.NonNull;
+
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.firebase.auth.FirebaseAuth;
@@ -60,9 +60,9 @@ public class RegisterActivity extends AppCompatActivity {
             Toast.makeText(this, "Please select a role", Toast.LENGTH_SHORT).show();
             return;
         }
+
         String role = ((RadioButton) findViewById(selectedRoleId)).getText().toString().toLowerCase();
 
-        // Validate fields
         if (TextUtils.isEmpty(name) || TextUtils.isEmpty(phone) ||
                 TextUtils.isEmpty(email) || TextUtils.isEmpty(password) || TextUtils.isEmpty(confirmPassword)) {
             Toast.makeText(this, "All fields are required", Toast.LENGTH_SHORT).show();
@@ -70,7 +70,7 @@ public class RegisterActivity extends AppCompatActivity {
         }
 
         if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-            emailInput.setError("Invalid email");
+            emailInput.setError("Invalid email format");
             return;
         }
 
@@ -85,11 +85,11 @@ public class RegisterActivity extends AppCompatActivity {
         }
 
         if (password.length() < 6) {
-            passwordInput.setError("Minimum 6 characters required");
+            passwordInput.setError("Password must be at least 6 characters");
             return;
         }
 
-        // Firebase sign up
+        // Proceed with Firebase registration
         mAuth.createUserWithEmailAndPassword(email, password)
                 .addOnSuccessListener(authResult -> {
                     String uid = mAuth.getCurrentUser().getUid();
@@ -109,7 +109,12 @@ public class RegisterActivity extends AppCompatActivity {
                             .addOnFailureListener(e ->
                                     Toast.makeText(this, "Failed to save user: " + e.getMessage(), Toast.LENGTH_SHORT).show());
                 })
-                .addOnFailureListener(e ->
-                        Toast.makeText(this, "Registration failed: " + e.getMessage(), Toast.LENGTH_SHORT).show());
+                .addOnFailureListener(e -> {
+                    if (e.getMessage() != null && e.getMessage().contains("email address is already in use")) {
+                        Toast.makeText(this, "This email is already registered. Please login instead.", Toast.LENGTH_LONG).show();
+                    } else {
+                        Toast.makeText(this, "Registration failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    }
+                });
     }
 }
