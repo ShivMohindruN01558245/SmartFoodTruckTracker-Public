@@ -64,9 +64,9 @@
         <activity
             android:name=".fragments.owner.OrderHistoryActivity"
             android:exported="false" />
-        <activity
-            android:name=".ItemCartActivity"
-            android:exported="false" />
+<!--        <activity-->
+<!--            android:name=".ItemCartActivity"-->
+<!--            android:exported="false" />-->
         <activity
             android:name=".fragments.customer.CartActivity"
             android:exported="false" />
