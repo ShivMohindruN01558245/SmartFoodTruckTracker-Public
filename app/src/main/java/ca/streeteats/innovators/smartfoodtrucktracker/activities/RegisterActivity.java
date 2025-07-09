@@ -63,6 +63,7 @@ public class RegisterActivity extends AppCompatActivity {
 
         String role = ((RadioButton) findViewById(selectedRoleId)).getText().toString().toLowerCase();
 
+        // Validation
         if (TextUtils.isEmpty(name) || TextUtils.isEmpty(phone) ||
                 TextUtils.isEmpty(email) || TextUtils.isEmpty(password) || TextUtils.isEmpty(confirmPassword)) {
             Toast.makeText(this, "All fields are required", Toast.LENGTH_SHORT).show();
@@ -89,7 +90,7 @@ public class RegisterActivity extends AppCompatActivity {
             return;
         }
 
-        // Proceed with Firebase registration
+        // Firebase create user
         mAuth.createUserWithEmailAndPassword(email, password)
                 .addOnSuccessListener(authResult -> {
                     String uid = mAuth.getCurrentUser().getUid();
@@ -99,6 +100,11 @@ public class RegisterActivity extends AppCompatActivity {
                     userData.put("phone", phone);
                     userData.put("email", email);
                     userData.put("role", role);
+
+                    // If user is an owner, also give them customer access
+                    if (role.equals("owner")) {
+                        userData.put("hasCustomerAccess", true);
+                    }
 
                     db.collection("users").document(uid).set(userData)
                             .addOnSuccessListener(unused -> {

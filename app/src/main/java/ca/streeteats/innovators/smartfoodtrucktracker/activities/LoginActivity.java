@@ -6,12 +6,7 @@ import android.os.Bundle;
 import android.text.method.HideReturnsTransformationMethod;
 import android.text.method.PasswordTransformationMethod;
 import android.util.Patterns;
-import android.widget.Button;
-import android.widget.CheckBox;
-import android.widget.EditText;
-import android.widget.ImageView;
-import android.widget.TextView;
-import android.widget.Toast;
+import android.widget.*;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
@@ -146,10 +141,10 @@ public class LoginActivity extends AppCompatActivity {
                                 if (documentSnapshot.exists()) {
                                     handleLoginSuccess(documentSnapshot, null, null);
                                 } else {
-                                    // First-time Google user
                                     Map<String, Object> userData = new HashMap<>();
                                     userData.put("email", acct.getEmail());
                                     userData.put("role", "customer");
+                                    userData.put("hasCustomerAccess", false);
 
                                     db.collection("users").document(uid).set(userData)
                                             .addOnSuccessListener(unused -> {
@@ -168,9 +163,11 @@ public class LoginActivity extends AppCompatActivity {
 
     private void handleLoginSuccess(DocumentSnapshot documentSnapshot, SharedPreferences prefs, String email) {
         String role = documentSnapshot.getString("role");
+        boolean hasCustomerAccess = documentSnapshot.getBoolean("hasCustomerAccess") != null &&
+                documentSnapshot.getBoolean("hasCustomerAccess");
 
-        if (prefs != null && rememberCheckbox.isChecked()) {
-            prefs.edit().putString("email", email).apply(); // Save only email
+        if (prefs != null && rememberCheckbox.isChecked() && email != null) {
+            prefs.edit().putString("email", email).apply();
         } else if (prefs != null) {
             prefs.edit().clear().apply();
         }
@@ -178,7 +175,9 @@ public class LoginActivity extends AppCompatActivity {
         Toast.makeText(this, "Login successful", Toast.LENGTH_SHORT).show();
 
         if ("owner".equalsIgnoreCase(role)) {
-            startActivity(new Intent(this, OwnerMainActivity.class));
+            Intent intent = new Intent(this, OwnerMainActivity.class);
+            intent.putExtra("hasCustomerAccess", hasCustomerAccess);
+            startActivity(intent);
         } else if ("customer".equalsIgnoreCase(role)) {
             startActivity(new Intent(this, CustomerMainActivity.class));
         } else {

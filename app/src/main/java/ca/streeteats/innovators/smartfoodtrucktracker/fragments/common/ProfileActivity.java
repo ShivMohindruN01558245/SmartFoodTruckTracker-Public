@@ -17,6 +17,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import ca.streeteats.innovators.smartfoodtrucktracker.R;
 import ca.streeteats.innovators.smartfoodtrucktracker.activities.LoginActivity;
 import ca.streeteats.innovators.smartfoodtrucktracker.activities.OrderHistoryActivity;
+import ca.streeteats.innovators.smartfoodtrucktracker.activities.OwnerMainActivity;
 import ca.streeteats.innovators.smartfoodtrucktracker.activities.PaymentActivity;
 import ca.streeteats.innovators.smartfoodtrucktracker.activities.PromotionsActivity;
 import ca.streeteats.innovators.smartfoodtrucktracker.activities.ReferFriendActivity;
@@ -27,6 +28,7 @@ public class ProfileActivity extends AppCompatActivity {
     private ImageButton btnBack;
     private TextView tvProfileAvatar, tvName, tvSubtitle, tvPhone, tvEmail, tvWalletAmount, tvOrdersCount;
     private LinearLayout menuFavorites, menuPayment, menuRefer, menuPromotions, menuOrderHistory, menuSettings, menuLogout;
+    private LinearLayout menuSwitchToOwner;
 
     private static final String PREFS_NAME = "AppSettingsPrefs";
 
@@ -57,6 +59,7 @@ public class ProfileActivity extends AppCompatActivity {
         menuOrderHistory = findViewById(R.id.menu_order_history);
         menuSettings = findViewById(R.id.menu_settings);
         menuLogout = findViewById(R.id.menu_logout);
+        menuSwitchToOwner = findViewById(R.id.menu_switch_to_owner); // new
     }
 
     private void setupClickListeners() {
@@ -64,32 +67,19 @@ public class ProfileActivity extends AppCompatActivity {
 
         menuFavorites.setOnClickListener(v -> Toast.makeText(this, "Your Favorites", Toast.LENGTH_SHORT).show());
 
-        menuPayment.setOnClickListener(v -> {
-            Intent intent = new Intent(ProfileActivity.this, PaymentActivity.class);
-            startActivity(intent);
-        });
+        menuPayment.setOnClickListener(v -> startActivity(new Intent(this, PaymentActivity.class)));
 
-        menuRefer.setOnClickListener(v -> {
-            Intent intent = new Intent(ProfileActivity.this, ReferFriendActivity.class);
-            startActivity(intent);
-        });
+        menuRefer.setOnClickListener(v -> startActivity(new Intent(this, ReferFriendActivity.class)));
 
-        menuPromotions.setOnClickListener(v -> {
-            Intent intent = new Intent(ProfileActivity.this, PromotionsActivity.class);
-            startActivity(intent);
-        });
+        menuPromotions.setOnClickListener(v -> startActivity(new Intent(this, PromotionsActivity.class)));
 
-        menuOrderHistory.setOnClickListener(v -> {
-            Intent intent = new Intent(ProfileActivity.this, OrderHistoryActivity.class);
-            startActivity(intent);
-        });
+        menuOrderHistory.setOnClickListener(v -> startActivity(new Intent(this, OrderHistoryActivity.class)));
 
-        menuSettings.setOnClickListener(v -> {
-            Intent intent = new Intent(ProfileActivity.this, SettingActivity.class);
-            startActivity(intent);
-        });
+        menuSettings.setOnClickListener(v -> startActivity(new Intent(this, SettingActivity.class)));
 
         menuLogout.setOnClickListener(v -> confirmLogout());
+
+        menuSwitchToOwner.setOnClickListener(v -> switchToOwner());
     }
 
     private void loadUserData() {
@@ -101,6 +91,17 @@ public class ProfileActivity extends AppCompatActivity {
         tvEmail.setText("emma.phillips@gmail.com");
         tvWalletAmount.setText("$140.00");
         tvOrdersCount.setText("12");
+    }
+
+    private void switchToOwner() {
+        SharedPreferences.Editor editor = getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit();
+        editor.putString("activeRole", "owner");
+        editor.apply();
+
+        Intent intent = new Intent(ProfileActivity.this, OwnerMainActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
     }
 
     private String getUserInitials(String fullName) {
@@ -152,8 +153,7 @@ public class ProfileActivity extends AppCompatActivity {
             Toast.makeText(this, "You are already on Profile", Toast.LENGTH_SHORT).show();
             return true;
         } else if (id == R.id.action_settings) {
-            Intent intent = new Intent(this, SettingActivity.class);
-            startActivity(intent);
+            startActivity(new Intent(this, SettingActivity.class));
             return true;
         } else if (id == R.id.action_about) {
             Toast.makeText(this, "About selected", Toast.LENGTH_SHORT).show();

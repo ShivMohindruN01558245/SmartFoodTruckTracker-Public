@@ -3,9 +3,14 @@
 
 package ca.streeteats.innovators.smartfoodtrucktracker.activities;
 
+import android.app.AlertDialog;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
-import android.app.AlertDialog;
+import android.view.View;
+import android.widget.Switch;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
@@ -17,6 +22,8 @@ import androidx.navigation.ui.NavigationUI;
 
 import com.google.android.material.navigation.NavigationView;
 import com.google.android.material.snackbar.Snackbar;
+
+import androidx.appcompat.widget.SwitchCompat;
 
 import ca.streeteats.innovators.smartfoodtrucktracker.R;
 import ca.streeteats.innovators.smartfoodtrucktracker.databinding.ActivityMainBinding;
@@ -51,17 +58,37 @@ public class OwnerMainActivity extends AppCompatActivity {
         NavigationUI.setupActionBarWithNavController(this, navController, mAppBarConfiguration);
         NavigationUI.setupWithNavController(navigationView, navController);
 
-        // ✅ Modern back press handling
+        // ✅ Handle Back Press with Confirmation
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
                 new AlertDialog.Builder(OwnerMainActivity.this)
                         .setTitle("Exit App")
                         .setMessage("Are you sure you want to exit?")
-                        .setIcon(R.drawable.ic_exit) // Replace with your actual icon
+                        .setIcon(R.drawable.ic_exit)
                         .setPositiveButton("Yes", (dialog, which) -> finish())
                         .setNegativeButton("No", null)
                         .show();
+            }
+        });
+
+        // ✅ Inflate and add the custom switch view to drawer header
+        View switchView = getLayoutInflater().inflate(R.layout.drawer_switch_item, navigationView, false);
+        navigationView.addHeaderView(switchView);
+
+        // Bind and handle toggle logic
+        TextView switchLabel = switchView.findViewById(R.id.switch_label);
+        SwitchCompat toggle = switchView.findViewById(R.id.switch_toggle);
+
+        toggle.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            if (isChecked) {
+                Toast.makeText(this, "Switching to Customer View...", Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(this, CustomerMainActivity.class);
+                intent.putExtra("fromOwner", true); // Optional
+                startActivity(intent);
+                finish(); // Finish owner activity to avoid stack buildup
+            } else {
+                Toast.makeText(this, "You are already in Owner View", Toast.LENGTH_SHORT).show();
             }
         });
     }
