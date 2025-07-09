@@ -21,4 +21,8 @@
     <string name="enable_notifications">Activer les notifications</string>
     <string name="select_theme">Sélectionnez un thème</string>
     <string name="adjust_font_size">Ajuster la taille de la police</string>
+    <string name="aaa_bbb_com">aaa@bbb.com</string>
+    <string name="order_history">Order History</string>
+    <string name="no_orders_yet">No orders yet</string>
+    <string name="your_order_history_will_appear_here">Your order history will appear here</string>
 </resources>

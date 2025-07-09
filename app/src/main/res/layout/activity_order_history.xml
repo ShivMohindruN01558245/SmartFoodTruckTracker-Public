@@ -20,14 +20,14 @@
             android:layout_height="32dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:src="@drawable/ic_back"
-            android:tint="#1D503A"
-            android:contentDescription="Back" />
+            android:contentDescription="Back"
+            app:tint="#1D503A" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerInParent="true"
-            android:text="Order History"
+            android:text="@string/order_history"
             android:textSize="20sp"
             android:textStyle="bold"
             android:textColor="#1D503A"
@@ -52,12 +52,12 @@
         <com.google.android.material.tabs.TabItem
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Active" />
+            android:text="@string/active" />
 
         <com.google.android.material.tabs.TabItem
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Completed" />
+            android:text="@string/completed" />
 
     </com.google.android.material.tabs.TabLayout>
 
@@ -87,13 +87,13 @@
             android:layout_width="100dp"
             android:layout_height="100dp"
             android:src="@drawable/ic_empty_orders"
-            android:tint="#CCCCCC"
-            android:layout_marginBottom="16dp" />
+            android:layout_marginBottom="16dp"
+            app:tint="#CCCCCC" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="No orders yet"
+            android:text="@string/no_orders_yet"
             android:textSize="18sp"
             android:textColor="#1D503A"
             android:textStyle="bold"
@@ -102,7 +102,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Your order history will appear here"
+            android:text="@string/your_order_history_will_appear_here"
             android:textSize="14sp"
             android:textColor="#888888"
             android:gravity="center" />
