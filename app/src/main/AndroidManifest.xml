@@ -7,6 +7,8 @@
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+
 
     <application
         android:allowBackup="true"
@@ -58,6 +60,24 @@
             android:name=".activities.OwnerMainActivity"
             android:exported="false"
             android:label="@string/app_name"
+            android:theme="@style/Theme.SmartFoodTruckTracker.NoActionBar" />
+
+        <!-- Customer Order History Activity -->
+        <activity
+            android:name=".activities.OrderHistoryActivity"
+            android:exported="false"
+            android:theme="@style/Theme.SmartFoodTruckTracker.NoActionBar" />
+
+        <!-- Promotions Activity -->
+        <activity
+            android:name=".activities.PromotionsActivity"
+            android:exported="false"
+            android:theme="@style/Theme.SmartFoodTruckTracker.NoActionBar" />
+
+        <!-- Refer Friend Activity -->
+        <activity
+            android:name=".activities.ReferFriendActivity"
+            android:exported="false"
             android:theme="@style/Theme.SmartFoodTruckTracker.NoActionBar" />
 
         <!-- Other Activities -->
