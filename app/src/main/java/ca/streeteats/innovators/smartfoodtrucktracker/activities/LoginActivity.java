@@ -68,10 +68,8 @@ public class LoginActivity extends AppCompatActivity {
 
         SharedPreferences prefs = getSharedPreferences("loginPrefs", MODE_PRIVATE);
         String savedEmail = prefs.getString("email", "");
-        String savedPassword = prefs.getString("password", "");
         if (!savedEmail.isEmpty()) {
             emailInput.setText(savedEmail);
-            passwordInput.setText(savedPassword);
             rememberCheckbox.setChecked(true);
         }
 
@@ -94,7 +92,7 @@ public class LoginActivity extends AppCompatActivity {
                         db.collection("users").document(uid)
                                 .get()
                                 .addOnSuccessListener(documentSnapshot ->
-                                        handleLoginSuccess(documentSnapshot, prefs, email, password))
+                                        handleLoginSuccess(documentSnapshot, prefs, email))
                                 .addOnFailureListener(e ->
                                         Toast.makeText(this, "Error reading user role: " + e.getMessage(), Toast.LENGTH_SHORT).show());
                     })
@@ -146,9 +144,9 @@ public class LoginActivity extends AppCompatActivity {
                             .get()
                             .addOnSuccessListener(documentSnapshot -> {
                                 if (documentSnapshot.exists()) {
-                                    handleLoginSuccess(documentSnapshot, null, null, null);
+                                    handleLoginSuccess(documentSnapshot, null, null);
                                 } else {
-                                    // First-time Google user: add to Firestore
+                                    // First-time Google user
                                     Map<String, Object> userData = new HashMap<>();
                                     userData.put("email", acct.getEmail());
                                     userData.put("role", "customer");
@@ -168,11 +166,11 @@ public class LoginActivity extends AppCompatActivity {
                         Toast.makeText(this, "Firebase auth failed: " + e.getMessage(), Toast.LENGTH_SHORT).show());
     }
 
-    private void handleLoginSuccess(DocumentSnapshot documentSnapshot, SharedPreferences prefs, String email, String password) {
+    private void handleLoginSuccess(DocumentSnapshot documentSnapshot, SharedPreferences prefs, String email) {
         String role = documentSnapshot.getString("role");
 
         if (prefs != null && rememberCheckbox.isChecked()) {
-            prefs.edit().putString("email", email).putString("password", password).apply();
+            prefs.edit().putString("email", email).apply(); // Save only email
         } else if (prefs != null) {
             prefs.edit().clear().apply();
         }
