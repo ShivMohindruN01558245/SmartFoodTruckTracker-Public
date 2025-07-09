@@ -32,14 +32,14 @@
                 app:tint="@color/primary_green" />
 
             <TextView
-                android:layout_width="0dp"
+                android:layout_width="302dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
+                android:gravity="center"
                 android:text="Refer Friend"
-                android:textSize="20sp"
-                android:textStyle="bold"
                 android:textColor="@color/primary_green"
-                android:gravity="center" />
+                android:textSize="20sp"
+                android:textStyle="bold" />
 
             <View
                 android:layout_width="40dp"

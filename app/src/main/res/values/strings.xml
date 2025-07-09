@@ -35,4 +35,6 @@
     <string name="completed">Completed</string>
     <string name="no_orders_yet">No orders yet</string>
     <string name="your_order_history_will_appear_here">Your order history will appear here</string>
+    <string name="appearance">Appearance</string>
+    <string name="display_settings">Display Settings</string>
 </resources>
