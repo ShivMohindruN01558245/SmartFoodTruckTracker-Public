@@ -27,7 +27,7 @@
             android:id="@+id/input_email"
             android:layout_width="match_parent"
             android:layout_height="50dp"
-            android:hint="aaa@bbb.com"
+            android:hint="@string/aaa_bbb_com"
             android:padding="12dp"
             android:inputType="textEmailAddress"
             android:background="@drawable/edittext_rounded_border"

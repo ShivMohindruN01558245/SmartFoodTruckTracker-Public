@@ -29,4 +29,10 @@
     <string name="user_profile" />
     <string name="default_web_client_id">default_web_client_id</string>
     <string name="back">\nback</string>
+    <string name="aaa_bbb_com">aaa@bbb.com</string>
+    <string name="order_history">Order History</string>
+    <string name="active">Active</string>
+    <string name="completed">Completed</string>
+    <string name="no_orders_yet">No orders yet</string>
+    <string name="your_order_history_will_appear_here">Your order history will appear here</string>
 </resources>
