@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "508787837936",
+    "project_id": "smartfoodtrucktracker-a2473",
+    "storage_bucket": "smartfoodtrucktracker-a2473.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:508787837936:android:d00d205b7658a6a69eeb35",
+        "android_client_info": {
+          "package_name": "ca.streeteats.innovators.smartfoodtrucktracker"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCETyWz4Eus4bH-tCnFFKKWrYkvqUZnmoY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#FEF1E1"
-    tools:context=".MainPage">
+    tools:context=".activities.CustomerMainActivity">
 
     <!-- Google Maps -->
     <com.google.android.gms.maps.MapView

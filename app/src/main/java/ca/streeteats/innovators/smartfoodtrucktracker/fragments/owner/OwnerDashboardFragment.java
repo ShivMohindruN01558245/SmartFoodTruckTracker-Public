@@ -4,7 +4,7 @@ Student ID: N01556548, N01558245, N01540737, N01558307
 Section Number: Group 3
 */
 
-package ca.streeteats.innovators.smartfoodtrucktracker;
+package ca.streeteats.innovators.smartfoodtrucktracker.fragments.owner;
 
 import android.os.Bundle;
 import androidx.annotation.NonNull;

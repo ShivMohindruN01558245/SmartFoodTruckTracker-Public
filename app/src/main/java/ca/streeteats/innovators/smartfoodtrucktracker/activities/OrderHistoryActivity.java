@@ -1,0 +1,167 @@
+package ca.streeteats.innovators.smartfoodtrucktracker.activities;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.ImageButton;
+import android.widget.LinearLayout;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.android.material.tabs.TabLayout;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import ca.streeteats.innovators.smartfoodtrucktracker.R;
+import ca.streeteats.innovators.smartfoodtrucktracker.adapters.OrderHistoryAdapter;
+import ca.streeteats.innovators.smartfoodtrucktracker.models.Order;
+import ca.streeteats.innovators.smartfoodtrucktracker.models.OrderItem;
+
+public class OrderHistoryActivity extends AppCompatActivity {
+
+    private RecyclerView recyclerViewOrders;
+    private OrderHistoryAdapter adapter;
+    private TabLayout tabLayout;
+    private LinearLayout emptyState;
+
+    private List<Order> activeOrders;
+    private List<Order> completedOrders;
+    private List<Order> currentOrders;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_order_history);
+
+        initializeViews();
+        setupTabLayout();
+        setupRecyclerView();  // MUST come before loadOrders()
+        loadOrders();         // MUST come after setupRecyclerView()
+    }
+
+    private void initializeViews() {
+        recyclerViewOrders = findViewById(R.id.recyclerViewOrders);
+        tabLayout = findViewById(R.id.tabLayout);
+        emptyState = findViewById(R.id.emptyState);
+
+        ImageButton btnBack = findViewById(R.id.btnBack);
+        btnBack.setOnClickListener(v -> finish());
+
+        activeOrders = new ArrayList<>();
+        completedOrders = new ArrayList<>();
+        currentOrders = new ArrayList<>();
+    }
+
+    private void setupTabLayout() {
+        tabLayout.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
+            @Override
+            public void onTabSelected(TabLayout.Tab tab) {
+                switch (tab.getPosition()) {
+                    case 0: // Active orders
+                        showActiveOrders();
+                        break;
+                    case 1: // Completed orders
+                        showCompletedOrders();
+                        break;
+                }
+            }
+
+            @Override
+            public void onTabUnselected(TabLayout.Tab tab) {}
+
+            @Override
+            public void onTabReselected(TabLayout.Tab tab) {}
+        });
+    }
+
+    private void setupRecyclerView() {
+        adapter = new OrderHistoryAdapter(currentOrders, new OrderHistoryAdapter.OnOrderClickListener() {
+            @Override
+            public void onTrackOrder(Order order) {
+                // TODO: Implement order tracking
+                Toast.makeText(OrderHistoryActivity.this,
+                        "Tracking order #" + order.getOrderNumber(), Toast.LENGTH_SHORT).show();
+            }
+
+            @Override
+            public void onContactTruck(Order order) {
+                // TODO: Implement contact functionality
+                Toast.makeText(OrderHistoryActivity.this,
+                        "Contacting " + order.getTruckName(), Toast.LENGTH_SHORT).show();
+            }
+
+            @Override
+            public void onReorder(Order order) {
+                // TODO: Implement reorder functionality
+                Toast.makeText(OrderHistoryActivity.this,
+                        "Reordering from " + order.getTruckName(), Toast.LENGTH_SHORT).show();
+            }
+        });
+
+        recyclerViewOrders.setLayoutManager(new LinearLayoutManager(this));
+        recyclerViewOrders.setAdapter(adapter);
+    }
+
+    private void loadOrders() {
+        // Sample active orders
+        List<OrderItem> items1 = new ArrayList<>();
+        items1.add(new OrderItem("Beef Tacos", 2, 12.00));
+        items1.add(new OrderItem("Chips & Salsa", 1, 5.00));
+        activeOrders.add(new Order("1234", "Delicious Tacos", "Today, 2:30 PM",
+                Order.OrderStatus.PREPARING, items1, 29.00));
+
+        List<OrderItem> items2 = new ArrayList<>();
+        items2.add(new OrderItem("Margherita Pizza", 1, 15.00));
+        items2.add(new OrderItem("Garlic Bread", 1, 6.00));
+        activeOrders.add(new Order("1235", "Pizza Paradise", "Today, 1:45 PM",
+                Order.OrderStatus.READY, items2, 21.00));
+
+        // Sample completed orders
+        List<OrderItem> items3 = new ArrayList<>();
+        items3.add(new OrderItem("Classic Burger", 2, 10.00));
+        items3.add(new OrderItem("French Fries", 2, 4.00));
+        items3.add(new OrderItem("Milkshake", 2, 6.00));
+        completedOrders.add(new Order("1230", "Burger Bonanza", "Yesterday, 6:30 PM",
+                Order.OrderStatus.DELIVERED, items3, 40.00));
+
+        List<OrderItem> items4 = new ArrayList<>();
+        items4.add(new OrderItem("California Roll", 2, 12.00));
+        items4.add(new OrderItem("Miso Soup", 2, 4.00));
+        completedOrders.add(new Order("1229", "Sushi on Wheels", "Dec 15, 7:00 PM",
+                Order.OrderStatus.DELIVERED, items4, 32.00));
+
+        // Show active orders by default
+        showActiveOrders();
+    }
+
+    private void showActiveOrders() {
+        currentOrders.clear();
+        currentOrders.addAll(activeOrders);
+        adapter.notifyDataSetChanged();
+
+        if (activeOrders.isEmpty()) {
+            emptyState.setVisibility(View.VISIBLE);
+            recyclerViewOrders.setVisibility(View.GONE);
+        } else {
+            emptyState.setVisibility(View.GONE);
+            recyclerViewOrders.setVisibility(View.VISIBLE);
+        }
+    }
+
+    private void showCompletedOrders() {
+        currentOrders.clear();
+        currentOrders.addAll(completedOrders);
+        adapter.notifyDataSetChanged();
+
+        if (completedOrders.isEmpty()) {
+            emptyState.setVisibility(View.VISIBLE);
+            recyclerViewOrders.setVisibility(View.GONE);
+        } else {
+            emptyState.setVisibility(View.GONE);
+            recyclerViewOrders.setVisibility(View.VISIBLE);
+        }
+    }
+}

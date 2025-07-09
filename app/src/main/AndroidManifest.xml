@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
+
     <!-- Required permissions -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+
 
     <application
         android:allowBackup="true"
@@ -17,49 +20,72 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.SmartFoodTruckTracker"
         tools:targetApi="31">
+
+        <!-- Google Maps API Key -->
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="AIzaSyDcplQRBx_NM_VPS65CwcUClC5cuhZmq64" />
+
+        <!-- Splash Activity - Launcher -->
         <activity
-            android:name=".OrderHistoryActivity"
+            android:name=".activities.SplashActivity"
+            android:exported="true"
+            android:theme="@style/SplashTheme">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Login Activity -->
+        <activity
+            android:name=".activities.LoginActivity"
+            android:exported="false"
+            android:theme="@style/Theme.SmartFoodTruckTracker.NoActionBar" />
+
+        <!-- Register Activity -->
+        <activity
+            android:name=".activities.RegisterActivity"
+            android:exported="false"
+            android:theme="@style/Theme.SmartFoodTruckTracker.NoActionBar" />
+
+        <!-- Customer Main Activity -->
+        <activity
+            android:name=".activities.CustomerMainActivity"
+            android:exported="false"
+            android:theme="@style/Theme.SmartFoodTruckTracker.NoActionBar" />
+
+        <!-- Owner Main Activity -->
+        <activity
+            android:name=".activities.OwnerMainActivity"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.SmartFoodTruckTracker.NoActionBar" />
+
+        <!-- Customer Order History Activity -->
+        <activity
+            android:name=".activities.OrderHistoryActivity"
+            android:exported="false"
+            android:theme="@style/Theme.SmartFoodTruckTracker.NoActionBar" />
+
+        <!-- Other Activities -->
+        <activity
+            android:name=".fragments.owner.OrderHistoryActivity"
             android:exported="false" />
         <activity
             android:name=".ItemCartActivity"
             android:exported="false" />
         <activity
-            android:name=".CartActivity"
+            android:name=".fragments.customer.CartActivity"
             android:exported="false" />
         <activity
-            android:name=".SettingActivity"
+            android:name=".fragments.common.SettingActivity"
             android:exported="false" />
-
-        <meta-data
-            android:name="com.google.android.geo.API_KEY"
-            android:value="AIzaSyDcplQRBx_NM_VPS65CwcUClC5cuhZmq64" /> <!-- Splash Activity - This is the launcher activity -->
         <activity
-            android:name=".SplashActivity"
-            android:exported="true"
-            android:theme="@style/SplashTheme">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity> <!-- Login Activity -->
-        <activity
-            android:name=".LoginActivity"
+            android:name=".fragments.common.ProfileActivity"
             android:exported="false"
-            android:theme="@style/Theme.SmartFoodTruckTracker.NoActionBar" /> <!-- Main Page Activity -->
-        <activity
-            android:name=".MainPage"
-            android:exported="false"
-            android:theme="@style/Theme.SmartFoodTruckTracker.NoActionBar" /> <!-- Profile Activity -->
-        <activity
-            android:name=".ProfileActivity"
-            android:exported="false"
-            android:theme="@style/Theme.SmartFoodTruckTracker.NoActionBar" /> <!-- MainActivity (if you still need it) -->
-        <activity
-            android:name=".MainActivity"
-            android:exported="false"
-            android:label="@string/app_name"
             android:theme="@style/Theme.SmartFoodTruckTracker.NoActionBar" />
+
     </application>
 
 </manifest>

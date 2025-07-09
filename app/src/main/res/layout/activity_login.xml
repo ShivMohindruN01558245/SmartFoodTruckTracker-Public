@@ -93,8 +93,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Login"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="#FFA726"
+            android:textColor="@color/black"
+            android:backgroundTint="#FEF1E1"
             android:textStyle="bold"
             android:textAllCaps="false"
             android:paddingVertical="14dp" />
@@ -115,8 +115,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Sign In With Google"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="#FFA726"
+            android:textColor="@color/black"
+            android:backgroundTint="#FEF1E1"
             android:textStyle="bold"
             android:textAllCaps="false"
             android:paddingVertical="14dp" />
