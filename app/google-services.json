@@ -12,7 +12,20 @@
           "package_name": "ca.streeteats.innovators.smartfoodtrucktracker"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "508787837936-i9oipflq8ndhfkvbtqscsgcdqr9jhohq.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "ca.streeteats.innovators.smartfoodtrucktracker",
+            "certificate_hash": "a9e6e753ed81c1e76b9cbdc7c38301352c424c92"
+          }
+        },
+        {
+          "client_id": "508787837936-l7psn712nmn3tjkln29bif9ogkpv7rrm.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyCETyWz4Eus4bH-tCnFFKKWrYkvqUZnmoY"
@@ -20,7 +33,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "508787837936-l7psn712nmn3tjkln29bif9ogkpv7rrm.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }
