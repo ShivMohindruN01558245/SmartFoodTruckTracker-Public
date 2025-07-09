@@ -17,6 +17,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import ca.streeteats.innovators.smartfoodtrucktracker.R;
 import ca.streeteats.innovators.smartfoodtrucktracker.activities.LoginActivity;
 import ca.streeteats.innovators.smartfoodtrucktracker.activities.OrderHistoryActivity;
+import ca.streeteats.innovators.smartfoodtrucktracker.activities.PromotionsActivity;
 import ca.streeteats.innovators.smartfoodtrucktracker.fragments.common.SettingActivity;
 
 public class ProfileActivity extends AppCompatActivity {
@@ -62,7 +63,10 @@ public class ProfileActivity extends AppCompatActivity {
         menuFavorites.setOnClickListener(v -> Toast.makeText(this, "Your Favorites", Toast.LENGTH_SHORT).show());
         menuPayment.setOnClickListener(v -> Toast.makeText(this, "Payment Methods", Toast.LENGTH_SHORT).show());
         menuRefer.setOnClickListener(v -> Toast.makeText(this, "Tell Your Friend", Toast.LENGTH_SHORT).show());
-        menuPromotions.setOnClickListener(v -> Toast.makeText(this, "Promotions", Toast.LENGTH_SHORT).show());
+        menuPromotions.setOnClickListener(v -> {
+            Intent intent = new Intent(ProfileActivity.this, PromotionsActivity.class);
+            startActivity(intent);
+        });
         menuOrderHistory.setOnClickListener(v -> {
             Intent intent = new Intent(ProfileActivity.this, OrderHistoryActivity.class);
             startActivity(intent);

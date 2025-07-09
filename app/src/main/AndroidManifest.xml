@@ -68,6 +68,12 @@
             android:exported="false"
             android:theme="@style/Theme.SmartFoodTruckTracker.NoActionBar" />
 
+        <!-- Promotions Activity -->
+        <activity
+            android:name=".activities.PromotionsActivity"
+            android:exported="false"
+            android:theme="@style/Theme.SmartFoodTruckTracker.NoActionBar" />
+
         <!-- Other Activities -->
         <activity
             android:name=".fragments.owner.OrderHistoryActivity"
