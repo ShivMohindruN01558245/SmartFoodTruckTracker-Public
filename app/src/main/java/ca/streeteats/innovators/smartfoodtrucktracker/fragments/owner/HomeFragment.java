@@ -1,13 +1,11 @@
 package ca.streeteats.innovators.smartfoodtrucktracker.fragments.owner;
 
-
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import android.widget.Toast;
+import android.widget.*;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -25,33 +23,27 @@ public class HomeFragment extends Fragment {
     private LinearLayout activeOrdersContainer;
     private MaterialCardView cardMenuManagement, cardAnalytics, cardLocation, cardReviews;
 
+    private static final String STATUS_OPEN = "OPEN";
+    private static final String STATUS_CLOSED = "CLOSED";
+
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_home, container, false);
-
         initializeViews(view);
         setupClickListeners();
         loadDashboardData();
-
         return view;
     }
 
     private void initializeViews(View view) {
-        // Text Views
         tvOwnerName = view.findViewById(R.id.tvOwnerName);
         tvStatusText = view.findViewById(R.id.tvStatusText);
         tvTodayRevenue = view.findViewById(R.id.tvTodayRevenue);
         tvTodayOrders = view.findViewById(R.id.tvTodayOrders);
         tvViewAllOrders = view.findViewById(R.id.tvViewAllOrders);
-
-        // Switch
         switchStatus = view.findViewById(R.id.switchStatus);
-
-        // Containers
         activeOrdersContainer = view.findViewById(R.id.activeOrdersContainer);
-
-        // Quick Action Cards
         cardMenuManagement = view.findViewById(R.id.cardMenuManagement);
         cardAnalytics = view.findViewById(R.id.cardAnalytics);
         cardLocation = view.findViewById(R.id.cardLocation);
@@ -59,93 +51,78 @@ public class HomeFragment extends Fragment {
     }
 
     private void setupClickListeners() {
-        // Status Switch
+        // Status Toggle Switch
         switchStatus.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            if (isChecked) {
-                tvStatusText.setText("OPEN");
-                tvStatusText.setTextColor(getResources().getColor(R.color.green));
-                Toast.makeText(getContext(), "Your food truck is now OPEN", Toast.LENGTH_SHORT).show();
-            } else {
-                tvStatusText.setText("CLOSED");
-                tvStatusText.setTextColor(getResources().getColor(R.color.red));
-                Toast.makeText(getContext(), "Your food truck is now CLOSED", Toast.LENGTH_SHORT).show();
-            }
+            setStatusUI(isChecked);
             updateTruckStatus(isChecked);
         });
 
-        // View All Orders
         tvViewAllOrders.setOnClickListener(v -> {
-            // Navigate to Orders Fragment
             Toast.makeText(getContext(), "Navigate to Orders", Toast.LENGTH_SHORT).show();
-            // TODO: Implement navigation to orders fragment
+            // TODO: Replace with actual navigation
         });
 
-        // Quick Action Cards
-        cardMenuManagement.setOnClickListener(v -> {
-            Toast.makeText(getContext(), "Opening Menu Management", Toast.LENGTH_SHORT).show();
-            // TODO: Navigate to Menu Management
-        });
+        cardMenuManagement.setOnClickListener(v ->
+                Toast.makeText(getContext(), "Opening Menu Management", Toast.LENGTH_SHORT).show());
 
-        cardAnalytics.setOnClickListener(v -> {
-            Toast.makeText(getContext(), "Opening Analytics", Toast.LENGTH_SHORT).show();
-            // TODO: Navigate to Analytics
-        });
+        cardAnalytics.setOnClickListener(v ->
+                Toast.makeText(getContext(), "Opening Analytics", Toast.LENGTH_SHORT).show());
 
-        cardLocation.setOnClickListener(v -> {
-            Toast.makeText(getContext(), "Opening Location Settings", Toast.LENGTH_SHORT).show();
-            // TODO: Navigate to Location/Map
-        });
+        cardLocation.setOnClickListener(v ->
+                Toast.makeText(getContext(), "Opening Location Settings", Toast.LENGTH_SHORT).show());
 
-        cardReviews.setOnClickListener(v -> {
-            Toast.makeText(getContext(), "Opening Reviews", Toast.LENGTH_SHORT).show();
-            // TODO: Navigate to Reviews
-        });
+        cardReviews.setOnClickListener(v ->
+                Toast.makeText(getContext(), "Opening Reviews", Toast.LENGTH_SHORT).show());
 
-        // Sample Accept Order Button
         View sampleOrderCard = activeOrdersContainer.getChildAt(0);
         if (sampleOrderCard != null) {
             View acceptButton = sampleOrderCard.findViewById(R.id.btnAcceptOrder);
             if (acceptButton != null) {
-                acceptButton.setOnClickListener(v -> {
-                    Toast.makeText(getContext(), "Order Accepted!", Toast.LENGTH_SHORT).show();
-                    // TODO: Implement order acceptance logic
-                });
+                acceptButton.setOnClickListener(v ->
+                        Toast.makeText(getContext(), "Order Accepted!", Toast.LENGTH_SHORT).show());
             }
         }
     }
 
     private void loadDashboardData() {
-        // TODO: Load actual data from backend/database
-
-        // Set sample data
+        // Replace this with real Firebase data fetch
         tvOwnerName.setText("John's Tacos");
         tvTodayRevenue.setText("$1,234");
         tvTodayOrders.setText("45");
 
-        // Load active orders
+        // Sample default toggle
+        boolean truckOpen = true;
+        switchStatus.setChecked(truckOpen);
+        setStatusUI(truckOpen);
+
         loadActiveOrders();
     }
 
-    private void loadActiveOrders() {
-        // TODO: Load actual active orders from backend
-        // For now, the sample order is already in the layout
-
-        // You would typically:
-        // 1. Clear activeOrdersContainer
-        // 2. Fetch orders from API/Database
-        // 3. Inflate order cards dynamically
-        // 4. Add them to activeOrdersContainer
+    private void setStatusUI(boolean isOpen) {
+        if (isOpen) {
+            tvStatusText.setText(STATUS_OPEN);
+            tvStatusText.setTextColor(getResources().getColor(R.color.green, null));
+            Toast.makeText(getContext(), "Your food truck is now OPEN", Toast.LENGTH_SHORT).show();
+        } else {
+            tvStatusText.setText(STATUS_CLOSED);
+            tvStatusText.setTextColor(getResources().getColor(R.color.red, null));
+            Toast.makeText(getContext(), "Your food truck is now CLOSED", Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void updateTruckStatus(boolean isOpen) {
-        // TODO: Update truck status in backend/database
-        // This would typically make an API call to update the truck's status
+        // TODO: Update this status in Firestore or Firebase Realtime Database
+        // Example:
+        // db.collection("trucks").document(uid).update("open", isOpen);
+    }
+
+    private void loadActiveOrders() {
+        // TODO: Fetch from database and dynamically populate
     }
 
     @Override
     public void onResume() {
         super.onResume();
-        // Refresh dashboard data when fragment resumes
-        loadDashboardData();
+        loadDashboardData(); // Refresh data
     }
 }

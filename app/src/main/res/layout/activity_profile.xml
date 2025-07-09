@@ -360,6 +360,27 @@
                     android:textColor="@color/logout_red"
                     android:textStyle="bold" />
             </LinearLayout>
+            <!-- Switch to Owner View -->
+            <LinearLayout
+                android:id="@+id/menu_switch_to_owner"
+                style="@style/MenuItemStyle">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_people"
+                    app:tint="@color/primary_green"
+                    android:layout_marginEnd="20dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Switch to Owner View"
+                    android:textSize="16sp"
+                    android:textColor="@color/text_primary"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
         </LinearLayout>
     </LinearLayout>
 </ScrollView>

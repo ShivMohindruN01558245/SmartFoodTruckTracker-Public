@@ -28,6 +28,7 @@
             android:id="@+id/nav_reviews"
             android:icon="@drawable/ic_star"
             android:title="Reviews" />
+
     </group>
 
     <item android:title="Account">
