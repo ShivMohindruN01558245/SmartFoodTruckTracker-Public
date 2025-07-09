@@ -7,8 +7,7 @@
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
-
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:allowBackup="true"
@@ -74,6 +73,12 @@
             android:exported="false"
             android:theme="@style/Theme.SmartFoodTruckTracker.NoActionBar" />
 
+        <!-- Payment Activity -->
+        <activity
+            android:name=".activities.PaymentActivity"
+            android:exported="false"
+            android:theme="@style/Theme.SmartFoodTruckTracker.NoActionBar" />
+
         <!-- Refer Friend Activity -->
         <activity
             android:name=".activities.ReferFriendActivity"
@@ -84,20 +89,19 @@
         <activity
             android:name=".fragments.owner.OrderHistoryActivity"
             android:exported="false" />
-<!--        <activity-->
-<!--            android:name=".ItemCartActivity"-->
-<!--            android:exported="false" />-->
+
         <activity
             android:name=".fragments.customer.CartActivity"
             android:exported="false" />
+
         <activity
             android:name=".fragments.common.SettingActivity"
             android:exported="false" />
+
         <activity
             android:name=".fragments.common.ProfileActivity"
             android:exported="false"
             android:theme="@style/Theme.SmartFoodTruckTracker.NoActionBar" />
 
     </application>
-
 </manifest>

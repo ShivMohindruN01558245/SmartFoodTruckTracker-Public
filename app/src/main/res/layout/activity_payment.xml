@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:background="@color/background_cream"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Top bar with back button -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp"
+        android:background="@color/background_cream"
+        android:elevation="2dp">
+
+        <ImageButton
+            android:id="@+id/btn_back_payment"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_arrow_back"
+            android:contentDescription="Back"
+            android:tint="@color/primary_green" />
+    </LinearLayout>
+
+    <!-- Scrollable content -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:padding="24dp"
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <!-- Title -->
+            <TextView
+                android:text="Payment Method"
+                android:textSize="22sp"
+                android:textColor="@color/primary_green"
+                android:textStyle="bold"
+                android:layout_marginBottom="24dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <!-- Card UI Preview -->
+            <ImageView
+                android:id="@+id/cardPreviewImage"
+                android:layout_width="match_parent"
+                android:layout_height="220dp"
+                android:layout_marginBottom="24dp"
+                android:layout_marginTop="8dp"
+                android:scaleType="centerCrop"
+                android:adjustViewBounds="true"
+                android:src="@drawable/card_mockup" />
+
+            <!-- Name -->
+            <EditText
+                android:id="@+id/nameEditText"
+                android:hint="Name on Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/edit_text_bg"
+                android:padding="12dp" />
+
+            <!-- Card Number -->
+            <EditText
+                android:id="@+id/cardNumberEditText"
+                android:hint="Card Number"
+                android:inputType="number"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/edit_text_bg"
+                android:padding="12dp"
+                android:layout_marginTop="12dp" />
+
+            <!-- Expiry & CVV -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="12dp">
+
+                <EditText
+                    android:id="@+id/expiryEditText"
+                    android:layout_weight="1"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:hint="MM/YY"
+                    android:inputType="text"
+                    android:background="@drawable/edit_text_bg"
+                    android:padding="12dp" />
+
+                <Space android:layout_width="12dp" android:layout_height="wrap_content" />
+
+                <EditText
+                    android:id="@+id/cvvEditText"
+                    android:layout_weight="1"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:hint="CVV"
+                    android:inputType="numberPassword"
+                    android:background="@drawable/edit_text_bg"
+                    android:padding="12dp" />
+            </LinearLayout>
+
+            <!-- Save checkbox -->
+            <CheckBox
+                android:id="@+id/saveCardCheckBox"
+                android:layout_marginTop="12dp"
+                android:text="Save this card details"
+                android:textColor="@color/text_primary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <!-- Done button -->
+            <Button
+                android:id="@+id/doneButton"
+                android:text="Done"
+                android:layout_marginTop="20dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@android:color/white"
+                android:backgroundTint="@color/primary_green" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -17,6 +17,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import ca.streeteats.innovators.smartfoodtrucktracker.R;
 import ca.streeteats.innovators.smartfoodtrucktracker.activities.LoginActivity;
 import ca.streeteats.innovators.smartfoodtrucktracker.activities.OrderHistoryActivity;
+import ca.streeteats.innovators.smartfoodtrucktracker.activities.PaymentActivity;
 import ca.streeteats.innovators.smartfoodtrucktracker.activities.PromotionsActivity;
 import ca.streeteats.innovators.smartfoodtrucktracker.activities.ReferFriendActivity;
 import ca.streeteats.innovators.smartfoodtrucktracker.fragments.common.SettingActivity;
@@ -62,23 +63,32 @@ public class ProfileActivity extends AppCompatActivity {
         btnBack.setOnClickListener(v -> finish());
 
         menuFavorites.setOnClickListener(v -> Toast.makeText(this, "Your Favorites", Toast.LENGTH_SHORT).show());
-        menuPayment.setOnClickListener(v -> Toast.makeText(this, "Payment Methods", Toast.LENGTH_SHORT).show());
+
+        menuPayment.setOnClickListener(v -> {
+            Intent intent = new Intent(ProfileActivity.this, PaymentActivity.class);
+            startActivity(intent);
+        });
+
         menuRefer.setOnClickListener(v -> {
             Intent intent = new Intent(ProfileActivity.this, ReferFriendActivity.class);
             startActivity(intent);
         });
+
         menuPromotions.setOnClickListener(v -> {
             Intent intent = new Intent(ProfileActivity.this, PromotionsActivity.class);
             startActivity(intent);
         });
+
         menuOrderHistory.setOnClickListener(v -> {
             Intent intent = new Intent(ProfileActivity.this, OrderHistoryActivity.class);
             startActivity(intent);
         });
+
         menuSettings.setOnClickListener(v -> {
             Intent intent = new Intent(ProfileActivity.this, SettingActivity.class);
             startActivity(intent);
         });
+
         menuLogout.setOnClickListener(v -> confirmLogout());
     }
 
@@ -112,7 +122,6 @@ public class ProfileActivity extends AppCompatActivity {
     }
 
     private void performLogout() {
-        // Clear preferences or session if any
         SharedPreferences.Editor editor = getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit();
         editor.clear();
         editor.apply();
@@ -125,7 +134,6 @@ public class ProfileActivity extends AppCompatActivity {
         finish();
     }
 
-    // Inflate menu to add top menu bar options
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         MenuInflater inflater = getMenuInflater();
@@ -133,7 +141,6 @@ public class ProfileActivity extends AppCompatActivity {
         return true;
     }
 
-    // Handle top menu bar item clicks
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
@@ -142,7 +149,6 @@ public class ProfileActivity extends AppCompatActivity {
             confirmLogout();
             return true;
         } else if (id == R.id.user_profile) {
-            // Already in Profile, maybe just refresh or toast
             Toast.makeText(this, "You are already on Profile", Toast.LENGTH_SHORT).show();
             return true;
         } else if (id == R.id.action_settings) {
