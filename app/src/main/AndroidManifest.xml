@@ -86,9 +86,7 @@
             android:theme="@style/Theme.SmartFoodTruckTracker.NoActionBar" />
 
         <!-- Other Activities -->
-        <activity
-            android:name=".fragments.owner.OrderHistoryActivity"
-            android:exported="false" />
+
 
         <activity
             android:name=".fragments.customer.CartActivity"

@@ -28,7 +28,7 @@
                 android:id="@+id/ivTruckIcon"
                 android:layout_width="50dp"
                 android:layout_height="50dp"
-                android:background="@drawable/circle_background_small"
+                android:background="@drawable/circle_light_green_bg"
                 android:padding="12dp"
                 android:src="@drawable/ic_food_truck"
                 android:tint="#FC350B" />

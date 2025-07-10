@@ -62,7 +62,7 @@
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="12dp"
             android:layout_marginBottom="16dp"
-            android:background="@drawable/drag_handle" />
+            android:background="@drawable/code_background" />
 
         <!-- Search & Filter -->
         <LinearLayout
