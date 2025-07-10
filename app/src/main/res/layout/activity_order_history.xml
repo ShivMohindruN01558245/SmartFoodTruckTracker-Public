@@ -19,7 +19,7 @@
             android:layout_width="32dp"
             android:layout_height="32dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
-            android:src="@drawable/ic_back"
+            android:src="@drawable/ic_arrow_back"
             android:contentDescription="Back"
             app:tint="#1D503A" />
 
@@ -41,7 +41,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="16dp"
-        android:background="@drawable/tab_background"
+        android:background="@drawable/edit_text_bg"
         app:tabIndicatorColor="#FC350B"
         app:tabIndicatorHeight="3dp"
         app:tabSelectedTextColor="#FC350B"
