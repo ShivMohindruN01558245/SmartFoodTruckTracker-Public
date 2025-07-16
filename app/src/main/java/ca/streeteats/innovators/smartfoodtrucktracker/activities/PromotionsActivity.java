@@ -18,6 +18,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import ca.streeteats.innovators.smartfoodtrucktracker.R;
 import ca.streeteats.innovators.smartfoodtrucktracker.fragments.common.ProfileActivity;
+import ca.streeteats.innovators.smartfoodtrucktracker.fragments.common.SettingActivity;
 
 public class PromotionsActivity extends AppCompatActivity {
 
@@ -97,7 +98,6 @@ public class PromotionsActivity extends AppCompatActivity {
         return true;
     }
 
-    // Handle menu item clicks (including logout and profile)
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
@@ -106,20 +106,36 @@ public class PromotionsActivity extends AppCompatActivity {
             confirmLogout();
             return true;
         } else if (id == R.id.user_profile) {
-            Intent intent = new Intent(this, ProfileActivity.class);
-            startActivity(intent);
+            if (isCurrentActivity("ProfileActivity")) {
+                Toast.makeText(this, "You are already in Profile", Toast.LENGTH_SHORT).show();
+            } else {
+                startActivity(new Intent(this, ProfileActivity.class));
+            }
             return true;
         } else if (id == R.id.action_settings) {
-            // Already in Settings, just show a toast or do nothing
-            Toast.makeText(this, "You are already in Settings", Toast.LENGTH_SHORT).show();
+            if (isCurrentActivity("SettingActivity")) {
+                Toast.makeText(this, "You are already in Settings", Toast.LENGTH_SHORT).show();
+            } else {
+                startActivity(new Intent(this, SettingActivity.class));
+            }
             return true;
-        } else if (id == R.id.action_about) {
-            Toast.makeText(this, "About selected", Toast.LENGTH_SHORT).show();
+        } else if (id == R.id.action_order_history) {
+            if (isCurrentActivity("OrderHistoryActivity")) {
+                Toast.makeText(this, "You are already in Order History", Toast.LENGTH_SHORT).show();
+            } else {
+                startActivity(new Intent(this, OrderHistoryActivity.class));
+            }
             return true;
         }
 
         return super.onOptionsItemSelected(item);
     }
+
+    private boolean isCurrentActivity(String activityName) {
+        String currentActivityName = this.getClass().getSimpleName();
+        return currentActivityName.equals(activityName);
+    }
+
 
     private void confirmLogout() {
         new AlertDialog.Builder(this)
