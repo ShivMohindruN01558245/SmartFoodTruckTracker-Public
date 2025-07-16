@@ -4,15 +4,21 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import ca.streeteats.innovators.smartfoodtrucktracker.R;
+import ca.streeteats.innovators.smartfoodtrucktracker.fragments.common.ProfileActivity;
 
 public class ReferFriendActivity extends AppCompatActivity {
 
@@ -21,6 +27,7 @@ public class ReferFriendActivity extends AppCompatActivity {
     private LinearLayout btnCopyCode;
     private LinearLayout btnShareMessenger, btnShareWhatsApp, btnShareGmail, btnShareSkype;
     private TextView tvFriendsInvited, tvBusinessesInvited;
+    private static final String PREFS_NAME = "AppSettingsPrefs";
 
     private String referralCode = "HFDKJF FDKJ 4345"; // Example referral code
 
@@ -108,5 +115,59 @@ public class ReferFriendActivity extends AppCompatActivity {
         } catch (Exception e) {
             Toast.makeText(this, "No email app found", Toast.LENGTH_SHORT).show();
         }
+    }
+    // Inflate menu to add logout and profile options in the toolbar
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        MenuInflater inflater = getMenuInflater();
+        inflater.inflate(R.menu.main, menu);
+        return true;
+    }
+
+    // Handle menu item clicks (including logout and profile)
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        int id = item.getItemId();
+
+        if (id == R.id.action_logout) {
+            confirmLogout();
+            return true;
+        } else if (id == R.id.user_profile) {
+            Intent intent = new Intent(this, ProfileActivity.class);
+            startActivity(intent);
+            return true;
+        } else if (id == R.id.action_settings) {
+            // Already in Settings, just show a toast or do nothing
+            Toast.makeText(this, "You are already in Settings", Toast.LENGTH_SHORT).show();
+            return true;
+        } else if (id == R.id.action_about) {
+            Toast.makeText(this, "About selected", Toast.LENGTH_SHORT).show();
+            return true;
+        }
+
+        return super.onOptionsItemSelected(item);
+    }
+
+    private void confirmLogout() {
+        new AlertDialog.Builder(this)
+                .setTitle("Log Out")
+                .setMessage("Are you sure you want to log out?")
+                .setPositiveButton("Log Out", (dialog, which) -> performLogout())
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
+    private void performLogout() {
+        // Clear preferences or session if any
+        SharedPreferences.Editor editor = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).edit();
+        editor.clear();
+        editor.apply();
+
+        Toast.makeText(this, "Logged out successfully", Toast.LENGTH_SHORT).show();
+
+        Intent intent = new Intent(this, LoginActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
     }
 }

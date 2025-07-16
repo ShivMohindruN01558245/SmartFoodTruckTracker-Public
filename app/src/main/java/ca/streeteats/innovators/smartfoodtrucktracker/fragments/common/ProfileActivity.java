@@ -1,5 +1,6 @@
 package ca.streeteats.innovators.smartfoodtrucktracker.fragments.common;
 
+import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
@@ -135,6 +136,7 @@ public class ProfileActivity extends AppCompatActivity {
         finish();
     }
 
+    // Inflate menu to add logout and profile options in the toolbar
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         MenuInflater inflater = getMenuInflater();
@@ -142,6 +144,7 @@ public class ProfileActivity extends AppCompatActivity {
         return true;
     }
 
+    // Handle menu item clicks (including logout and profile)
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
@@ -150,10 +153,12 @@ public class ProfileActivity extends AppCompatActivity {
             confirmLogout();
             return true;
         } else if (id == R.id.user_profile) {
-            Toast.makeText(this, "You are already on Profile", Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(this, ProfileActivity.class);
+            startActivity(intent);
             return true;
         } else if (id == R.id.action_settings) {
-            startActivity(new Intent(this, SettingActivity.class));
+            // Already in Settings, just show a toast or do nothing
+            Toast.makeText(this, "You are already in Settings", Toast.LENGTH_SHORT).show();
             return true;
         } else if (id == R.id.action_about) {
             Toast.makeText(this, "About selected", Toast.LENGTH_SHORT).show();
