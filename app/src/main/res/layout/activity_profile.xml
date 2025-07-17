@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- activity_profile.xml -->
+
+
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -8,28 +10,30 @@
     android:background="@color/background_cream"
     tools:context=".fragments.common.ProfileActivity">
 
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- Header with back button and edit -->
+
+
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:paddingHorizontal="16dp"
+            android:layout_height="72dp"
             android:background="@color/background_cream"
-            android:elevation="2dp">
+            android:elevation="2dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp">
 
             <ImageButton
                 android:id="@+id/btn_back"
                 android:layout_width="40dp"
                 android:layout_height="40dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:src="@drawable/ic_arrow_back"
                 android:contentDescription="Back"
+                android:src="@drawable/ic_arrow_back"
                 app:tint="@color/primary_green" />
 
             <View
@@ -42,18 +46,21 @@
                 android:layout_width="40dp"
                 android:layout_height="40dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:src="@drawable/ic_edit"
                 android:contentDescription="Edit"
+                android:src="@drawable/ic_edit"
                 app:tint="@color/primary_green" />
 
         </LinearLayout>
 
         <!-- Profile Section -->
+
+        <!-- Stats Section -->
+
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
+            android:layout_height="259dp"
             android:gravity="center"
+            android:orientation="vertical"
             android:padding="32dp">
 
             <!-- Profile Image -->
@@ -61,92 +68,92 @@
                 android:id="@+id/tv_profile_avatar"
                 android:layout_width="80dp"
                 android:layout_height="80dp"
+                android:layout_marginBottom="16dp"
                 android:background="@drawable/circle_avatar_bg"
+                android:gravity="center"
                 android:text="EP"
                 android:textColor="@android:color/white"
                 android:textSize="28sp"
-                android:textStyle="bold"
-                android:gravity="center"
-                android:layout_marginBottom="16dp" />
+                android:textStyle="bold" />
 
             <!-- Name -->
+
             <TextView
                 android:id="@+id/tv_name"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
                 android:text="Emma Phillips"
-                android:textSize="24sp"
-                android:textStyle="bold"
                 android:textColor="@color/primary_green"
-                android:layout_marginBottom="4dp" />
+                android:textSize="24sp"
+                android:textStyle="bold" />
 
             <!-- Subtitle -->
             <TextView
                 android:id="@+id/tv_subtitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
                 android:text="Emma_da_best"
-                android:textSize="16sp"
                 android:textColor="@color/text_secondary"
-                android:layout_marginBottom="24dp" />
+                android:textSize="16sp" />
 
             <!-- Contact Info -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_marginBottom="24dp">
+                android:layout_marginBottom="24dp"
+                android:orientation="vertical">
 
                 <!-- Phone -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
+                    android:layout_marginBottom="12dp"
                     android:gravity="center_vertical"
-                    android:layout_marginBottom="12dp">
+                    android:orientation="horizontal">
 
                     <ImageView
                         android:layout_width="20dp"
                         android:layout_height="20dp"
+                        android:layout_marginEnd="16dp"
                         android:src="@drawable/ic_phone"
-                        app:tint="@color/primary_green"
-                        android:layout_marginEnd="16dp" />
+                        app:tint="@color/primary_green" />
 
                     <TextView
                         android:id="@+id/tv_phone"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="(581) 307-6902"
-                        android:textSize="16sp"
-                        android:textColor="@color/text_secondary" />
+                        android:textColor="@color/text_secondary"
+                        android:textSize="16sp" />
                 </LinearLayout>
 
                 <!-- Email -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical">
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
                     <ImageView
                         android:layout_width="20dp"
                         android:layout_height="20dp"
+                        android:layout_marginEnd="16dp"
                         android:src="@drawable/ic_email"
-                        app:tint="@color/primary_green"
-                        android:layout_marginEnd="16dp" />
+                        app:tint="@color/primary_green" />
 
                     <TextView
                         android:id="@+id/tv_email"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="emma.phillips@gmail.com"
-                        android:textSize="16sp"
-                        android:textColor="@color/text_secondary" />
+                        android:textColor="@color/text_secondary"
+                        android:textSize="16sp" />
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Stats Section -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

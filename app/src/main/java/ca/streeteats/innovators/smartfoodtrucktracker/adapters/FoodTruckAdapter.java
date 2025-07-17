@@ -87,7 +87,7 @@ public class FoodTruckAdapter extends RecyclerView.Adapter<FoodTruckAdapter.Food
             if (truck.isOpen()) {
                 statusIndicator.setBackgroundResource(R.drawable.status_open);
             } else {
-                statusIndicator.setBackgroundResource(R.drawable.status_closed);
+                statusIndicator.setBackgroundResource(R.drawable.filter_button_background);
             }
 
             // Set favorite button state

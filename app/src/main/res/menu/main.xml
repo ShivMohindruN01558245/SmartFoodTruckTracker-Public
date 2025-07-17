@@ -25,8 +25,8 @@
         app:showAsAction="never"/>
 
     <item
-        android:id="@+id/action_about"
-        android:title="About"
+        android:id="@+id/action_order_history"
+        android:title="@string/orderhistory"
         android:orderInCategory="103"
         app:showAsAction="never"/>
 </menu>

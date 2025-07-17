@@ -207,7 +207,7 @@
                     <ImageView
                         android:layout_width="30dp"
                         android:layout_height="30dp"
-                        android:src="@drawable/ic_call"
+                        android:src="@drawable/outline_call_24"
                         app:tint="@android:color/white" />
 
                 </LinearLayout>

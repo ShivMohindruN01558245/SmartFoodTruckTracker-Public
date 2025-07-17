@@ -1,5 +1,6 @@
 package ca.streeteats.innovators.smartfoodtrucktracker.fragments.common;
 
+import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
@@ -135,6 +136,7 @@ public class ProfileActivity extends AppCompatActivity {
         finish();
     }
 
+    // Inflate menu to add logout and profile options in the toolbar
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         MenuInflater inflater = getMenuInflater();
@@ -150,16 +152,34 @@ public class ProfileActivity extends AppCompatActivity {
             confirmLogout();
             return true;
         } else if (id == R.id.user_profile) {
-            Toast.makeText(this, "You are already on Profile", Toast.LENGTH_SHORT).show();
+            if (isCurrentActivity("ProfileActivity")) {
+                Toast.makeText(this, "You are already in Profile", Toast.LENGTH_SHORT).show();
+            } else {
+                startActivity(new Intent(this, ProfileActivity.class));
+            }
             return true;
         } else if (id == R.id.action_settings) {
-            startActivity(new Intent(this, SettingActivity.class));
+            if (isCurrentActivity("SettingActivity")) {
+                Toast.makeText(this, "You are already in Settings", Toast.LENGTH_SHORT).show();
+            } else {
+                startActivity(new Intent(this, SettingActivity.class));
+            }
             return true;
-        } else if (id == R.id.action_about) {
-            Toast.makeText(this, "About selected", Toast.LENGTH_SHORT).show();
+        } else if (id == R.id.action_order_history) {
+            if (isCurrentActivity("OrderHistoryActivity")) {
+                Toast.makeText(this, "You are already in Order History", Toast.LENGTH_SHORT).show();
+            } else {
+                startActivity(new Intent(this, OrderHistoryActivity.class));
+            }
             return true;
         }
 
         return super.onOptionsItemSelected(item);
     }
+
+    private boolean isCurrentActivity(String activityName) {
+        String currentActivityName = this.getClass().getSimpleName();
+        return currentActivityName.equals(activityName);
+    }
+
 }
