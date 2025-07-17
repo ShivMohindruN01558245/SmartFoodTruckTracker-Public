@@ -98,5 +98,10 @@
             android:exported="false"
            />
 
+        <activity
+            android:name=".fragments.common.BaseActivity"
+            android:exported="false"
+            />
+
     </application>
 </manifest>
