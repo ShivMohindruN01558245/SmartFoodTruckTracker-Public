@@ -35,6 +35,9 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.textfield.TextInputEditText;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -267,19 +270,41 @@ public class CustomerMainActivity extends AppCompatActivity implements OnMapRead
             }
         }
     }
-
     private void initializeFoodTruckData() {
-        originalFoodTrucks.add(new FoodTruck("Delicious Tacos", "Mexican • Fast Food", 37.7849, -122.4094, true, 4.5f, 0.3f));
-        originalFoodTrucks.add(new FoodTruck("Pizza Paradise", "Italian • Pizza", 37.7749, -122.4194, true, 4.2f, 0.7f));
-        originalFoodTrucks.add(new FoodTruck("Burger Bonanza", "American • Burgers", 37.7649, -122.4294, false, 4.8f, 1.2f));
-        originalFoodTrucks.add(new FoodTruck("Sushi on Wheels", "Japanese • Sushi", 37.7549, -122.4394, true, 4.6f, 1.8f));
-        originalFoodTrucks.add(new FoodTruck("BBQ Express", "American • BBQ", 37.7449, -122.4494, true, 4.3f, 2.1f));
-        originalFoodTrucks.add(new FoodTruck("Thai Street Food", "Thai • Asian", 37.7349, -122.4594, true, 4.4f, 2.5f));
+        FirebaseFirestore.getInstance().collection("trucks")
+                .get()
+                .addOnSuccessListener(querySnapshot -> {
+                    originalFoodTrucks.clear();
 
-        foodTrucks.addAll(originalFoodTrucks);
-        adapter.notifyDataSetChanged();
-        addFoodTruckMarkers();
+                    for (DocumentSnapshot doc : querySnapshot.getDocuments()) {
+                        String name = doc.getString("name");
+                        String foodType = doc.getString("foodType");
+                        Double latitude = doc.getDouble("latitude");
+                        Double longitude = doc.getDouble("longitude");
+                        Boolean openValue = doc.getBoolean("open"); // ✅ FIXED: Correct field name
+                        boolean isOpen = openValue != null && openValue;
+                        float rating = doc.getDouble("rating") != null ? doc.getDouble("rating").floatValue() : 4.0f;
+
+                        // ✅ Skip if coordinates are missing or zero (optional cleanup)
+                        if (latitude == null || longitude == null || (latitude == 0 && longitude == 0)) {
+                            continue;
+                        }
+
+                        FoodTruck truck = new FoodTruck(name, foodType, latitude, longitude, isOpen, rating, 0.0f);
+                        truck.setFavorite(false); // Optional: initialize favorite status
+                        originalFoodTrucks.add(truck);
+                    }
+
+                    foodTrucks.clear();
+                    foodTrucks.addAll(originalFoodTrucks);
+                    adapter.notifyDataSetChanged();
+                    addFoodTruckMarkers();
+                })
+                .addOnFailureListener(e -> {
+                    Toast.makeText(this, "Failed to load trucks from Firestore", Toast.LENGTH_SHORT).show();
+                });
     }
+
 
     private void filterFoodTrucks(String query) {
         List<FoodTruck> filteredList = new ArrayList<>();

@@ -13,17 +13,15 @@
             android:icon="@drawable/ic_orders"
             android:title="Orders" />
         <item
-            android:id="@+id/nav_menu"
-            android:icon="@drawable/ic_menu_book"
-            android:title="Menu Management" />
+            android:id="@+id/nav_owner_location"
+            android:title="Update Location"
+            android:icon="@drawable/ic_location" />
+
         <item
             android:id="@+id/nav_analytics"
             android:icon="@drawable/ic_analytics"
             android:title="Analytics" />
-        <item
-            android:id="@+id/nav_location"
-            android:icon="@drawable/ic_location"
-            android:title="Location" />
+
         <item
             android:id="@+id/nav_reviews"
             android:icon="@drawable/ic_star"
