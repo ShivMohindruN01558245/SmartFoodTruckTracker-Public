@@ -12,6 +12,16 @@
         android:orientation="vertical"
         android:padding="16dp">
 
+        <!-- ViewModel Placeholder -->
+        <TextView
+            android:id="@+id/textHome"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Placeholder text from ViewModel"
+            android:textSize="16sp"
+            android:textColor="#444444"
+            android:layout_marginBottom="8dp" />
+
         <!-- Welcome Section -->
         <TextView
             android:layout_width="wrap_content"
@@ -152,6 +162,58 @@
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
 
+        <!-- View All Orders Label -->
+        <TextView
+            android:id="@+id/tvViewAllOrders"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="View All Orders"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:textColor="#333333"
+            android:layout_marginBottom="8dp" />
+
+        <!-- Order Cards Container -->
+        <LinearLayout
+            android:id="@+id/activeOrdersContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="16dp"
+            android:layout_marginBottom="20dp">
+
+            <!-- 🟢 Sample Order Card with Accept Button -->
+            <LinearLayout
+                android:id="@+id/sampleOrderCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="12dp"
+                android:layout_marginBottom="8dp"
+                android:elevation="4dp">
+
+                <TextView
+                    android:id="@+id/tvOrderSummary"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Order #123 - 2x Burger, 1x Fries"
+                    android:textColor="#333"
+                    android:textStyle="bold"
+                    android:textSize="14sp" />
+
+                <Button
+                    android:id="@+id/btnAcceptOrder"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Accept"
+                    android:textColor="@android:color/white"
+                    android:backgroundTint="@color/green" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+
         <!-- Quick Actions -->
         <TextView
             android:layout_width="wrap_content"
@@ -192,13 +254,13 @@
                     <ImageView
                         android:layout_width="48dp"
                         android:layout_height="48dp"
-                        android:src="@drawable/ic_menu_book"
+                        android:src="@drawable/ic_food_truck"
                         app:tint="#6200EE" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Menu"
+                        android:text="Truck Info"
                         android:textSize="16sp"
                         android:textColor="#333333"
                         android:layout_marginTop="8dp" />
