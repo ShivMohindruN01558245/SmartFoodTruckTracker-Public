@@ -108,7 +108,7 @@ public class CustomerMainActivity extends AppCompatActivity implements OnMapRead
                 new AlertDialog.Builder(CustomerMainActivity.this)
                         .setTitle("Exit App")
                         .setMessage("Are you sure you want to exit?")
-                        .setIcon(R.drawable.ic_exit)
+                        .setIcon(R.drawable.ic_arrow_back)
                         .setPositiveButton("Yes", (dialog, which) -> finish())
                         .setNegativeButton("No", null)
                         .show();

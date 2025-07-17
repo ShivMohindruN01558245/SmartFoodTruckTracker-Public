@@ -65,7 +65,7 @@ public class OwnerMainActivity extends AppCompatActivity {
                 new AlertDialog.Builder(OwnerMainActivity.this)
                         .setTitle("Exit App")
                         .setMessage("Are you sure you want to exit?")
-                        .setIcon(R.drawable.ic_exit)
+                        .setIcon(R.drawable.ic_arrow_back)
                         .setPositiveButton("Yes", (dialog, which) -> finish())
                         .setNegativeButton("No", null)
                         .show();
