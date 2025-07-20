@@ -135,6 +135,7 @@ public class OwnerDashboardFragment extends Fragment {
         EditText etFoodType = dialogView.findViewById(R.id.etFoodType);
 
         // Pre-fill if truck data exists
+        FoodTruck currentTruck = null;
         if (currentTruck != null) {
             etTruckName.setText(currentTruck.getName());
             etFoodType.setText(currentTruck.getFoodType());
