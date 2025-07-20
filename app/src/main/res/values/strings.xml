@@ -38,4 +38,15 @@
     <string name="appearance">Appearance</string>
     <string name="display_settings">Display Settings</string>
     <string name="orderhistory">Order History</string>
+
+    <!-- Menu Categories -->
+    <string-array name="menu_categories">
+        <item>Appetizers</item>
+        <item>Main Course</item>
+        <item>Sides</item>
+        <item>Desserts</item>
+        <item>Beverages</item>
+        <item>Specials</item>
+    </string-array>
+
 </resources>

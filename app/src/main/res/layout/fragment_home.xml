@@ -17,7 +17,7 @@
             android:id="@+id/textHome"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Placeholder text from ViewModel"
+            android:text="."
             android:textSize="16sp"
             android:textColor="#444444"
             android:layout_marginBottom="8dp" />
