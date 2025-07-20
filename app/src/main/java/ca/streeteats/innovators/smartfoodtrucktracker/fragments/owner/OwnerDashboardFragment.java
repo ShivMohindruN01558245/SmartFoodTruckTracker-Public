@@ -17,6 +17,8 @@ import com.google.android.material.switchmaterial.SwitchMaterial;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
+import androidx.navigation.Navigation;
+
 
 import java.util.HashMap;
 import java.util.Map;
@@ -76,7 +78,7 @@ public class OwnerDashboardFragment extends Fragment {
 //            showTruckInfoDialog();
 //        });
 
-        cardAnalytics.setOnClickListener(v -> Toast.makeText(getContext(), "Opening Analytics", Toast.LENGTH_SHORT).show());
+        cardAnalytics.setOnClickListener(v -> Navigation.findNavController(v).navigate(R.id.nav_analytics));
         cardLocation.setOnClickListener(v -> Toast.makeText(getContext(), "Opening Location Settings", Toast.LENGTH_SHORT).show());
         cardReviews.setOnClickListener(v -> Toast.makeText(getContext(), "Opening Reviews", Toast.LENGTH_SHORT).show());
 
