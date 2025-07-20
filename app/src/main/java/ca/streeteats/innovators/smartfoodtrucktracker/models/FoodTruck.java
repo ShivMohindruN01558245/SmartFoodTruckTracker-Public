@@ -14,6 +14,10 @@ public class FoodTruck {
     private boolean isFavorite;
     private String imageUrl;
 
+    // Add this no-argument constructor - REQUIRED for Firebase
+    public FoodTruck() {
+        // Default constructor required for calls to DataSnapshot.getValue(FoodTruck.class)
+    }
     public FoodTruck(String name, String foodType, double latitude, double longitude,
                      boolean isOpen, float rating, float distance) {
         this.name = name;
