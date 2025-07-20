@@ -25,14 +25,14 @@ import androidx.core.content.ContextCompat;
 import ca.streeteats.innovators.smartfoodtrucktracker.R;
 import ca.streeteats.innovators.smartfoodtrucktracker.activities.LoginActivity;
 import ca.streeteats.innovators.smartfoodtrucktracker.activities.OrderHistoryActivity;
-import ca.streeteats.innovators.smartfoodtrucktracker.fragments.common.ProfileActivity;
 
 public class SettingActivity extends AppCompatActivity {
 
     private ImageButton btnBack;
     private Switch switchLockPortrait;
     private Switch switchNotifications;
-    private LinearLayout themeSelector, fontSizeSelector;
+    private LinearLayout themeSelector;
+    private LinearLayout fontSizeSelector;
 
     private static final String PREFS_NAME = "AppSettingsPrefs";
     private static final String PREF_LOCK_PORTRAIT = "LockPortrait";
@@ -47,7 +47,7 @@ public class SettingActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         SharedPreferences sharedPreferences = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
 
-        // Apply Theme
+        // Apply saved theme
         int themeMode = sharedPreferences.getInt(PREF_SELECTED_THEME, 2);
         switch (themeMode) {
             case 0:
@@ -61,7 +61,7 @@ public class SettingActivity extends AppCompatActivity {
                 break;
         }
 
-        // Apply Font Size
+        // Apply saved font size
         int fontSize = sharedPreferences.getInt(PREF_FONT_SIZE, 1);
         applyFontSize(fontSize);
 
@@ -75,6 +75,7 @@ public class SettingActivity extends AppCompatActivity {
             setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
         }
 
+        // Initialize views
         btnBack = findViewById(R.id.btn_back);
         switchLockPortrait = findViewById(R.id.switchLockPortrait);
         switchNotifications = findViewById(R.id.switchNotifications);
@@ -84,8 +85,10 @@ public class SettingActivity extends AppCompatActivity {
         switchLockPortrait.setChecked(isPortraitLocked);
         switchNotifications.setChecked(isNotificationsEnabled);
 
+        // Back button
         btnBack.setOnClickListener(v -> finish());
 
+        // Lock Portrait switch
         switchLockPortrait.setOnCheckedChangeListener((buttonView, isChecked) -> {
             sharedPreferences.edit().putBoolean(PREF_LOCK_PORTRAIT, isChecked).apply();
             if (isChecked) {
@@ -95,6 +98,7 @@ public class SettingActivity extends AppCompatActivity {
             }
         });
 
+        // Notifications switch
         switchNotifications.setOnCheckedChangeListener((buttonView, isChecked) -> {
             sharedPreferences.edit().putBoolean(PREF_NOTIFICATIONS_ENABLED, isChecked).apply();
 
@@ -107,6 +111,7 @@ public class SettingActivity extends AppCompatActivity {
             }
         });
 
+        // Theme selection dialog
         themeSelector.setOnClickListener(v -> {
             int selected = sharedPreferences.getInt(PREF_SELECTED_THEME, 2);
             new AlertDialog.Builder(this)
@@ -115,12 +120,13 @@ public class SettingActivity extends AppCompatActivity {
                         sharedPreferences.edit().putInt(PREF_SELECTED_THEME, which).apply();
                         Toast.makeText(this, "Theme set to: " + themes[which], Toast.LENGTH_SHORT).show();
                         dialog.dismiss();
-                        recreate(); // reload to apply theme
+                        recreate();
                     })
                     .setNegativeButton("Cancel", null)
                     .show();
         });
 
+        // Font size selection dialog
         fontSizeSelector.setOnClickListener(v -> {
             int selected = sharedPreferences.getInt(PREF_FONT_SIZE, 1);
             new AlertDialog.Builder(this)
@@ -129,7 +135,7 @@ public class SettingActivity extends AppCompatActivity {
                         sharedPreferences.edit().putInt(PREF_FONT_SIZE, which).apply();
                         Toast.makeText(this, "Font size set to: " + fontSizes[which], Toast.LENGTH_SHORT).show();
                         dialog.dismiss();
-                        recreate(); // reload to apply font size
+                        recreate();
                     })
                     .setNegativeButton("Cancel", null)
                     .show();
@@ -140,23 +146,24 @@ public class SettingActivity extends AppCompatActivity {
         float scale;
         switch (fontSizeIndex) {
             case 0:
-                scale = 0.85f; // Small
-                break;
-            case 1:
-                scale = 1.0f;  // Medium (default)
+                scale = 0.85f;
                 break;
             case 2:
-                scale = 1.15f; // Large
+                scale = 1.15f;
                 break;
+            case 1:
             default:
                 scale = 1.0f;
         }
 
         getResources().getConfiguration().fontScale = scale;
-        getResources().updateConfiguration(getResources().getConfiguration(), getResources().getDisplayMetrics());
+        getResources().updateConfiguration(
+                getResources().getConfiguration(),
+                getResources().getDisplayMetrics()
+        );
     }
 
-    // Inflate menu to add logout and profile options in the toolbar
+    // Inflate menu (Logout, Profile, Settings, Order History)
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         MenuInflater inflater = getMenuInflater();
@@ -164,6 +171,7 @@ public class SettingActivity extends AppCompatActivity {
         return true;
     }
 
+    // Handle toolbar menu item clicks
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
@@ -198,11 +206,10 @@ public class SettingActivity extends AppCompatActivity {
     }
 
     private boolean isCurrentActivity(String activityName) {
-        String currentActivityName = this.getClass().getSimpleName();
-        return currentActivityName.equals(activityName);
+        return getClass().getSimpleName().equals(activityName);
     }
 
-
+    // Logout confirmation dialog
     private void confirmLogout() {
         new AlertDialog.Builder(this)
                 .setTitle("Log Out")
@@ -212,8 +219,8 @@ public class SettingActivity extends AppCompatActivity {
                 .show();
     }
 
+    // Perform logout and clear preferences
     private void performLogout() {
-        // Clear preferences or session if any
         SharedPreferences.Editor editor = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).edit();
         editor.clear();
         editor.apply();
