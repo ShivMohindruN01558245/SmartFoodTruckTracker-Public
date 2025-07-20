@@ -14,14 +14,12 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.gms.auth.api.signin.*;
 import com.google.android.gms.common.api.ApiException;
 import com.google.android.gms.tasks.Task;
-import com.google.firebase.auth.*;
+import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 
-import java.util.HashMap;
-import java.util.Map;
-
 import ca.streeteats.innovators.smartfoodtrucktracker.R;
+import ca.streeteats.innovators.smartfoodtrucktracker.repositories.AuthRepository;
 
 public class LoginActivity extends AppCompatActivity {
 
@@ -38,6 +36,8 @@ public class LoginActivity extends AppCompatActivity {
     private FirebaseFirestore db;
     private GoogleSignInClient mGoogleSignInClient;
 
+    private AuthRepository authRepo;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -53,6 +53,7 @@ public class LoginActivity extends AppCompatActivity {
 
         mAuth = FirebaseAuth.getInstance();
         db = FirebaseFirestore.getInstance();
+        authRepo = new AuthRepository();
 
         GoogleSignInOptions gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
                 .requestIdToken(getString(R.string.default_web_client_id))
@@ -123,42 +124,32 @@ public class LoginActivity extends AppCompatActivity {
             Task<GoogleSignInAccount> task = GoogleSignIn.getSignedInAccountFromIntent(data);
             try {
                 GoogleSignInAccount account = task.getResult(ApiException.class);
-                firebaseAuthWithGoogle(account);
+                handleGoogleSignIn(account);
             } catch (ApiException e) {
                 Toast.makeText(this, "Google sign-in failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
             }
         }
     }
 
-    private void firebaseAuthWithGoogle(GoogleSignInAccount acct) {
-        AuthCredential credential = GoogleAuthProvider.getCredential(acct.getIdToken(), null);
-        mAuth.signInWithCredential(credential)
-                .addOnSuccessListener(authResult -> {
-                    String uid = mAuth.getCurrentUser().getUid();
-                    db.collection("users").document(uid)
-                            .get()
-                            .addOnSuccessListener(documentSnapshot -> {
-                                if (documentSnapshot.exists()) {
-                                    handleLoginSuccess(documentSnapshot, null, null);
-                                } else {
-                                    Map<String, Object> userData = new HashMap<>();
-                                    userData.put("email", acct.getEmail());
-                                    userData.put("role", "customer");
-                                    userData.put("hasCustomerAccess", false);
+    private void handleGoogleSignIn(GoogleSignInAccount acct) {
+        authRepo.signInWithGoogle(acct, new AuthRepository.OnAuthCompleteListener() {
+            @Override
+            public void onSuccess(DocumentSnapshot snapshot) {
+                handleLoginSuccess(snapshot, null, null);
+            }
 
-                                    db.collection("users").document(uid).set(userData)
-                                            .addOnSuccessListener(unused -> {
-                                                Toast.makeText(this, "New Google user created", Toast.LENGTH_SHORT).show();
-                                                startActivity(new Intent(this, CustomerMainActivity.class));
-                                                finish();
-                                            })
-                                            .addOnFailureListener(e ->
-                                                    Toast.makeText(this, "Error saving user: " + e.getMessage(), Toast.LENGTH_SHORT).show());
-                                }
-                            });
-                })
-                .addOnFailureListener(e ->
-                        Toast.makeText(this, "Firebase auth failed: " + e.getMessage(), Toast.LENGTH_SHORT).show());
+            @Override
+            public void onNewUserCreated() {
+                Toast.makeText(LoginActivity.this, "New Google user created", Toast.LENGTH_SHORT).show();
+                startActivity(new Intent(LoginActivity.this, CustomerMainActivity.class));
+                finish();
+            }
+
+            @Override
+            public void onFailure(Exception e) {
+                Toast.makeText(LoginActivity.this, "Auth failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
     private void handleLoginSuccess(DocumentSnapshot documentSnapshot, SharedPreferences prefs, String email) {
