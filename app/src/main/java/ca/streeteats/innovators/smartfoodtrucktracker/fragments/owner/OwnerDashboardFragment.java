@@ -100,7 +100,7 @@ public class OwnerDashboardFragment extends Fragment {
         db.collection("trucks").document(uid).get()
                 .addOnSuccessListener(document -> {
                     if (!document.exists()) {
-                        // ✅ Corrected constructor call (removed uid from arguments, added 0.0f distance)
+
                         FoodTruck truck = new FoodTruck(
                                 "My Food Truck",   // name
                                 "Fast Food",        // foodType
