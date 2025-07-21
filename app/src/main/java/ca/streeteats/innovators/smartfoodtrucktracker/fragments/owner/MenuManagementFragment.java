@@ -175,11 +175,29 @@ public class MenuManagementFragment extends Fragment {
     }
 
     private void addMenuItem(String name, String description, double price, String category, boolean available) {
-        MenuItem newItem = new MenuItem(name, description, price, category, available);
+        Log.d("MenuManagement", "Starting addMenuItem - name: " + name + ", price: " + price + ", category: " + category);
+
+        if (uid == null) {
+            Log.e("MenuManagement", "UID is null!");
+            Toast.makeText(getContext(), "User not logged in", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        Log.d("MenuManagement", "UID: " + uid);
+
+        MenuItem newItem = new MenuItem();
+        newItem.setName(name);
+        newItem.setDescription(description);
+        newItem.setPrice(price);
+        newItem.setCategory(category);
+        newItem.setAvailable(available);
+
+        Log.d("MenuManagement", "Created MenuItem object successfully");
 
         db.collection("trucks").document(uid).collection("menu")
                 .add(newItem)
                 .addOnSuccessListener(documentReference -> {
+                    Log.d("MenuManagement", "Successfully added to Firestore with ID: " + documentReference.getId());
                     newItem.setId(documentReference.getId());
                     menuItems.add(newItem);
                     menuAdapter.notifyItemInserted(menuItems.size() - 1);
@@ -187,8 +205,9 @@ public class MenuManagementFragment extends Fragment {
                     Toast.makeText(getContext(), "Item added successfully", Toast.LENGTH_SHORT).show();
                 })
                 .addOnFailureListener(e -> {
-                    Log.e("MenuManagement", "Failed to add item", e);
-                    Toast.makeText(getContext(), "Failed to add item", Toast.LENGTH_SHORT).show();
+                    Log.e("MenuManagement", "Failed to add item to Firestore", e);
+                    Log.e("MenuManagement", "Error message: " + e.getMessage());
+                    Toast.makeText(getContext(), "Failed to add item: " + e.getMessage(), Toast.LENGTH_LONG).show();
                 });
     }
 
