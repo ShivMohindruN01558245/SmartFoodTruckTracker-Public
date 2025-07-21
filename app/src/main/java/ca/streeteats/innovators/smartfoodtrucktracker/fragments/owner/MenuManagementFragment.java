@@ -32,7 +32,7 @@ public class MenuManagementFragment extends Fragment {
 
     private RecyclerView recyclerViewMenu;
     private FloatingActionButton fabAddItem;
-    private TextView tvEmptyState;
+    private LinearLayout llEmptyState;
     private MenuItemAdapter menuAdapter;
     private List<MenuItem> menuItems;
 
@@ -58,7 +58,7 @@ public class MenuManagementFragment extends Fragment {
     private void initializeViews(View view) {
         recyclerViewMenu = view.findViewById(R.id.recyclerViewMenu);
         fabAddItem = view.findViewById(R.id.fabAddItem);
-        tvEmptyState = view.findViewById(R.id.tvEmptyState);
+        llEmptyState = view.findViewById(R.id.tvEmptyState);
     }
 
     private void setupRecyclerView() {
@@ -99,10 +99,10 @@ public class MenuManagementFragment extends Fragment {
 
     private void updateEmptyState() {
         if (menuItems.isEmpty()) {
-            tvEmptyState.setVisibility(View.VISIBLE);
+            llEmptyState.setVisibility(View.VISIBLE);
             recyclerViewMenu.setVisibility(View.GONE);
         } else {
-            tvEmptyState.setVisibility(View.GONE);
+            llEmptyState.setVisibility(View.GONE);
             recyclerViewMenu.setVisibility(View.VISIBLE);
         }
     }

@@ -35,4 +35,10 @@
         android:label="@string/menu_slideshow"
         tools:layout="@layout/fragment_slideshow" />
 
+    <fragment
+        android:id="@+id/nav_menu_management"
+        android:name="ca.streeteats.innovators.smartfoodtrucktracker.fragments.owner.MenuManagementFragment"
+        android:label="Menu Management"
+        tools:layout="@layout/fragment_menu_management" />
+
 </navigation>

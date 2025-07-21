@@ -73,6 +73,14 @@ public class OwnerDashboardFragment extends Fragment {
         });
 
 //        tvViewAllOrders.setOnClickListener(v -> Toast.makeText(getContext(), "Navigate to Orders", Toast.LENGTH_SHORT).show());
+
+        // Navigate to Menu Management (temporary toast)
+        cardMenuManagement.setOnClickListener(v -> {
+            Log.d("OwnerDashboard", "Menu Management card clicked");
+            Toast.makeText(getContext(), "Menu Management - Coming Soon!", Toast.LENGTH_SHORT).show();
+            Navigation.findNavController(v).navigate(R.id.nav_menu_management);
+        });
+
 //        cardMenuManagement.setOnClickListener(v -> {
 //            Log.d("OwnerDashboard", "Truck Info card clicked");
 //            showTruckInfoDialog();
@@ -100,7 +108,7 @@ public class OwnerDashboardFragment extends Fragment {
         db.collection("trucks").document(uid).get()
                 .addOnSuccessListener(document -> {
                     if (!document.exists()) {
-
+                        // ✅ Corrected constructor call (removed uid from arguments, added 0.0f distance)
                         FoodTruck truck = new FoodTruck(
                                 "My Food Truck",   // name
                                 "Fast Food",        // foodType
@@ -127,58 +135,6 @@ public class OwnerDashboardFragment extends Fragment {
                 })
                 .addOnFailureListener(e -> Log.e("OwnerDashboard", "Failed to check truck", e));
     }
-
-//    private void showTruckInfoDialog() {
-//        AlertDialog.Builder builder = new AlertDialog.Builder(requireContext());
-//        LayoutInflater inflater = LayoutInflater.from(getContext());
-//        View dialogView = inflater.inflate(R.layout.dialog_truck_info, null);
-//
-//        EditText etTruckName = dialogView.findViewById(R.id.etTruckName);
-//        EditText etFoodType = dialogView.findViewById(R.id.etFoodType);
-//
-//        // Pre-fill if truck data exists
-//        FoodTruck currentTruck = null;
-//        if (currentTruck != null) {
-//            etTruckName.setText(currentTruck.getName());
-//            etFoodType.setText(currentTruck.getFoodType());
-//        }
-//
-//        builder.setView(dialogView)
-//                .setTitle("Update Truck Info")
-//                .setPositiveButton("Update", (dialog, which) -> {
-//                    String name = etTruckName.getText().toString().trim();
-//                    String foodType = etFoodType.getText().toString().trim();
-//
-//                    if (name.isEmpty() || foodType.isEmpty()) {
-//                        Toast.makeText(getContext(), "Please enter both name and food type", Toast.LENGTH_SHORT).show();
-//                        return;
-//                    }
-//
-//                    // Update in Firestore
-//                    Map<String, Object> updates = new HashMap<>();
-//                    updates.put("name", name);
-//                    updates.put("foodType", foodType);
-//
-//                    db.collection("trucks").document(uid)
-//                            .update(updates)
-//                            .addOnSuccessListener(unused -> {
-//                                Toast.makeText(getContext(), "Truck info updated", Toast.LENGTH_SHORT).show();
-//                                if (currentTruck != null) {
-//                                    currentTruck.setName(name);
-//                                    currentTruck.setFoodType(foodType);
-//                                    loadDashboardData(currentTruck); // Refresh dashboard
-//                                }
-//                            })
-//                            .addOnFailureListener(e -> {
-//                                Toast.makeText(getContext(), "Update failed", Toast.LENGTH_SHORT).show();
-//                                Log.e("OwnerDashboard", "Truck info update error", e);
-//                            });
-//
-//                })
-//                .setNegativeButton("Cancel", null)
-//                .show();
-//    }
-
 
     private void loadDashboardData(FoodTruck truck) {
         tvOwnerName.setText(truck.getName());

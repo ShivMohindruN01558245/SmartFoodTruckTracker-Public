@@ -82,6 +82,7 @@
             android:name=".activities.ReferFriendActivity"
             android:exported="false" />
 
+
         <!-- Other Activities -->
 
 
