@@ -63,7 +63,7 @@ public class RegisterActivity extends AppCompatActivity {
 
         String role = ((RadioButton) findViewById(selectedRoleId)).getText().toString().toLowerCase();
 
-        // Validation
+        // Input validations
         if (TextUtils.isEmpty(name) || TextUtils.isEmpty(phone) ||
                 TextUtils.isEmpty(email) || TextUtils.isEmpty(password) || TextUtils.isEmpty(confirmPassword)) {
             Toast.makeText(this, "All fields are required", Toast.LENGTH_SHORT).show();
@@ -75,8 +75,8 @@ public class RegisterActivity extends AppCompatActivity {
             return;
         }
 
-        if (phone.length() < 10) {
-            phoneInput.setError("Invalid phone number");
+        if (phone.length() != 10 || !phone.matches("\\d{10}")) {
+            phoneInput.setError("Phone must be a valid 10-digit number");
             return;
         }
 
@@ -85,8 +85,8 @@ public class RegisterActivity extends AppCompatActivity {
             return;
         }
 
-        if (password.length() < 6) {
-            passwordInput.setError("Password must be at least 6 characters");
+        if (!isValidPassword(password)) {
+            passwordInput.setError("Password must be 6+ chars, incl. uppercase, number & symbol");
             return;
         }
 
@@ -101,7 +101,7 @@ public class RegisterActivity extends AppCompatActivity {
                     userData.put("email", email);
                     userData.put("role", role);
 
-                    // If user is an owner, also give them customer access
+                    // Optional: Give owners customer access by default
                     if (role.equals("owner")) {
                         userData.put("hasCustomerAccess", true);
                     }
@@ -122,5 +122,11 @@ public class RegisterActivity extends AppCompatActivity {
                         Toast.makeText(this, "Registration failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
                     }
                 });
+    }
+
+    private boolean isValidPassword(String password) {
+        // At least 6 chars, 1 uppercase, 1 lowercase, 1 digit, 1 special character
+        String regex = "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=!]).{6,}$";
+        return password.matches(regex);
     }
 }
