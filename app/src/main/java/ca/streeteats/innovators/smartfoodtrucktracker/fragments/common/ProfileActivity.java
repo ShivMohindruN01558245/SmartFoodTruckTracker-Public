@@ -53,7 +53,6 @@ public class ProfileActivity extends AppCompatActivity {
         tvWalletAmount = findViewById(R.id.tv_wallet_amount);
         tvOrdersCount = findViewById(R.id.tv_orders_count);
 
-        menuFavorites = findViewById(R.id.menu_favorites);
         menuPayment = findViewById(R.id.menu_payment);
         menuRefer = findViewById(R.id.menu_refer);
         menuPromotions = findViewById(R.id.menu_promotions);
@@ -65,8 +64,6 @@ public class ProfileActivity extends AppCompatActivity {
 
     private void setupClickListeners() {
         btnBack.setOnClickListener(v -> finish());
-
-        menuFavorites.setOnClickListener(v -> Toast.makeText(this, "Your Favorites", Toast.LENGTH_SHORT).show());
 
         menuPayment.setOnClickListener(v -> startActivity(new Intent(this, PaymentActivity.class)));
 
