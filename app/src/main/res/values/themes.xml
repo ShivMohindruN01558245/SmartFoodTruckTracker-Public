@@ -11,7 +11,9 @@
         <item name="colorOnSecondary">@color/black</item>
         <!-- Status bar color. -->
         <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
-        <!-- Customize your theme here. -->
+        <!-- themes.xml -->
+        <item name="materialButtonStyle">@style/Widget.MaterialComponents.Button</item>
+
     </style>
 
     <style name="Theme.SmartFoodTruckTracker.NoActionBar">
