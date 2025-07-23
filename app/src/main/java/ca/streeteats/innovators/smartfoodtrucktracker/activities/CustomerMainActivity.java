@@ -1,6 +1,4 @@
-/*Full Name: Renz Jubran Abdul Baki, Shiv Mohindru, Arya Ketankumar Patel, Newkarin Rai
-. student ID: n01556548, n01558245, n01540737, n01558307. Section Number: Group 3 */
-
+// Student Info Header (as provided)
 package ca.streeteats.innovators.smartfoodtrucktracker.activities;
 
 import android.Manifest;
@@ -13,37 +11,33 @@ import android.text.TextWatcher;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.Toast;
+
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+import androidx.fragment.app.FragmentTransaction;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
-import com.google.android.gms.maps.CameraUpdateFactory;
-import com.google.android.gms.maps.GoogleMap;
-import com.google.android.gms.maps.MapView;
-import com.google.android.gms.maps.OnMapReadyCallback;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.google.android.gms.maps.model.LatLng;
-import com.google.android.gms.maps.model.Marker;
-import com.google.android.gms.maps.model.MarkerOptions;
+import com.google.android.gms.maps.*;
+import com.google.android.gms.maps.model.*;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.textfield.TextInputEditText;
-import com.google.firebase.firestore.DocumentSnapshot;
-import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.*;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
-import ca.streeteats.innovators.smartfoodtrucktracker.models.FoodTruck;
 import ca.streeteats.innovators.smartfoodtrucktracker.adapters.FoodTruckAdapter;
 import ca.streeteats.innovators.smartfoodtrucktracker.fragments.common.ProfileActivity;
+import ca.streeteats.innovators.smartfoodtrucktracker.fragments.customer.CustomerMenuFragment;
+import ca.streeteats.innovators.smartfoodtrucktracker.models.FoodTruck;
 import ca.streeteats.innovators.smartfoodtrucktracker.R;
 
 public class CustomerMainActivity extends AppCompatActivity implements OnMapReadyCallback {
@@ -62,9 +56,12 @@ public class CustomerMainActivity extends AppCompatActivity implements OnMapRead
     private Chip chipOpenNow, chipNearby, chipFavorites;
     private BottomSheetBehavior<LinearLayout> bottomSheetBehavior;
 
-    private List<FoodTruck> foodTrucks;
-    private List<FoodTruck> originalFoodTrucks;
-    private List<Marker> truckMarkers;
+    private List<FoodTruck> foodTrucks = new ArrayList<>();
+    private List<FoodTruck> originalFoodTrucks = new ArrayList<>();
+    private List<Marker> truckMarkers = new ArrayList<>();
+
+    private FoodTruck lastClickedTruck = null;
+    private long lastClickTime = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -94,10 +91,6 @@ public class CustomerMainActivity extends AppCompatActivity implements OnMapRead
         chipFavorites = findViewById(R.id.chipFavorites);
         movablePanel = findViewById(R.id.movablePanel);
 
-        foodTrucks = new ArrayList<>();
-        originalFoodTrucks = new ArrayList<>();
-        truckMarkers = new ArrayList<>();
-
         fabMenu.setOnClickListener(v -> {
             Intent intent = new Intent(CustomerMainActivity.this, ProfileActivity.class);
             startActivity(intent);
@@ -122,7 +115,6 @@ public class CustomerMainActivity extends AppCompatActivity implements OnMapRead
     private void setupBottomSheet() {
         bottomSheetBehavior = BottomSheetBehavior.from(movablePanel);
         bottomSheetBehavior.setState(BottomSheetBehavior.STATE_COLLAPSED);
-
         View dragHandle = movablePanel.findViewById(R.id.dragHandle);
         if (dragHandle != null) {
             dragHandle.setOnClickListener(v -> {
@@ -139,12 +131,28 @@ public class CustomerMainActivity extends AppCompatActivity implements OnMapRead
         adapter = new FoodTruckAdapter(foodTrucks, new FoodTruckAdapter.OnTruckClickListener() {
             @Override
             public void onTruckClick(FoodTruck truck) {
-                if (googleMap != null) {
-                    LatLng truckLocation = new LatLng(truck.getLatitude(), truck.getLongitude());
-                    googleMap.animateCamera(CameraUpdateFactory.newLatLngZoom(truckLocation, 16f));
+                long now = System.currentTimeMillis();
+                boolean isSameTruck = lastClickedTruck != null && truck.equals(lastClickedTruck);
+
+                if (isSameTruck && (now - lastClickTime < 1500)) {
+                    // ✅ Second click within 1.5s → open menu screen
+                    FragmentTransaction ft = getSupportFragmentManager().beginTransaction();
+                    ft.replace(R.id.nav_host_fragment_customer, CustomerMenuFragment.newInstance(truck.getOwnerUid()));
+                    ft.addToBackStack(null);
+                    ft.commit();
+                } else {
+                    // First click → zoom to truck
+                    if (googleMap != null) {
+                        LatLng truckLocation = new LatLng(truck.getLatitude(), truck.getLongitude());
+                        googleMap.animateCamera(CameraUpdateFactory.newLatLngZoom(truckLocation, 16f));
+                    }
                     bottomSheetBehavior.setState(BottomSheetBehavior.STATE_COLLAPSED);
                 }
+
+                lastClickedTruck = truck;
+                lastClickTime = now;
             }
+
 
             @Override
             public void onFavoriteClick(FoodTruck truck) {
@@ -181,7 +189,6 @@ public class CustomerMainActivity extends AppCompatActivity implements OnMapRead
             if (isChecked) sortByDistance(); else resetSorting();
         });
         chipFavorites.setOnCheckedChangeListener((button, isChecked) -> filterByFavorites(isChecked));
-
         fabMyLocation.setOnClickListener(v -> getCurrentLocation());
     }
 
@@ -190,11 +197,9 @@ public class CustomerMainActivity extends AppCompatActivity implements OnMapRead
         googleMap = map;
         LatLng defaultLocation = new LatLng(37.7749, -122.4194);
         googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(defaultLocation, 12f));
-
         googleMap.getUiSettings().setZoomControlsEnabled(false);
         googleMap.getUiSettings().setMyLocationButtonEnabled(false);
         googleMap.getUiSettings().setCompassEnabled(true);
-
         enableMyLocation();
         addFoodTruckMarkers();
 
@@ -229,7 +234,7 @@ public class CustomerMainActivity extends AppCompatActivity implements OnMapRead
                             googleMap.animateCamera(CameraUpdateFactory.newLatLngZoom(currentLocation, 15f));
                             updateTruckDistances(location);
                         } else {
-                            Toast.makeText(CustomerMainActivity.this, "Unable to get current location", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(this, "Unable to get current location", Toast.LENGTH_SHORT).show();
                         }
                     });
         } else {
@@ -250,7 +255,6 @@ public class CustomerMainActivity extends AppCompatActivity implements OnMapRead
 
     private void addFoodTruckMarkers() {
         if (googleMap == null) return;
-
         for (Marker marker : truckMarkers) marker.remove();
         truckMarkers.clear();
 
@@ -270,41 +274,36 @@ public class CustomerMainActivity extends AppCompatActivity implements OnMapRead
             }
         }
     }
+
     private void initializeFoodTruckData() {
         FirebaseFirestore.getInstance().collection("trucks")
                 .get()
                 .addOnSuccessListener(querySnapshot -> {
                     originalFoodTrucks.clear();
-
                     for (DocumentSnapshot doc : querySnapshot.getDocuments()) {
                         String name = doc.getString("name");
                         String foodType = doc.getString("foodType");
                         Double latitude = doc.getDouble("latitude");
                         Double longitude = doc.getDouble("longitude");
-                        Boolean openValue = doc.getBoolean("open"); // ✅ FIXED: Correct field name
+                        Boolean openValue = doc.getBoolean("open");
                         boolean isOpen = openValue != null && openValue;
                         float rating = doc.getDouble("rating") != null ? doc.getDouble("rating").floatValue() : 4.0f;
 
-                        // ✅ Skip if coordinates are missing or zero (optional cleanup)
-                        if (latitude == null || longitude == null || (latitude == 0 && longitude == 0)) {
-                            continue;
-                        }
+                        if (latitude == null || longitude == null || (latitude == 0 && longitude == 0)) continue;
 
                         FoodTruck truck = new FoodTruck(name, foodType, latitude, longitude, isOpen, rating, 0.0f);
-                        truck.setFavorite(false); // Optional: initialize favorite status
+                        truck.setOwnerUid(doc.getId()); // ✅ Set ownerUid from Firestore doc ID
                         originalFoodTrucks.add(truck);
                     }
-
                     foodTrucks.clear();
                     foodTrucks.addAll(originalFoodTrucks);
                     adapter.notifyDataSetChanged();
                     addFoodTruckMarkers();
                 })
                 .addOnFailureListener(e -> {
-                    Toast.makeText(this, "Failed to load trucks from Firestore", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, "Failed to load trucks", Toast.LENGTH_SHORT).show();
                 });
     }
-
 
     private void filterFoodTrucks(String query) {
         List<FoodTruck> filteredList = new ArrayList<>();
@@ -322,33 +321,21 @@ public class CustomerMainActivity extends AppCompatActivity implements OnMapRead
     }
 
     private void filterByOpenStatus(boolean openOnly) {
-        if (openOnly) {
-            List<FoodTruck> openTrucks = new ArrayList<>();
-            for (FoodTruck truck : originalFoodTrucks) {
-                if (truck.isOpen()) openTrucks.add(truck);
-            }
-            updateDisplayedTrucks(openTrucks);
-        } else {
-            updateDisplayedTrucks(originalFoodTrucks);
-        }
+        List<FoodTruck> filtered = new ArrayList<>();
+        for (FoodTruck t : originalFoodTrucks) if (!openOnly || t.isOpen()) filtered.add(t);
+        updateDisplayedTrucks(filtered);
     }
 
-    private void filterByFavorites(boolean favoritesOnly) {
-        if (favoritesOnly) {
-            List<FoodTruck> favoriteTrucks = new ArrayList<>();
-            for (FoodTruck truck : originalFoodTrucks) {
-                if (truck.isFavorite()) favoriteTrucks.add(truck);
-            }
-            updateDisplayedTrucks(favoriteTrucks);
-        } else {
-            updateDisplayedTrucks(originalFoodTrucks);
-        }
+    private void filterByFavorites(boolean onlyFav) {
+        List<FoodTruck> filtered = new ArrayList<>();
+        for (FoodTruck t : originalFoodTrucks) if (!onlyFav || t.isFavorite()) filtered.add(t);
+        updateDisplayedTrucks(filtered);
     }
 
     private void sortByDistance() {
-        List<FoodTruck> sortedList = new ArrayList<>(originalFoodTrucks);
-        sortedList.sort((t1, t2) -> Float.compare(t1.getDistance(), t2.getDistance()));
-        updateDisplayedTrucks(sortedList);
+        List<FoodTruck> sorted = new ArrayList<>(originalFoodTrucks);
+        sorted.sort(Comparator.comparing(FoodTruck::getDistance));
+        updateDisplayedTrucks(sorted);
     }
 
     private void resetSorting() {
@@ -372,37 +359,17 @@ public class CustomerMainActivity extends AppCompatActivity implements OnMapRead
 
     @Override public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        if (requestCode == LOCATION_PERMISSION_REQUEST_CODE) {
-            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                enableMyLocation();
-            } else {
-                Toast.makeText(this, "Location permission denied", Toast.LENGTH_SHORT).show();
-            }
+        if (requestCode == LOCATION_PERMISSION_REQUEST_CODE && grantResults.length > 0 &&
+                grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+            enableMyLocation();
         }
     }
 
-    @Override protected void onResume() {
-        super.onResume();
-        if (mapView != null) mapView.onResume();
-    }
-
-    @Override protected void onPause() {
-        super.onPause();
-        if (mapView != null) mapView.onPause();
-    }
-
-    @Override protected void onDestroy() {
-        super.onDestroy();
-        if (mapView != null) mapView.onDestroy();
-    }
-
-    @Override public void onLowMemory() {
-        super.onLowMemory();
-        if (mapView != null) mapView.onLowMemory();
-    }
-
+    @Override protected void onResume() { super.onResume(); if (mapView != null) mapView.onResume(); }
+    @Override protected void onPause() { super.onPause(); if (mapView != null) mapView.onPause(); }
+    @Override protected void onDestroy() { super.onDestroy(); if (mapView != null) mapView.onDestroy(); }
+    @Override public void onLowMemory() { super.onLowMemory(); if (mapView != null) mapView.onLowMemory(); }
     @Override protected void onSaveInstanceState(@NonNull Bundle outState) {
-        super.onSaveInstanceState(outState);
-        if (mapView != null) mapView.onSaveInstanceState(outState);
+        super.onSaveInstanceState(outState); if (mapView != null) mapView.onSaveInstanceState(outState);
     }
 }

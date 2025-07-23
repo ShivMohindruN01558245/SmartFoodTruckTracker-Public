@@ -38,6 +38,29 @@
     <string name="appearance">Appearance</string>
     <string name="display_settings">Display Settings</string>
     <string name="orderhistory">Order History</string>
+    <string name="customer_feedback">Customer Feedback</string>
+    <string name="orders">Orders</string>
+    <string name="payment">Payment</string>
+    <string name="tell_your_friend">Tell Your Friend</string>
+    <string name="promotions">Promotions</string>
+    <string name="log_out">Log out</string>
+    <string name="switch_to_owner_view">Switch to Owner View</string>
+    <string name="ep">EP</string>
+    <string name="emma_phillips">Emma Phillips</string>
+    <string name="emma_da_best">Emma_da_best</string>
+    <string name="_581_307_6902">(581) 307-6902</string>
+    <string name="emma_phillips_gmail_com">emma.phillips@gmail.com</string>
+    <string name="_140_00">$140.00</string>
+    <string name="wallet">Wallet</string>
+    <string name="_12">12</string>
+    <string name="settings1">Settings</string>
+    <string name="order_history1">Order History</string>
+    <string name="emma_phillips1">Emma Phillips</string>
+    <string name="food_enthusiast1">Food Enthusiast</string>
+    <string name="activerole">activeRole</string>
+    <string name="owner">owner</string>
+    <string name="log_out1">Log Out</string>
+    <string name="back1">Back</string>
 
     <!-- Menu Categories -->
     <string-array name="menu_categories">
