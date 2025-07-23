@@ -1,5 +1,6 @@
 package ca.streeteats.innovators.smartfoodtrucktracker.fragments.common;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -16,6 +17,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import ca.streeteats.innovators.smartfoodtrucktracker.R;
+import ca.streeteats.innovators.smartfoodtrucktracker.activities.FeedbackActivity;
 import ca.streeteats.innovators.smartfoodtrucktracker.activities.LoginActivity;
 import ca.streeteats.innovators.smartfoodtrucktracker.activities.OrderHistoryActivity;
 import ca.streeteats.innovators.smartfoodtrucktracker.activities.OwnerMainActivity;
@@ -23,12 +25,13 @@ import ca.streeteats.innovators.smartfoodtrucktracker.activities.PaymentActivity
 import ca.streeteats.innovators.smartfoodtrucktracker.activities.PromotionsActivity;
 import ca.streeteats.innovators.smartfoodtrucktracker.activities.ReferFriendActivity;
 import ca.streeteats.innovators.smartfoodtrucktracker.fragments.common.SettingActivity;
+import ca.streeteats.innovators.smartfoodtrucktracker.fragments.customer.FeedbackFragment;
 
 public class ProfileActivity extends AppCompatActivity {
 
     private ImageButton btnBack;
     private TextView tvProfileAvatar, tvName, tvSubtitle, tvPhone, tvEmail, tvWalletAmount, tvOrdersCount;
-    private LinearLayout menuFavorites, menuPayment, menuRefer, menuPromotions, menuOrderHistory, menuSettings, menuLogout;
+    private LinearLayout menuFeedback, menuPayment, menuRefer, menuPromotions, menuOrderHistory, menuSettings, menuLogout;
     private LinearLayout menuSwitchToOwner;
 
     private static final String PREFS_NAME = "AppSettingsPrefs";
@@ -53,6 +56,7 @@ public class ProfileActivity extends AppCompatActivity {
         tvWalletAmount = findViewById(R.id.tv_wallet_amount);
         tvOrdersCount = findViewById(R.id.tv_orders_count);
 
+        menuFeedback = findViewById(R.id.menu_feedback);
         menuPayment = findViewById(R.id.menu_payment);
         menuRefer = findViewById(R.id.menu_refer);
         menuPromotions = findViewById(R.id.menu_promotions);
@@ -64,6 +68,8 @@ public class ProfileActivity extends AppCompatActivity {
 
     private void setupClickListeners() {
         btnBack.setOnClickListener(v -> finish());
+
+        menuFeedback.setOnClickListener(v -> startActivity(new Intent(this, FeedbackActivity.class))); // ✅ correct
 
         menuPayment.setOnClickListener(v -> startActivity(new Intent(this, PaymentActivity.class)));
 
@@ -80,11 +86,12 @@ public class ProfileActivity extends AppCompatActivity {
         menuSwitchToOwner.setOnClickListener(v -> switchToOwner());
     }
 
+    @SuppressLint("SetTextI18n")
     private void loadUserData() {
-        String userName = "Emma Phillips"; // example
+        String userName = getString(R.string.emma_phillips1); // example
         tvProfileAvatar.setText(getUserInitials(userName));
         tvName.setText(userName);
-        tvSubtitle.setText("Food Enthusiast");
+        tvSubtitle.setText(R.string.food_enthusiast1);
         tvPhone.setText("(581) 307-6902");
         tvEmail.setText("emma.phillips@gmail.com");
         tvWalletAmount.setText("$140.00");
@@ -93,7 +100,7 @@ public class ProfileActivity extends AppCompatActivity {
 
     private void switchToOwner() {
         SharedPreferences.Editor editor = getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit();
-        editor.putString("activeRole", "owner");
+        editor.putString(getString(R.string.activerole), getString(R.string.owner));
         editor.apply();
 
         Intent intent = new Intent(ProfileActivity.this, OwnerMainActivity.class);
@@ -113,7 +120,7 @@ public class ProfileActivity extends AppCompatActivity {
 
     private void confirmLogout() {
         new AlertDialog.Builder(this)
-                .setTitle("Log Out")
+                .setTitle(R.string.log_out1)
                 .setMessage("Are you sure you want to log out?")
                 .setPositiveButton("Log Out", (dialog, which) -> performLogout())
                 .setNegativeButton("Cancel", null)

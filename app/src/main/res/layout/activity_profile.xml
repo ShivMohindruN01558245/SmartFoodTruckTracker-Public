@@ -32,7 +32,7 @@
                 android:layout_width="40dp"
                 android:layout_height="40dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Back"
+                android:contentDescription="@string/back1"
                 android:src="@drawable/ic_arrow_back"
                 app:tint="@color/primary_green" />
 
@@ -41,14 +41,6 @@
                 android:layout_height="1dp"
                 android:layout_weight="1" />
 
-            <ImageButton
-                android:id="@+id/btn_edit"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Edit"
-                android:src="@drawable/ic_edit"
-                app:tint="@color/primary_green" />
 
         </LinearLayout>
 
@@ -71,7 +63,7 @@
                 android:layout_marginBottom="16dp"
                 android:background="@drawable/circle_avatar_bg"
                 android:gravity="center"
-                android:text="EP"
+                android:text="@string/ep"
                 android:textColor="@android:color/white"
                 android:textSize="28sp"
                 android:textStyle="bold" />
@@ -83,7 +75,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="4dp"
-                android:text="Emma Phillips"
+                android:text="@string/emma_phillips"
                 android:textColor="@color/primary_green"
                 android:textSize="24sp"
                 android:textStyle="bold" />
@@ -94,7 +86,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="24dp"
-                android:text="Emma_da_best"
+                android:text="@string/emma_da_best"
                 android:textColor="@color/text_secondary"
                 android:textSize="16sp" />
 
@@ -124,7 +116,7 @@
                         android:id="@+id/tv_phone"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="(581) 307-6902"
+                        android:text="@string/_581_307_6902"
                         android:textColor="@color/text_secondary"
                         android:textSize="16sp" />
                 </LinearLayout>
@@ -147,7 +139,7 @@
                         android:id="@+id/tv_email"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="emma.phillips@gmail.com"
+                        android:text="@string/emma_phillips_gmail_com"
                         android:textColor="@color/text_secondary"
                         android:textSize="16sp" />
                 </LinearLayout>
@@ -174,7 +166,7 @@
                     android:id="@+id/tv_wallet_amount"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="$140.00"
+                    android:text="@string/_140_00"
                     android:textSize="28sp"
                     android:textStyle="bold"
                     android:textColor="@color/primary_green" />
@@ -182,7 +174,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Wallet"
+                    android:text="@string/wallet"
                     android:textSize="14sp"
                     android:textColor="@color/text_secondary"
                     android:layout_marginTop="4dp" />
@@ -200,7 +192,7 @@
                     android:id="@+id/tv_orders_count"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="12"
+                    android:text="@string/_12"
                     android:textSize="28sp"
                     android:textStyle="bold"
                     android:textColor="@color/primary_green" />
@@ -208,7 +200,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Orders"
+                    android:text="@string/orders"
                     android:textSize="14sp"
                     android:textColor="@color/text_secondary"
                     android:layout_marginTop="4dp" />
@@ -221,7 +213,26 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
+            <!-- Payment -->
+            <LinearLayout
+                android:id="@+id/menu_feedback"
+                style="@style/MenuItemStyle">
 
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_payment"
+                    app:tint="@color/primary_green"
+                    android:layout_marginEnd="20dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/customer_feedback"
+                    android:textSize="16sp"
+                    android:textColor="@color/text_primary"
+                    android:textStyle="bold" />
+            </LinearLayout>
 
             <!-- Payment -->
             <LinearLayout
@@ -238,7 +249,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Payment"
+                    android:text="@string/payment"
                     android:textSize="16sp"
                     android:textColor="@color/text_primary"
                     android:textStyle="bold" />
@@ -259,7 +270,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Tell Your Friend"
+                    android:text="@string/tell_your_friend"
                     android:textSize="16sp"
                     android:textColor="@color/text_primary"
                     android:textStyle="bold" />
@@ -280,7 +291,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Promotions"
+                    android:text="@string/promotions"
                     android:textSize="16sp"
                     android:textColor="@color/text_primary"
                     android:textStyle="bold" />
@@ -301,7 +312,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Order History"
+                    android:text="@string/order_history1"
                     android:textSize="16sp"
                     android:textColor="@color/text_primary"
                     android:textStyle="bold" />
@@ -322,7 +333,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Settings"
+                    android:text="@string/settings1"
                     android:textSize="16sp"
                     android:textColor="@color/text_primary"
                     android:textStyle="bold" />
@@ -343,7 +354,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Log out"
+                    android:text="@string/log_out"
                     android:textSize="16sp"
                     android:textColor="@color/logout_red"
                     android:textStyle="bold" />
@@ -363,7 +374,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Switch to Owner View"
+                    android:text="@string/switch_to_owner_view"
                     android:textSize="16sp"
                     android:textColor="@color/text_primary"
                     android:textStyle="bold" />
