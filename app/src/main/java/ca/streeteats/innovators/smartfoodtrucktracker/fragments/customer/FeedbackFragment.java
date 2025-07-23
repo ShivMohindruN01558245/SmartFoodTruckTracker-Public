@@ -4,7 +4,6 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.*;
 import android.text.TextUtils;
-import android.util.Patterns;
 import android.view.*;
 import android.widget.*;
 
@@ -22,20 +21,19 @@ import ca.streeteats.innovators.smartfoodtrucktracker.R;
 
 public class FeedbackFragment extends Fragment {
 
-    private TextInputEditText inputName, inputEmail, inputPhone, inputComment;
+    private TextInputEditText inputFeedback;
     private RatingBar ratingBar;
-    private MaterialButton btnSubmit;
+    private MaterialButton btnSend;
     private ProgressBar progressBar;
     private TextView countdownText;
 
     private FirebaseFirestore db;
-
     private SharedPreferences sharedPrefs;
     private CountDownTimer countDownTimer;
 
     private static final String PREF_NAME = "feedback_prefs";
     private static final String LAST_SUBMIT_KEY = "last_submit_time";
-    private static final long COOLDOWN_PERIOD = 24 * 60 * 60 * 1000L; // 24 hrs
+    private static final long COOLDOWN_PERIOD = 24 * 60 * 60 * 1000L; // 24 hours
 
     @Nullable
     @Override
@@ -48,123 +46,195 @@ public class FeedbackFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view,
                               @Nullable Bundle savedInstanceState) {
-        inputName = view.findViewById(R.id.input_name);
-        inputEmail = view.findViewById(R.id.input_email);
-        inputPhone = view.findViewById(R.id.input_phone);
-        inputComment = view.findViewById(R.id.input_comment);
+        initializeViews(view);
+        setupFirebase();
+        setupClickListeners();
+        checkCooldownStatus();
+    }
+
+    private void initializeViews(View view) {
+        inputFeedback = view.findViewById(R.id.input_feedback);
         ratingBar = view.findViewById(R.id.ratingBar);
-        btnSubmit = view.findViewById(R.id.btn_submit);
+        btnSend = view.findViewById(R.id.btn_send);
         progressBar = view.findViewById(R.id.progress_bar);
         countdownText = view.findViewById(R.id.countdown_text);
+    }
 
+    private void setupFirebase() {
         db = FirebaseFirestore.getInstance();
         sharedPrefs = requireContext().getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
+    }
 
-        btnSubmit.setOnClickListener(v -> validateAndSubmit());
+    private void setupClickListeners() {
+        btnSend.setOnClickListener(v -> handleFeedbackSubmission());
+    }
 
-        // Check if within cooldown period
+    private void checkCooldownStatus() {
         long lastSubmitTime = sharedPrefs.getLong(LAST_SUBMIT_KEY, 0);
-        long now = System.currentTimeMillis();
-        long elapsed = now - lastSubmitTime;
+        long currentTime = System.currentTimeMillis();
+        long timeSinceLastSubmit = currentTime - lastSubmitTime;
 
-        if (elapsed < COOLDOWN_PERIOD) {
-            long timeLeft = COOLDOWN_PERIOD - elapsed;
-            disableSubmitWithCountdown(timeLeft);
+        if (timeSinceLastSubmit < COOLDOWN_PERIOD) {
+            long timeRemaining = COOLDOWN_PERIOD - timeSinceLastSubmit;
+            showCooldownMessage(timeRemaining);
         }
     }
 
-    private void validateAndSubmit() {
-        String name = inputName.getText().toString().trim();
-        String email = inputEmail.getText().toString().trim();
-        String phone = inputPhone.getText().toString().trim();
-        String comment = inputComment.getText().toString().trim();
-        int rating = (int) ratingBar.getRating();
-        String deviceModel = Build.MODEL;
+    private void handleFeedbackSubmission() {
+        // First check if 24 hours have passed since last submission
+        if (!isCooldownPeriodPassed()) {
+            long timeRemaining = getRemainingCooldownTime();
+            showCooldownMessage(timeRemaining);
+            return;
+        }
 
-        if (TextUtils.isEmpty(name)) {
-            inputName.setError("Full name required");
+        // Validate input
+        if (!validateInput()) {
             return;
         }
-        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-            inputEmail.setError("Enter a valid email");
-            return;
-        }
-        if (!Patterns.PHONE.matcher(phone).matches() || phone.length() != 10) {
-            inputPhone.setError("Enter a valid 10-digit phone number");
-            return;
-        }
-        if (TextUtils.isEmpty(comment)) {
-            inputComment.setError("Please add a comment");
-            return;
-        }
+
+        // Start submission process
+        startFeedbackSubmission();
+    }
+
+    private boolean isCooldownPeriodPassed() {
+        long lastSubmitTime = sharedPrefs.getLong(LAST_SUBMIT_KEY, 0);
+        long currentTime = System.currentTimeMillis();
+        return (currentTime - lastSubmitTime) >= COOLDOWN_PERIOD;
+    }
+
+    private long getRemainingCooldownTime() {
+        long lastSubmitTime = sharedPrefs.getLong(LAST_SUBMIT_KEY, 0);
+        long currentTime = System.currentTimeMillis();
+        return COOLDOWN_PERIOD - (currentTime - lastSubmitTime);
+    }
+
+    private boolean validateInput() {
+        String feedbackText = inputFeedback.getText().toString().trim();
+        float rating = ratingBar.getRating();
+
+        // Check if rating is provided
         if (rating == 0) {
-            Toast.makeText(getContext(), "Please select a rating", Toast.LENGTH_SHORT).show();
-            return;
+            Toast.makeText(getContext(), "Please provide a star rating", Toast.LENGTH_SHORT).show();
+            return false;
         }
 
-        // Show progress
-        progressBar.setVisibility(View.VISIBLE);
-        btnSubmit.setEnabled(false);
+        // Check if feedback message is provided
+        if (TextUtils.isEmpty(feedbackText)) {
+            inputFeedback.setError("Please provide a feedback message");
+            inputFeedback.requestFocus();
+            return false;
+        }
 
-        new Handler(Looper.getMainLooper()).postDelayed(() -> {
-            Map<String, Object> feedback = new HashMap<>();
-            feedback.put("name", name);
-            feedback.put("email", email);
-            feedback.put("phone", phone);
-            feedback.put("comment", comment);
-            feedback.put("rating", rating);
-            feedback.put("deviceModel", deviceModel);
-            feedback.put("timestamp", new Date());
-
-            db.collection("feedbacks")
-                    .add(feedback)
-                    .addOnSuccessListener(doc -> {
-                        Toast.makeText(getContext(), "Thanks for your feedback!", Toast.LENGTH_LONG).show();
-                        clearFields();
-
-                        // Save timestamp
-                        long now = System.currentTimeMillis();
-                        sharedPrefs.edit().putLong(LAST_SUBMIT_KEY, now).apply();
-                        disableSubmitWithCountdown(COOLDOWN_PERIOD);
-                    })
-                    .addOnFailureListener(e -> {
-                        Toast.makeText(getContext(), "Failed to submit: " + e.getMessage(), Toast.LENGTH_SHORT).show();
-                        btnSubmit.setEnabled(true);
-                    })
-                    .addOnCompleteListener(task -> progressBar.setVisibility(View.GONE));
-
-        }, 5000); // 5s delay
+        return true;
     }
 
-    private void clearFields() {
-        inputName.setText("");
-        inputEmail.setText("");
-        inputPhone.setText("");
-        inputComment.setText("");
+    private void startFeedbackSubmission() {
+        String feedbackText = inputFeedback.getText().toString().trim();
+        float rating = ratingBar.getRating();
+
+        // Show progress bar and disable send button
+        showLoadingState(true);
+
+        // Simulate 5-second delay before saving
+        new Handler(Looper.getMainLooper()).postDelayed(() -> {
+            saveFeedbackToFirebase(feedbackText, rating);
+        }, 5000);
+    }
+
+    private void saveFeedbackToFirebase(String feedbackText, float rating) {
+        Map<String, Object> feedback = new HashMap<>();
+        feedback.put("rating", rating);
+        feedback.put("comment", feedbackText);
+        feedback.put("timestamp", new Date());
+        feedback.put("deviceModel", Build.MODEL);
+
+        db.collection("feedbacks")
+                .add(feedback)
+                .addOnSuccessListener(documentReference -> {
+                    onFeedbackSubmissionSuccess();
+                })
+                .addOnFailureListener(e -> {
+                    onFeedbackSubmissionFailure(e.getMessage());
+                })
+                .addOnCompleteListener(task -> {
+                    showLoadingState(false);
+                });
+    }
+
+    private void onFeedbackSubmissionSuccess() {
+        // Reset input fields
+        resetInputFields();
+
+        // Update feedback timestamp
+        updateLastSubmissionTime();
+
+        // Show success message
+        Toast.makeText(getContext(), "Thank you for your feedback!", Toast.LENGTH_LONG).show();
+
+        // Start cooldown period
+        showCooldownMessage(COOLDOWN_PERIOD);
+    }
+
+    private void onFeedbackSubmissionFailure(String errorMessage) {
+        Toast.makeText(getContext(), "Failed to submit feedback: " + errorMessage, Toast.LENGTH_SHORT).show();
+        btnSend.setEnabled(true);
+    }
+
+    private void resetInputFields() {
+        inputFeedback.setText("");
         ratingBar.setRating(0);
     }
 
-    private void disableSubmitWithCountdown(long millisUntilFinished) {
-        btnSubmit.setEnabled(false);
-        btnSubmit.setAlpha(0.5f);
+    private void updateLastSubmissionTime() {
+        long currentTime = System.currentTimeMillis();
+        sharedPrefs.edit().putLong(LAST_SUBMIT_KEY, currentTime).apply();
+    }
+
+    private void showLoadingState(boolean isLoading) {
+        if (isLoading) {
+            progressBar.setVisibility(View.VISIBLE);
+            btnSend.setEnabled(false);
+            btnSend.setAlpha(0.5f);
+        } else {
+            progressBar.setVisibility(View.GONE);
+        }
+    }
+
+    private void showCooldownMessage(long timeRemaining) {
+        btnSend.setEnabled(false);
+        btnSend.setAlpha(0.5f);
         countdownText.setVisibility(View.VISIBLE);
 
-        if (countDownTimer != null) countDownTimer.cancel();
+        if (countDownTimer != null) {
+            countDownTimer.cancel();
+        }
 
-        countDownTimer = new CountDownTimer(millisUntilFinished, 60 * 1000) {
+        countDownTimer = new CountDownTimer(timeRemaining, 60 * 1000) { // Update every minute
             @Override
-            public void onTick(long millisLeft) {
-                long hours = millisLeft / (1000 * 60 * 60);
-                long minutes = (millisLeft / (1000 * 60)) % 60;
-                countdownText.setText("You can submit again in " + hours + "h " + minutes + "m");
+            public void onTick(long millisUntilFinished) {
+                long hours = millisUntilFinished / (1000 * 60 * 60);
+                long minutes = (millisUntilFinished / (1000 * 60)) % 60;
+
+                String message = String.format("You can submit feedback again in %d hours and %d minutes", hours, minutes);
+                countdownText.setText(message);
             }
 
             @Override
             public void onFinish() {
-                btnSubmit.setEnabled(true);
-                btnSubmit.setAlpha(1f);
+                // Re-enable send button after cooldown period
+                btnSend.setEnabled(true);
+                btnSend.setAlpha(1.0f);
                 countdownText.setVisibility(View.GONE);
             }
         }.start();
+    }
+
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
+        if (countDownTimer != null) {
+            countDownTimer.cancel();
+        }
     }
 }

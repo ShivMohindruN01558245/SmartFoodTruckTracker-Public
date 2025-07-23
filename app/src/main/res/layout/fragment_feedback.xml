@@ -36,14 +36,34 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Your Feedback"
-                        android:textSize="20sp"
+                        android:text="Share Your Feedback"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        android:textColor="#333333"
+                        android:layout_gravity="center"
+                        android:paddingBottom="8dp" />
+
+                    <!-- Subtitle -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Help us improve your experience"
+                        android:textSize="14sp"
+                        android:textColor="#666666"
+                        android:layout_gravity="center"
+                        android:paddingBottom="24dp" />
+
+                    <!-- Rating Section -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="How would you rate your experience?"
+                        android:textSize="16sp"
                         android:textStyle="bold"
                         android:textColor="#333333"
                         android:layout_gravity="center"
                         android:paddingBottom="12dp" />
 
-                    <!-- Rating -->
                     <RatingBar
                         android:id="@+id/ratingBar"
                         android:layout_width="wrap_content"
@@ -51,94 +71,85 @@
                         android:numStars="5"
                         android:stepSize="1"
                         android:layout_gravity="center"
-                        android:layout_marginBottom="16dp" />
+                        android:layout_marginBottom="24dp"
+                        android:progressTint="#FFD700"
+                        android:secondaryProgressTint="#E0E0E0" />
 
-                    <!-- Full Name -->
+                    <!-- Feedback Message -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Tell us more about your experience"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#333333"
+                        android:paddingBottom="12dp" />
+
                     <com.google.android.material.textfield.TextInputLayout
                         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="Full Name">
+                        android:hint="Share your thoughts, suggestions, or concerns..."
+                        app:hintTextColor="#666666"
+                        app:boxStrokeColor="@color/primary_orange">
 
                         <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/input_name"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:inputType="textPersonName" />
-                    </com.google.android.material.textfield.TextInputLayout>
-
-                    <!-- Email -->
-                    <com.google.android.material.textfield.TextInputLayout
-                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:hint="Email"
-                        android:layout_marginTop="12dp">
-
-                        <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/input_email"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:inputType="textEmailAddress" />
-                    </com.google.android.material.textfield.TextInputLayout>
-
-                    <!-- Phone -->
-                    <com.google.android.material.textfield.TextInputLayout
-                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:hint="Phone Number"
-                        android:layout_marginTop="12dp">
-
-                        <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/input_phone"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:inputType="phone" />
-                    </com.google.android.material.textfield.TextInputLayout>
-
-                    <!-- Comment -->
-                    <com.google.android.material.textfield.TextInputLayout
-                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:hint="Comment"
-                        android:layout_marginTop="12dp">
-
-                        <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/input_comment"
+                            android:id="@+id/input_feedback"
                             android:layout_width="match_parent"
                             android:layout_height="120dp"
                             android:gravity="top"
-                            android:inputType="textMultiLine" />
+                            android:inputType="textMultiLine|textCapSentences"
+                            android:maxLines="6"
+                            android:scrollbars="vertical" />
                     </com.google.android.material.textfield.TextInputLayout>
 
-                    <!-- Submit Button -->
+                    <!-- Send Button -->
                     <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btn_submit"
+                        android:id="@+id/btn_send"
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:text="Send Feedback"
+                        android:textStyle="bold"
+                        android:textSize="16sp"
+                        android:layout_marginTop="24dp"
+                        android:backgroundTint="@color/primary_orange"
+                        android:textColor="@android:color/white"
+                        app:cornerRadius="12dp"
+                        app:elevation="4dp"
+                        app:icon="@drawable/ic_send"
+                        app:iconGravity="textStart"
+                        app:iconPadding="8dp" />
+
+                    <!-- Cooldown Message -->
+                    <TextView
+                        android:id="@+id/countdown_text"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Submit"
-                        android:textStyle="bold"
-                        android:layout_marginTop="20dp"
-                        android:backgroundTint="@color/teal_700"
-                        android:textColor="@android:color/white"
-                        app:cornerRadius="12dp"/>
+                        android:textColor="#FF5722"
+                        android:textSize="14sp"
+                        android:gravity="center"
+                        android:layout_marginTop="16dp"
+                        android:visibility="gone"
+                        android:background="@drawable/rounded_background"
+                        android:padding="12dp"
+                        android:text="You can submit feedback again in 24h 0m" />
+
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
+
+            <!-- Additional Info -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="We read every feedback and use it to improve our service"
+                android:textSize="12sp"
+                android:textColor="#888888"
+                android:layout_gravity="center"
+                android:layout_marginTop="16dp"
+                android:gravity="center" />
+
         </LinearLayout>
     </ScrollView>
-
-    <TextView
-        android:id="@+id/countdown_text"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textColor="#FF0000"
-        android:textSize="14sp"
-        android:gravity="center"
-        android:layout_marginTop="12dp"
-        android:visibility="gone"
-        android:text="You can submit again in 24h 0m" />
 
     <!-- ProgressBar Overlay -->
     <ProgressBar
@@ -147,6 +158,17 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:visibility="gone" />
+        android:visibility="gone"
+        android:indeterminateTint="@color/primary_orange" />
+
+    <!-- Loading Overlay -->
+    <View
+        android:id="@+id/loading_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#80000000"
+        android:visibility="gone"
+        android:clickable="true"
+        android:focusable="true" />
 
 </FrameLayout>
