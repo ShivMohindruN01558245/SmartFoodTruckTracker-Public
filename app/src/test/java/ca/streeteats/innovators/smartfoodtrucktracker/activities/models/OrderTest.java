@@ -1,4 +1,4 @@
-package ca.streeteats.innovators.smartfoodtrucktracker.models;
+package ca.streeteats.innovators.smartfoodtrucktracker.activities.models;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -6,6 +6,9 @@ import java.util.Arrays;
 import java.util.List;
 
 import static org.junit.Assert.*;
+
+import ca.streeteats.innovators.smartfoodtrucktracker.models.Order;
+import ca.streeteats.innovators.smartfoodtrucktracker.models.OrderItem;
 
 public class OrderTest {
 

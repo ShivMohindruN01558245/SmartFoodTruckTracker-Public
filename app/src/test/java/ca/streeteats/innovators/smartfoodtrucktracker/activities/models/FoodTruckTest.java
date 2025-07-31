@@ -1,8 +1,10 @@
-package ca.streeteats.innovators.smartfoodtrucktracker.models;
+package ca.streeteats.innovators.smartfoodtrucktracker.activities.models;
 
 import org.junit.Before;
 import org.junit.Test;
 import static org.junit.Assert.*;
+
+import ca.streeteats.innovators.smartfoodtrucktracker.models.FoodTruck;
 
 public class FoodTruckTest {
 
