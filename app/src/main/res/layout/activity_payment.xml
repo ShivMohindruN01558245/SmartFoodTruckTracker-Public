@@ -24,12 +24,24 @@
             android:src="@drawable/ic_arrow_back"
             android:contentDescription="Back"
             app:tint="@color/primary_green" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Payment Method"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="@color/primary_green"
+            android:gravity="center"
+            android:layout_marginEnd="40dp" />
     </LinearLayout>
 
     <!-- Scrollable content -->
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
         <LinearLayout
             android:padding="24dp"
@@ -37,95 +49,174 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
-            <!-- Title -->
-            <TextView
-                android:text="Payment Method"
-                android:textSize="22sp"
-                android:textColor="@color/primary_green"
-                android:textStyle="bold"
+            <!-- Security Notice -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_marginBottom="24dp"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
+                app:cardCornerRadius="8dp"
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="#E8F5E8">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="16dp"
+                    android:gravity="center_vertical">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/ic_security"
+                        app:tint="@color/primary_green"
+                        android:layout_marginEnd="12dp" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Your payment information is encrypted and secure"
+                        android:textSize="14sp"
+                        android:textColor="@color/primary_green" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
 
             <!-- Card UI Preview -->
             <ImageView
                 android:id="@+id/cardPreviewImage"
                 android:layout_width="match_parent"
-                android:layout_height="220dp"
+                android:layout_height="200dp"
                 android:layout_marginBottom="24dp"
-                android:layout_marginTop="8dp"
                 android:scaleType="centerCrop"
                 android:adjustViewBounds="true"
                 android:src="@drawable/card_mockup" />
 
-            <!-- Name -->
-            <EditText
-                android:id="@+id/nameEditText"
-                android:hint="Name on Card"
+            <!-- Name on Card -->
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/edit_text_bg"
-                android:padding="12dp" />
+                android:hint="Name on Card"
+                android:layout_marginBottom="16dp"
+                app:boxStrokeColor="@color/primary_green"
+                app:hintTextColor="@color/primary_green">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/nameEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textPersonName|textCapWords" />
+            </com.google.android.material.textfield.TextInputLayout>
 
             <!-- Card Number -->
-            <EditText
-                android:id="@+id/cardNumberEditText"
-                android:hint="Card Number"
-                android:inputType="number"
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/edit_text_bg"
-                android:padding="12dp"
-                android:layout_marginTop="12dp" />
+                android:hint="Card Number"
+                android:layout_marginBottom="16dp"
+                app:boxStrokeColor="@color/primary_green"
+                app:hintTextColor="@color/primary_green">
 
-            <!-- Expiry & CVV -->
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/cardNumberEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="number"
+                    android:maxLength="19" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Expiry & CVV Row -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:layout_marginTop="12dp">
+                android:layout_marginBottom="16dp">
 
-                <EditText
-                    android:id="@+id/expiryEditText"
-                    android:layout_weight="1"
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_weight="1"
                     android:hint="MM/YY"
-                    android:inputType="text"
-                    android:background="@drawable/edit_text_bg"
-                    android:padding="12dp" />
+                    android:layout_marginEnd="8dp"
+                    app:boxStrokeColor="@color/primary_green"
+                    app:hintTextColor="@color/primary_green">
 
-                <Space android:layout_width="12dp" android:layout_height="wrap_content" />
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/expiryEditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="text"
+                        android:maxLength="5" />
+                </com.google.android.material.textfield.TextInputLayout>
 
-                <EditText
-                    android:id="@+id/cvvEditText"
-                    android:layout_weight="1"
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_weight="1"
                     android:hint="CVV"
-                    android:inputType="numberPassword"
-                    android:background="@drawable/edit_text_bg"
-                    android:padding="12dp" />
+                    android:layout_marginStart="8dp"
+                    app:boxStrokeColor="@color/primary_green"
+                    app:hintTextColor="@color/primary_green">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/cvvEditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="numberPassword"
+                        android:maxLength="4" />
+                </com.google.android.material.textfield.TextInputLayout>
             </LinearLayout>
 
-            <!-- Save checkbox -->
-            <CheckBox
+            <!-- Save Card Checkbox -->
+            <com.google.android.material.checkbox.MaterialCheckBox
                 android:id="@+id/saveCardCheckBox"
-                android:layout_marginTop="12dp"
-                android:text="Save this card details"
-                android:textColor="@color/text_primary"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
+                android:layout_height="wrap_content"
+                android:text="Save this card for future purchases"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:layout_marginBottom="24dp"
+                app:buttonTint="@color/primary_green" />
 
-            <!-- Done button -->
-            <Button
+            <!-- Progress Bar -->
+            <ProgressBar
+                android:id="@+id/progressBar"
+                style="?android:attr/progressBarStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginBottom="16dp"
+                android:visibility="gone"
+                android:indeterminateTint="@color/primary_green" />
+
+            <!-- Done Button -->
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/doneButton"
-                android:text="Done"
-                android:layout_marginTop="20dp"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="Save Payment Method"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:backgroundTint="@color/primary_green"
+                android:textColor="@android:color/white"
+                app:cornerRadius="8dp"
+                app:elevation="4dp" />
+
+            <!-- Disclaimer -->
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="@android:color/white"
-                android:backgroundTint="@color/primary_green" />
+                android:text="By saving your payment method, you agree to our Terms of Service and Privacy Policy."
+                android:textSize="12sp"
+                android:textColor="@color/text_secondary"
+                android:gravity="center"
+                android:layout_marginTop="16dp"
+                android:lineSpacingExtra="2dp" />
+
         </LinearLayout>
     </ScrollView>
 </LinearLayout>
