@@ -30,10 +30,10 @@
         tools:layout="@layout/fragment_gallery" />
 
     <fragment
-        android:id="@+id/nav_slideshow"
-        android:name="ca.streeteats.innovators.smartfoodtrucktracker.fragments.customer.slideshow.SlideshowFragment"
-        android:label="@string/menu_slideshow"
-        tools:layout="@layout/fragment_slideshow" />
+        android:id="@+id/nav_owner_feedback"
+        android:name="ca.streeteats.innovators.smartfoodtrucktracker.fragments.owner.ViewFeedbackFragment"
+        android:label="Feedback"
+        tools:layout="@layout/fragment_view_feedback" />
 
     <fragment
         android:id="@+id/nav_menu_management"
