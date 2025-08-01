@@ -50,13 +50,24 @@ public class OwnerMainActivity extends AppCompatActivity {
         NavigationView navigationView = binding.navView;
 
         mAppBarConfiguration = new AppBarConfiguration.Builder(
-                R.id.nav_owner_home, R.id.nav_gallery, R.id.nav_slideshow)
+                R.id.nav_owner_home, R.id.nav_gallery)
                 .setOpenableLayout(drawer)
                 .build();
 
         NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment_content_main);
         NavigationUI.setupActionBarWithNavController(this, navController, mAppBarConfiguration);
         NavigationUI.setupWithNavController(navigationView, navController);
+
+        navigationView.setNavigationItemSelectedListener(item -> {
+            if (item.getItemId() == R.id.nav_logout) {
+                showLogoutDialog();
+                return true;
+            }
+            return NavigationUI.onNavDestinationSelected(item,
+                    Navigation.findNavController(this, R.id.nav_host_fragment_content_main))
+                    || super.onOptionsItemSelected(item);
+        });
+
 
         // ✅ Handle Back Press with Confirmation
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
@@ -91,6 +102,29 @@ public class OwnerMainActivity extends AppCompatActivity {
                 Toast.makeText(this, "You are already in Owner View", Toast.LENGTH_SHORT).show();
             }
         });
+    }
+    private void showLogoutDialog() {
+        new AlertDialog.Builder(this)
+                .setTitle("Logout")
+                .setMessage("Are you sure you want to log out?")
+                .setIcon(R.drawable.ic_logout)
+                .setPositiveButton("Log Out", (dialog, which) -> performLogout())
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
+    private void performLogout() {
+        // Optional Firebase sign-out
+        // FirebaseAuth.getInstance().signOut();
+
+        getSharedPreferences("AppSettingsPrefs", MODE_PRIVATE).edit().clear().apply();
+
+        Toast.makeText(this, "Logged out successfully", Toast.LENGTH_SHORT).show();
+
+        Intent intent = new Intent(this, LoginActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
     }
 
     @Override

@@ -16,6 +16,10 @@ import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.gms.auth.api.signin.GoogleSignIn;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.firebase.auth.FirebaseAuth;
+
 import ca.streeteats.innovators.smartfoodtrucktracker.R;
 import ca.streeteats.innovators.smartfoodtrucktracker.activities.FeedbackActivity;
 import ca.streeteats.innovators.smartfoodtrucktracker.activities.LoginActivity;
@@ -128,17 +132,31 @@ public class ProfileActivity extends AppCompatActivity {
     }
 
     private void performLogout() {
+        // Firebase sign out
+        FirebaseAuth.getInstance().signOut();
+
+        // Google Sign-Out (optional, only if Google Sign-In is used)
+        GoogleSignInOptions gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+                .requestIdToken(getString(R.string.default_web_client_id))
+                .requestEmail()
+                .build();
+
+        GoogleSignIn.getClient(this, gso).signOut();
+
+        // Clear shared preferences
         SharedPreferences.Editor editor = getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit();
         editor.clear();
         editor.apply();
 
         Toast.makeText(this, "Logged out successfully", Toast.LENGTH_SHORT).show();
 
+        // Go to Login screen and clear back stack
         Intent intent = new Intent(this, LoginActivity.class);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);
         finish();
     }
+
 
     // Inflate menu to add logout and profile options in the toolbar
     @Override

@@ -74,8 +74,8 @@ public class OwnerDashboardFragment extends Fragment {
 
         cardMenuManagement.setOnClickListener(v -> Navigation.findNavController(v).navigate(R.id.nav_menu_management));
         cardAnalytics.setOnClickListener(v -> Navigation.findNavController(v).navigate(R.id.nav_analytics));
-        cardLocation.setOnClickListener(v -> Toast.makeText(getContext(), "Opening Location Settings", Toast.LENGTH_SHORT).show());
-        cardReviews.setOnClickListener(v -> Toast.makeText(getContext(), "Opening Reviews", Toast.LENGTH_SHORT).show());
+        cardLocation.setOnClickListener(v -> Navigation.findNavController(v).navigate(R.id.nav_owner_location));
+        cardReviews.setOnClickListener(v -> Navigation.findNavController(v).navigate(R.id.nav_owner_feedback));
         cardTruckInfo.setOnClickListener(v -> showTruckInfoDialog());
 
         View sampleOrderCard = activeOrdersContainer.getChildAt(0);
