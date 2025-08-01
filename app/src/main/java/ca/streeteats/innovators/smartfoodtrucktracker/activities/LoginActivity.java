@@ -45,6 +45,8 @@ public class LoginActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
 
+
+
         mAuth = FirebaseAuth.getInstance();
         db = FirebaseFirestore.getInstance();
         sharedPrefs = getSharedPreferences("loginPrefs", MODE_PRIVATE);
@@ -56,6 +58,13 @@ public class LoginActivity extends AppCompatActivity {
         rememberCheckbox = findViewById(R.id.checkbox_remember);
         showPasswordIcon = findViewById(R.id.show_password);
         signupLink = findViewById(R.id.signup_link);
+
+        if (FirebaseAuth.getInstance().getCurrentUser() != null) {
+            // User is already logged in, check role and redirect
+            fetchUserRoleAndRedirect(FirebaseAuth.getInstance().getCurrentUser().getUid());
+            return;
+        }
+
 
         // Restore saved email and password if checkbox was checked
         if (sharedPrefs.getBoolean("remember", false)) {

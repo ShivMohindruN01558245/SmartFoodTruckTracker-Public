@@ -74,10 +74,19 @@ public class CustomerMainActivity extends AppCompatActivity implements OnMapRead
         setupMapView(savedInstanceState);
         setupSearchFunctionality();
         setupFilterChips();
-        setupBackPressHandler();
 
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(this);
         initializeFoodTruckData();
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                showConfirmationDialog("Exit App", "Are you sure you want to exit?", () -> {
+                    finishAffinity(); // ✅ closes the whole app, doesn't log out
+                });
+            }
+        });
+
     }
 
     private void initializeComponents() {
@@ -97,20 +106,16 @@ public class CustomerMainActivity extends AppCompatActivity implements OnMapRead
         });
     }
 
-    private void setupBackPressHandler() {
-        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
-            @Override
-            public void handleOnBackPressed() {
-                new AlertDialog.Builder(CustomerMainActivity.this)
-                        .setTitle("Exit App")
-                        .setMessage("Are you sure you want to exit?")
-                        .setIcon(R.drawable.ic_arrow_back)
-                        .setPositiveButton("Yes", (dialog, which) -> finish())
-                        .setNegativeButton("No", null)
-                        .show();
-            }
-        });
+    private void showConfirmationDialog (String title, String message, Runnable onConfirm) {
+        new AlertDialog.Builder(this)
+                .setTitle(title)
+                .setMessage(message)
+                .setIcon(R.drawable.ic_arrow_back) // or any icon
+                .setPositiveButton("Yes", (dialog, which) -> onConfirm.run())
+                .setNegativeButton("No", null)
+                .show();
     }
+
 
     private void setupBottomSheet() {
         bottomSheetBehavior = BottomSheetBehavior.from(movablePanel);
