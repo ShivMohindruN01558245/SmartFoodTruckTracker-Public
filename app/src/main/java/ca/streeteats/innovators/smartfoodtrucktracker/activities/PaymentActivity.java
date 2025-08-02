@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
@@ -12,29 +13,68 @@ import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.ImageButton;
+import android.widget.ProgressBar;
 import android.widget.Toast;
-import ca.streeteats.innovators.smartfoodtrucktracker.R;
-import ca.streeteats.innovators.smartfoodtrucktracker.fragments.common.ProfileActivity;
-import ca.streeteats.innovators.smartfoodtrucktracker.fragments.common.SettingActivity;
-
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.firestore.FirebaseFirestore;
+
+import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.regex.Pattern;
+
+import ca.streeteats.innovators.smartfoodtrucktracker.R;
+import ca.streeteats.innovators.smartfoodtrucktracker.fragments.common.ProfileActivity;
+import ca.streeteats.innovators.smartfoodtrucktracker.fragments.common.SettingActivity;
+
 public class PaymentActivity extends AppCompatActivity {
 
     private EditText nameEditText, cardNumberEditText, expiryEditText, cvvEditText;
-    private static final String PREFS_NAME = "AppSettingsPrefs";
     private CheckBox saveCardCheckBox;
     private Button doneButton;
     private ImageButton backButton;
+    private ProgressBar progressBar;
+
+    private static final String PREFS_NAME = "AppSettingsPrefs";
+    private FirebaseFirestore db;
+    private FirebaseAuth auth;
+    private String userId;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_payment);
 
+        // Initialize Firebase
+        initializeFirebase();
+
         // Initialize Views
+        initializeViews();
+
+        // Setup click listeners
+        setupClickListeners();
+
+        // Load saved card details if user opted to save them
+        loadSavedCardDetails();
+    }
+
+    private void initializeFirebase() {
+        db = FirebaseFirestore.getInstance();
+        auth = FirebaseAuth.getInstance();
+
+        if (auth.getCurrentUser() != null) {
+            userId = auth.getCurrentUser().getUid();
+        } else {
+            Toast.makeText(this, "Please log in to continue", Toast.LENGTH_SHORT).show();
+            finish();
+        }
+    }
+
+    private void initializeViews() {
         backButton = findViewById(R.id.btn_back_payment);
         nameEditText = findViewById(R.id.nameEditText);
         cardNumberEditText = findViewById(R.id.cardNumberEditText);
@@ -42,26 +82,208 @@ public class PaymentActivity extends AppCompatActivity {
         cvvEditText = findViewById(R.id.cvvEditText);
         saveCardCheckBox = findViewById(R.id.saveCardCheckBox);
         doneButton = findViewById(R.id.doneButton);
-
-        // Handle back navigation
-        backButton.setOnClickListener(v -> finish());
-
-        // Handle done button click
-        doneButton.setOnClickListener(v -> {
-            String name = nameEditText.getText().toString().trim();
-            String cardNumber = cardNumberEditText.getText().toString().trim();
-            String expiry = expiryEditText.getText().toString().trim();
-            String cvv = cvvEditText.getText().toString().trim();
-
-            if (name.isEmpty() || cardNumber.isEmpty() || expiry.isEmpty() || cvv.isEmpty()) {
-                Toast.makeText(this, "Please fill in all fields", Toast.LENGTH_SHORT).show();
-            } else {
-                // Here you could process payment or save details
-                Toast.makeText(this, "Payment Info Submitted", Toast.LENGTH_SHORT).show();
-                finish(); // Optionally close activity
-            }
-        });
+        progressBar = findViewById(R.id.progressBar);
     }
+
+    private void setupClickListeners() {
+        backButton.setOnClickListener(v -> finish());
+        doneButton.setOnClickListener(v -> processPaymentInformation());
+    }
+
+    private void processPaymentInformation() {
+        String name = nameEditText.getText().toString().trim();
+        String cardNumber = cardNumberEditText.getText().toString().trim();
+        String expiry = expiryEditText.getText().toString().trim();
+        String cvv = cvvEditText.getText().toString().trim();
+        boolean saveCard = saveCardCheckBox.isChecked();
+
+        // Validate input
+        if (!validateInput(name, cardNumber, expiry, cvv)) {
+            return;
+        }
+
+        // Show progress
+        showLoadingState(true);
+
+        if (saveCard) {
+            saveCardToFirebase(name, cardNumber, expiry, cvv);
+        } else {
+            // Process payment without saving
+            processPaymentOnly(name, cardNumber, expiry, cvv);
+        }
+    }
+
+    private boolean validateInput(String name, String cardNumber, String expiry, String cvv) {
+        if (name.isEmpty()) {
+            nameEditText.setError("Name on card is required");
+            nameEditText.requestFocus();
+            return false;
+        }
+
+        if (cardNumber.isEmpty()) {
+            cardNumberEditText.setError("Card number is required");
+            cardNumberEditText.requestFocus();
+            return false;
+        }
+
+        // Basic card number validation (should be 16 digits)
+        if (!isValidCardNumber(cardNumber)) {
+            cardNumberEditText.setError("Please enter a valid 16-digit card number");
+            cardNumberEditText.requestFocus();
+            return false;
+        }
+
+        if (expiry.isEmpty()) {
+            expiryEditText.setError("Expiry date is required");
+            expiryEditText.requestFocus();
+            return false;
+        }
+
+        // Basic expiry validation (MM/YY format)
+        if (!isValidExpiry(expiry)) {
+            expiryEditText.setError("Please enter expiry in MM/YY format");
+            expiryEditText.requestFocus();
+            return false;
+        }
+
+        if (cvv.isEmpty()) {
+            cvvEditText.setError("CVV is required");
+            cvvEditText.requestFocus();
+            return false;
+        }
+
+        // Basic CVV validation (3 or 4 digits)
+        if (!isValidCVV(cvv)) {
+            cvvEditText.setError("Please enter a valid 3 or 4 digit CVV");
+            cvvEditText.requestFocus();
+            return false;
+        }
+
+        return true;
+    }
+
+    private boolean isValidCardNumber(String cardNumber) {
+        // Remove spaces and check if it's 16 digits
+        String cleanNumber = cardNumber.replaceAll("\\s+", "");
+        return cleanNumber.length() == 16 && cleanNumber.matches("\\d+");
+    }
+
+    private boolean isValidExpiry(String expiry) {
+        // Check MM/YY format
+        Pattern pattern = Pattern.compile("^(0[1-9]|1[0-2])/([0-9]{2})$");
+        return pattern.matcher(expiry).matches();
+    }
+
+    private boolean isValidCVV(String cvv) {
+        return cvv.length() >= 3 && cvv.length() <= 4 && cvv.matches("\\d+");
+    }
+
+    private void saveCardToFirebase(String name, String cardNumber, String expiry, String cvv) {
+        if (userId == null) {
+            showLoadingState(false);
+            Toast.makeText(this, "User not authenticated", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        // Create card data map
+        Map<String, Object> cardData = new HashMap<>();
+        cardData.put("cardHolderName", name);
+        cardData.put("cardNumber", maskCardNumber(cardNumber)); // Store masked version
+        cardData.put("expiryDate", expiry);
+        cardData.put("lastFourDigits", getLastFourDigits(cardNumber));
+        cardData.put("cardType", getCardType(cardNumber));
+        cardData.put("timestamp", new Date());
+        cardData.put("isDefault", true);
+
+        // Note: In a real app, you would NEVER store CVV or full card numbers
+        // This is for educational purposes only
+
+        db.collection("users").document(userId).collection("paymentMethods")
+                .add(cardData)
+                .addOnSuccessListener(documentReference -> {
+                    Log.d("PaymentActivity", "Card saved with ID: " + documentReference.getId());
+                    showLoadingState(false);
+                    Toast.makeText(this, "Payment method saved successfully!", Toast.LENGTH_SHORT).show();
+                    finish();
+                })
+                .addOnFailureListener(e -> {
+                    Log.e("PaymentActivity", "Error saving card", e);
+                    showLoadingState(false);
+                    Toast.makeText(this, "Failed to save payment method: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                });
+    }
+
+    private void processPaymentOnly(String name, String cardNumber, String expiry, String cvv) {
+        // Simulate payment processing
+        // In a real app, this would integrate with a payment processor
+
+        new android.os.Handler().postDelayed(() -> {
+            showLoadingState(false);
+            Toast.makeText(this, "Payment processed successfully!", Toast.LENGTH_SHORT).show();
+            finish();
+        }, 2000); // Simulate 2-second processing time
+    }
+
+    private void loadSavedCardDetails() {
+        if (userId == null) return;
+
+        db.collection("users").document(userId).collection("paymentMethods")
+                .whereEqualTo("isDefault", true)
+                .limit(1)
+                .get()
+                .addOnSuccessListener(queryDocumentSnapshots -> {
+                    if (!queryDocumentSnapshots.isEmpty()) {
+                        // Load the default card
+                        Map<String, Object> cardData = queryDocumentSnapshots.getDocuments().get(0).getData();
+                        if (cardData != null) {
+                            nameEditText.setText((String) cardData.get("cardHolderName"));
+                            cardNumberEditText.setText((String) cardData.get("cardNumber"));
+                            expiryEditText.setText((String) cardData.get("expiryDate"));
+                            saveCardCheckBox.setChecked(true);
+                        }
+                    }
+                })
+                .addOnFailureListener(e -> {
+                    Log.e("PaymentActivity", "Error loading saved card", e);
+                });
+    }
+
+    private String maskCardNumber(String cardNumber) {
+        if (cardNumber.length() < 4) return cardNumber;
+        String lastFour = cardNumber.substring(cardNumber.length() - 4);
+        return "**** **** **** " + lastFour;
+    }
+
+    private String getLastFourDigits(String cardNumber) {
+        if (cardNumber.length() < 4) return cardNumber;
+        return cardNumber.substring(cardNumber.length() - 4);
+    }
+
+    private String getCardType(String cardNumber) {
+        // Basic card type detection
+        if (cardNumber.startsWith("4")) {
+            return "Visa";
+        } else if (cardNumber.startsWith("5")) {
+            return "Mastercard";
+        } else if (cardNumber.startsWith("3")) {
+            return "American Express";
+        } else {
+            return "Unknown";
+        }
+    }
+
+    private void showLoadingState(boolean isLoading) {
+        if (isLoading) {
+            progressBar.setVisibility(View.VISIBLE);
+            doneButton.setEnabled(false);
+            doneButton.setAlpha(0.5f);
+        } else {
+            progressBar.setVisibility(View.GONE);
+            doneButton.setEnabled(true);
+            doneButton.setAlpha(1.0f);
+        }
+    }
+
     // Inflate menu to add logout and profile options in the toolbar
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
@@ -107,7 +329,6 @@ public class PaymentActivity extends AppCompatActivity {
         String currentActivityName = this.getClass().getSimpleName();
         return currentActivityName.equals(activityName);
     }
-
 
     private void confirmLogout() {
         new AlertDialog.Builder(this)
