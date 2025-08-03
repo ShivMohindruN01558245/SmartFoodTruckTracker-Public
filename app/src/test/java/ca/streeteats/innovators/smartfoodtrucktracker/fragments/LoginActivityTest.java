@@ -1,4 +1,4 @@
-package ca.streeteats.innovators.smartfoodtrucktracker.activities;
+package ca.streeteats.innovators.smartfoodtrucktracker.fragments;
 
 import android.content.Context;
 import android.content.Intent;
@@ -13,6 +13,7 @@ import androidx.test.core.app.ApplicationProvider;
 
 import ca.streeteats.innovators.smartfoodtrucktracker.R;
 import ca.streeteats.innovators.smartfoodtrucktracker.TestApplication;
+import ca.streeteats.innovators.smartfoodtrucktracker.activities.LoginActivity;
 
 import com.google.firebase.FirebaseApp;
 

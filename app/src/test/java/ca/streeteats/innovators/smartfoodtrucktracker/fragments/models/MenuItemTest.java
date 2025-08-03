@@ -1,4 +1,4 @@
-package ca.streeteats.innovators.smartfoodtrucktracker.activities.models;
+package ca.streeteats.innovators.smartfoodtrucktracker.fragments.models;
 
 import org.junit.Before;
 import org.junit.Test;
