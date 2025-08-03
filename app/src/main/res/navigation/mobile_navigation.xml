@@ -25,9 +25,9 @@
 
     <fragment
         android:id="@+id/nav_orders"
-        android:name="ca.streeteats.innovators.smartfoodtrucktracker.activities.OrderHistoryActivity"
+        android:name="ca.streeteats.innovators.smartfoodtrucktracker.activities.orderHistoryActivity"
         android:label="Orders"
-        tools:layout="@layout/fragment_order_manager" />
+        tools:layout="@layout/activity_order_history" />
 
     <fragment
         android:id="@+id/nav_reviews"
