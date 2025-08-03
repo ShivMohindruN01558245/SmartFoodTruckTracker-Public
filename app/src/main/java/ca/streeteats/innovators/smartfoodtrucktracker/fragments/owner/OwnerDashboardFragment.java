@@ -204,6 +204,8 @@ public class OwnerDashboardFragment extends Fragment {
                     Map<String, Object> updates = new HashMap<>();
                     updates.put("name", truckName);
                     updates.put("foodType", foodType);
+                    updates.put("latitude", 43.7315);
+                    updates.put("longitude", -79.7627);
                     updates.put("lastUpdated", new Date());
 
                     db.collection("trucks").document(uid).update(updates)
