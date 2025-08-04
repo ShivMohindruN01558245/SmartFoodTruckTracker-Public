@@ -11,19 +11,19 @@ import android.widget.TextView;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.core.app.ApplicationProvider;
 
-import ca.streeteats.innovators.smartfoodtrucktracker.R;
-import ca.streeteats.innovators.smartfoodtrucktracker.TestApplication;
-import ca.streeteats.innovators.smartfoodtrucktracker.activities.LoginActivity;
-
 import com.google.firebase.FirebaseApp;
 
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.robolectric.RobolectricTestRunner;
 import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
-import org.robolectric.RobolectricTestRunner;
 import org.robolectric.shadows.ShadowActivity;
+
+import ca.streeteats.innovators.smartfoodtrucktracker.R;
+import ca.streeteats.innovators.smartfoodtrucktracker.TestApplication;
+import ca.streeteats.innovators.smartfoodtrucktracker.activities.LoginActivity;
 
 import static org.junit.Assert.*;
 
@@ -39,9 +39,10 @@ public class LoginActivityTest {
         FirebaseApp.initializeApp(context);
 
         scenario = ActivityScenario.launch(LoginActivity.class);
-
         Shadows.shadowOf(Looper.getMainLooper()).idle();
     }
+
+    // --- View Initialization Test ---
 
     @Test
     public void testViewsAreInitialized() {
@@ -56,20 +57,22 @@ public class LoginActivityTest {
         });
     }
 
+    // --- Input Validation Test ---
+
     @Test
     public void testInvalidEmailShowsError() {
         scenario.onActivity(activity -> {
             EditText email = activity.findViewById(R.id.input_email);
             email.setText("invalid");
-            activity.findViewById(R.id.button_login).performClick();
 
+            activity.findViewById(R.id.button_login).performClick();
             Shadows.shadowOf(Looper.getMainLooper()).idle();
 
             assertNotNull(email.getError());
         });
     }
 
-    // Removed testWeakPasswordShowsError because it relies on async Firebase call and fails without mocks
+    // --- Checkbox State Test ---
 
     @Test
     public void testRememberCheckboxDefaultState() {
@@ -79,28 +82,30 @@ public class LoginActivityTest {
         });
     }
 
+    // --- Password Visibility Toggle Test ---
+
     @Test
     public void testShowPasswordToggle() {
         scenario.onActivity(activity -> {
             EditText passwordInput = activity.findViewById(R.id.input_password);
             ImageView toggle = activity.findViewById(R.id.show_password);
 
-            // Initially password hidden
+            // Initially hidden
             assertTrue(passwordInput.getTransformationMethod() instanceof android.text.method.PasswordTransformationMethod);
 
+            // Show password
             toggle.performClick();
             Shadows.shadowOf(Looper.getMainLooper()).idle();
-
-            // After click, password should be visible
             assertTrue(passwordInput.getTransformationMethod() instanceof android.text.method.HideReturnsTransformationMethod);
 
+            // Hide password again
             toggle.performClick();
             Shadows.shadowOf(Looper.getMainLooper()).idle();
-
-            // After second click, password should be hidden again
             assertTrue(passwordInput.getTransformationMethod() instanceof android.text.method.PasswordTransformationMethod);
         });
     }
+
+    // --- Navigation Test ---
 
     @Test
     public void testSignupLinkLaunchesRegisterActivity() {
@@ -115,8 +120,10 @@ public class LoginActivityTest {
             Intent nextStartedActivity = shadowActivity.getNextStartedActivity();
 
             assertNotNull(nextStartedActivity);
-            assertEquals("ca.streeteats.innovators.smartfoodtrucktracker.activities.RegisterActivity",
-                    nextStartedActivity.getComponent().getClassName());
+            assertEquals(
+                    "ca.streeteats.innovators.smartfoodtrucktracker.activities.RegisterActivity",
+                    nextStartedActivity.getComponent().getClassName()
+            );
         });
     }
 }
