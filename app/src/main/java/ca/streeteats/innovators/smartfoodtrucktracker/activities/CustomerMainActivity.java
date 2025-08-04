@@ -82,7 +82,7 @@ public class CustomerMainActivity extends AppCompatActivity implements OnMapRead
             @Override
             public void handleOnBackPressed() {
                 showConfirmationDialog("Exit App", "Are you sure you want to exit?", () -> {
-                    finishAffinity(); // ✅ closes the whole app, doesn't log out
+                    finishAffinity();
                 });
             }
         });
@@ -110,7 +110,7 @@ public class CustomerMainActivity extends AppCompatActivity implements OnMapRead
         new AlertDialog.Builder(this)
                 .setTitle(title)
                 .setMessage(message)
-                .setIcon(R.drawable.ic_arrow_back) // or any icon
+                .setIcon(R.drawable.ic_arrow_back)
                 .setPositiveButton("Yes", (dialog, which) -> onConfirm.run())
                 .setNegativeButton("No", null)
                 .show();
@@ -140,13 +140,13 @@ public class CustomerMainActivity extends AppCompatActivity implements OnMapRead
                 boolean isSameTruck = lastClickedTruck != null && truck.equals(lastClickedTruck);
 
                 if (isSameTruck && (now - lastClickTime < 1500)) {
-                    // ✅ Second click within 1.5s → open menu screen
+
                     FragmentTransaction ft = getSupportFragmentManager().beginTransaction();
                     ft.replace(R.id.nav_host_fragment_customer, CustomerMenuFragment.newInstance(truck.getOwnerUid()));
                     ft.addToBackStack(null);
                     ft.commit();
                 } else {
-                    // First click → zoom to truck
+
                     if (googleMap != null) {
                         LatLng truckLocation = new LatLng(truck.getLatitude(), truck.getLongitude());
                         googleMap.animateCamera(CameraUpdateFactory.newLatLngZoom(truckLocation, 16f));
@@ -297,7 +297,7 @@ public class CustomerMainActivity extends AppCompatActivity implements OnMapRead
                         if (latitude == null || longitude == null || (latitude == 0 && longitude == 0)) continue;
 
                         FoodTruck truck = new FoodTruck(name, foodType, latitude, longitude, isOpen, rating, 0.0f);
-                        truck.setOwnerUid(doc.getId()); // ✅ Set ownerUid from Firestore doc ID
+                        truck.setOwnerUid(doc.getId());
                         originalFoodTrucks.add(truck);
                     }
                     foodTrucks.clear();
