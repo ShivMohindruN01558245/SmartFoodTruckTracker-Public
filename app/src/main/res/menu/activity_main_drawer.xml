@@ -9,9 +9,9 @@
             android:icon="@drawable/ic_menu_home"
             android:title="Dashboard" />
         <item
-            android:id="@+id/nav_orders"
+            android:id="@+id/nav_owner_orders"
             android:icon="@drawable/ic_orders"
-            android:title="Orders" />
+            android:title="All Orders" />
         <item
             android:id="@+id/nav_owner_location"
             android:title="Update Location"
