@@ -2,6 +2,7 @@ package ca.streeteats.innovators.smartfoodtrucktracker.fragments.models;
 
 import org.junit.Before;
 import org.junit.Test;
+
 import java.util.Arrays;
 import java.util.List;
 
@@ -21,7 +22,14 @@ public class OrderTest {
                 new OrderItem("Fries", 1, 2.5)
         );
 
-        order = new Order("ORD123", "Taco Truck", "2025-07-29", Order.OrderStatus.READY, items, 12.5);
+        order = new Order(
+                "ORD123",
+                "Taco Truck",
+                "2025-07-29",
+                Order.OrderStatus.READY,
+                items,
+                12.5
+        );
     }
 
     @Test
