@@ -3,9 +3,9 @@ package ca.streeteats.innovators.smartfoodtrucktracker.fragments.models;
 import org.junit.Before;
 import org.junit.Test;
 
-import static org.junit.Assert.*;
-
 import ca.streeteats.innovators.smartfoodtrucktracker.models.MenuItem;
+
+import static org.junit.Assert.*;
 
 public class MenuItemTest {
 
@@ -13,7 +13,13 @@ public class MenuItemTest {
 
     @Before
     public void setUp() {
-        item = new MenuItem("Poutine", "Classic Canadian fries", 6.99, "Main", true);
+        item = new MenuItem(
+                "Poutine",
+                "Classic Canadian fries",
+                6.99,
+                "Main",
+                true
+        );
         item.setId("item123");
     }
 
