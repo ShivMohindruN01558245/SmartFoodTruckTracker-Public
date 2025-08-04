@@ -40,7 +40,7 @@ public class CustomerMenuFragment extends Fragment {
     }
 
     public CustomerMenuFragment() {
-        // Required empty constructor
+        // empty constructor
     }
 
     @Override

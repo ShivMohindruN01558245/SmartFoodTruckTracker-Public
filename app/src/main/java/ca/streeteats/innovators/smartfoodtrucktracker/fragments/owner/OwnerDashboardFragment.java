@@ -171,7 +171,7 @@ public class OwnerDashboardFragment extends Fragment {
                     .addOnFailureListener(e -> {
                         Log.e("OwnerDashboard", "Failed to update status", e);
                         Toast.makeText(getContext(), "Failed to update status", Toast.LENGTH_SHORT).show();
-                        // Revert switch if update failed
+
                         switchStatus.setChecked(!isOpen);
                     });
         }
@@ -200,7 +200,7 @@ public class OwnerDashboardFragment extends Fragment {
                         return;
                     }
 
-                    // Update only the fields that changed
+
                     Map<String, Object> updates = new HashMap<>();
                     updates.put("name", truckName);
                     updates.put("foodType", foodType);
@@ -229,5 +229,6 @@ public class OwnerDashboardFragment extends Fragment {
 
     private void loadActiveOrders() {
         // TODO: Implement order loading from Firestore
+        // Customer needs to be able to see each truck's menu once they click on it.
     }
 }
