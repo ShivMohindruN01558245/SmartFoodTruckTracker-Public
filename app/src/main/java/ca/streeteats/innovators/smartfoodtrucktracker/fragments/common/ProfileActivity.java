@@ -1,7 +1,6 @@
 package ca.streeteats.innovators.smartfoodtrucktracker.fragments.common;
 
 import android.annotation.SuppressLint;
-import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
@@ -29,7 +28,6 @@ import ca.streeteats.innovators.smartfoodtrucktracker.activities.PaymentActivity
 import ca.streeteats.innovators.smartfoodtrucktracker.activities.PromotionsActivity;
 import ca.streeteats.innovators.smartfoodtrucktracker.activities.ReferFriendActivity;
 import ca.streeteats.innovators.smartfoodtrucktracker.fragments.common.SettingActivity;
-import ca.streeteats.innovators.smartfoodtrucktracker.fragments.customer.FeedbackFragment;
 
 public class ProfileActivity extends AppCompatActivity {
 
@@ -67,13 +65,13 @@ public class ProfileActivity extends AppCompatActivity {
         menuOrderHistory = findViewById(R.id.menu_order_history);
         menuSettings = findViewById(R.id.menu_settings);
         menuLogout = findViewById(R.id.menu_logout);
-        menuSwitchToOwner = findViewById(R.id.menu_switch_to_owner); // new
+        menuSwitchToOwner = findViewById(R.id.menu_switch_to_owner);
     }
 
     private void setupClickListeners() {
         btnBack.setOnClickListener(v -> finish());
 
-        menuFeedback.setOnClickListener(v -> startActivity(new Intent(this, FeedbackActivity.class))); // ✅ correct
+        menuFeedback.setOnClickListener(v -> startActivity(new Intent(this, FeedbackActivity.class)));
 
         menuPayment.setOnClickListener(v -> startActivity(new Intent(this, PaymentActivity.class)));
 
@@ -92,7 +90,7 @@ public class ProfileActivity extends AppCompatActivity {
 
     @SuppressLint("SetTextI18n")
     private void loadUserData() {
-        String userName = getString(R.string.emma_phillips1); // example
+        String userName = getString(R.string.emma_phillips1); // example user name
         tvProfileAvatar.setText(getUserInitials(userName));
         tvName.setText(userName);
         tvSubtitle.setText(R.string.food_enthusiast1);
@@ -116,7 +114,7 @@ public class ProfileActivity extends AppCompatActivity {
     private String getUserInitials(String fullName) {
         String[] names = fullName.split(" ");
         if (names.length >= 2) {
-            return (names[0].charAt(0) + "" + names[1].charAt(0)).toUpperCase();
+            return ("" + names[0].charAt(0) + names[1].charAt(0)).toUpperCase();
         } else {
             return names[0].substring(0, Math.min(2, names[0].length())).toUpperCase();
         }
@@ -132,10 +130,8 @@ public class ProfileActivity extends AppCompatActivity {
     }
 
     private void performLogout() {
-        // Firebase sign out
         FirebaseAuth.getInstance().signOut();
 
-        // Google Sign-Out (optional, only if Google Sign-In is used)
         GoogleSignInOptions gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
                 .requestIdToken(getString(R.string.default_web_client_id))
                 .requestEmail()
@@ -143,26 +139,21 @@ public class ProfileActivity extends AppCompatActivity {
 
         GoogleSignIn.getClient(this, gso).signOut();
 
-        // Clear shared preferences
         SharedPreferences.Editor editor = getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit();
         editor.clear();
         editor.apply();
 
         Toast.makeText(this, "Logged out successfully", Toast.LENGTH_SHORT).show();
 
-        // Go to Login screen and clear back stack
         Intent intent = new Intent(this, LoginActivity.class);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);
         finish();
     }
 
-
-    // Inflate menu to add logout and profile options in the toolbar
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-        MenuInflater inflater = getMenuInflater();
-        inflater.inflate(R.menu.main, menu);
+        getMenuInflater().inflate(R.menu.main, menu);
         return true;
     }
 
@@ -200,8 +191,6 @@ public class ProfileActivity extends AppCompatActivity {
     }
 
     private boolean isCurrentActivity(String activityName) {
-        String currentActivityName = this.getClass().getSimpleName();
-        return currentActivityName.equals(activityName);
+        return this.getClass().getSimpleName().equals(activityName);
     }
-
 }
