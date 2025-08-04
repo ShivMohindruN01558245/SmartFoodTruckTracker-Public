@@ -102,9 +102,9 @@ public class OwnerDashboardFragment extends Fragment {
                         Map<String, Object> truckData = new HashMap<>();
                         truckData.put("name", "My Food Truck");
                         truckData.put("foodType", "Fast Food");
-                        truckData.put("latitude", 43.7315);  // Default Brampton coordinates
+                        truckData.put("latitude", 43.7315);
                         truckData.put("longitude", -79.7627);
-                        truckData.put("open", true);  // Note: Firebase uses "open" not "isOpen"
+                        truckData.put("open", true);
                         truckData.put("rating", 4.0f);
                         truckData.put("distance", 0.0f);
                         truckData.put("ownerId", uid);
@@ -127,7 +127,7 @@ public class OwnerDashboardFragment extends Fragment {
                                     Toast.makeText(getContext(), "Failed to create truck", Toast.LENGTH_SHORT).show();
                                 });
                     } else {
-                        // Truck exists, load it
+
                         currentTruck = document.toObject(FoodTruck.class);
                         if (currentTruck != null) {
                             loadDashboardData(currentTruck);
@@ -182,7 +182,7 @@ public class OwnerDashboardFragment extends Fragment {
         EditText etTruckName = dialogView.findViewById(R.id.etTruckName);
         EditText etFoodType = dialogView.findViewById(R.id.etFoodType);
 
-        // Pre-fill with current data if available
+
         if (currentTruck != null) {
             etTruckName.setText(currentTruck.getName());
             etFoodType.setText(currentTruck.getFoodType());
