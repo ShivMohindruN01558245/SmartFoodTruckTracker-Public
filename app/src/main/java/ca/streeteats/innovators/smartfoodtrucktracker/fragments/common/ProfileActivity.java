@@ -29,6 +29,11 @@ import ca.streeteats.innovators.smartfoodtrucktracker.activities.PromotionsActiv
 import ca.streeteats.innovators.smartfoodtrucktracker.activities.ReferFriendActivity;
 import ca.streeteats.innovators.smartfoodtrucktracker.fragments.common.SettingActivity;
 
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
+
 public class ProfileActivity extends AppCompatActivity {
 
     private ImageButton btnBack;
@@ -37,11 +42,17 @@ public class ProfileActivity extends AppCompatActivity {
     private LinearLayout menuSwitchToOwner;
 
     private static final String PREFS_NAME = "AppSettingsPrefs";
+    private FirebaseAuth mAuth;
+    private FirebaseFirestore db;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_profile);
+
+        // Initialize Firebase
+        mAuth = FirebaseAuth.getInstance();
+        db = FirebaseFirestore.getInstance();
 
         initializeViews();
         setupClickListeners();
