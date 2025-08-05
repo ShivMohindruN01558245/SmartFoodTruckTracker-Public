@@ -225,6 +225,27 @@ public class ProfileActivity extends AppCompatActivity {
         return result.toString().trim();
     }
 
+    private String generateSubtitle(String email) {
+        if (email == null || email.isEmpty()) {
+            return "Food Enthusiast";
+        }
+
+        // Extract username for a personalized subtitle
+        String username = email.split("@")[0];
+
+        // Create different subtitles based on username patterns
+        if (username.toLowerCase().contains("admin")) {
+            return "Admin User";
+        } else if (username.toLowerCase().contains("owner")) {
+            return "Business Owner";
+        } else if (username.toLowerCase().contains("chef")) {
+            return "Culinary Expert";
+        } else {
+            // Create a fun subtitle from the username
+            return username.replaceAll("[._-]", " ") + " the Foodie";
+        }
+    }
+
     private void switchToOwner() {
         SharedPreferences.Editor editor = getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit();
         editor.putString(getString(R.string.activerole), getString(R.string.owner));
