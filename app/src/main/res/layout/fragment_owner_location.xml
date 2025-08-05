@@ -18,12 +18,13 @@
         android:backgroundTint="@color/purple_700"
         android:text="Update Location"
         android:textColor="@android:color/white" />
+
     <Switch
-        android:id="@+id/switch_simulate"
-        android:layout_width="wrap_content"
+        android:id="@+id/switchSimulate"
+        android:layout_width="298dp"
         android:layout_height="wrap_content"
-        android:text="Simulate Truck Movement"
         android:layout_margin="16dp"
-        android:layout_gravity="center_horizontal"/>
+        android:text="Simulate Movement" />
+
 
 </FrameLayout>

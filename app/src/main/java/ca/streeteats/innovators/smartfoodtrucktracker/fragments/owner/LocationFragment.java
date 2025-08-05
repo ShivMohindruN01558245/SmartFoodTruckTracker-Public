@@ -5,13 +5,15 @@ import android.content.pm.PackageManager;
 import android.location.Location;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.*;
+import android.widget.Button;
+import android.widget.Switch;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.core.app.ActivityCompat;
 import androidx.fragment.app.Fragment;
 
@@ -19,8 +21,12 @@ import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
 import com.google.android.gms.maps.*;
 import com.google.android.gms.maps.model.*;
+
 import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.firestore.*;
+import com.google.firebase.firestore.FirebaseFirestore;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import ca.streeteats.innovators.smartfoodtrucktracker.R;
 
@@ -32,15 +38,19 @@ public class LocationFragment extends Fragment implements OnMapReadyCallback {
     private LatLng currentLatLng;
     private Marker truckMarker;
 
-    private Switch simulateSwitch;
-    private boolean isSimulating = false;
-    private Handler simulationHandler = new Handler();
-    private Runnable simulationRunnable;
-
     private static final String MAP_VIEW_BUNDLE_KEY = "MapViewBundleKey";
+    private static final long SIMULATION_INTERVAL = 2250;
 
     private FirebaseFirestore db;
     private String uid;
+
+    private List<LatLng> roadPath = new ArrayList<>();
+    private int roadIndex = 0;
+
+    private boolean simulateMovement = false;
+    private Handler handler = new Handler(Looper.getMainLooper());
+
+    private Switch simulateSwitch;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -48,9 +58,8 @@ public class LocationFragment extends Fragment implements OnMapReadyCallback {
 
         mapView = view.findViewById(R.id.mapView);
         Button btnUpdate = view.findViewById(R.id.btnUpdateLocation);
-        simulateSwitch = view.findViewById(R.id.switch_simulate);
+        simulateSwitch = view.findViewById(R.id.switchSimulate); // Must be added to XML layout
 
-        // MapView setup
         Bundle mapViewBundle = (savedInstanceState != null) ? savedInstanceState.getBundle(MAP_VIEW_BUNDLE_KEY) : null;
         mapView.onCreate(mapViewBundle);
         mapView.getMapAsync(this);
@@ -59,23 +68,20 @@ public class LocationFragment extends Fragment implements OnMapReadyCallback {
         db = FirebaseFirestore.getInstance();
         uid = FirebaseAuth.getInstance().getUid();
 
-        // Manual update
         btnUpdate.setOnClickListener(v -> {
+            simulateMovement = false;
+            simulateSwitch.setChecked(false);
             if (currentLatLng != null) {
-                updateLocationInFirestore(currentLatLng);
+                db.collection("trucks").document(uid)
+                        .update("latitude", currentLatLng.latitude, "longitude", currentLatLng.longitude)
+                        .addOnSuccessListener(unused -> Toast.makeText(getContext(), "Location updated!", Toast.LENGTH_SHORT).show())
+                        .addOnFailureListener(e -> Toast.makeText(getContext(), "Failed to update: " + e.getMessage(), Toast.LENGTH_SHORT).show());
             }
         });
 
-        // Toggle simulation
         simulateSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            isSimulating = isChecked;
-            if (isChecked) {
-                startSimulation();
-                Toast.makeText(getContext(), "Simulation started", Toast.LENGTH_SHORT).show();
-            } else {
-                stopSimulation();
-                Toast.makeText(getContext(), "Simulation stopped", Toast.LENGTH_SHORT).show();
-            }
+            simulateMovement = isChecked;
+            if (simulateMovement) startSimulation();
         });
 
         return view;
@@ -92,7 +98,8 @@ public class LocationFragment extends Fragment implements OnMapReadyCallback {
 
         googleMap.setMyLocationEnabled(true);
 
-        // Load truck location from Firestore
+        generateRoadPath();
+
         db.collection("trucks").document(uid).get()
                 .addOnSuccessListener(doc -> {
                     if (doc.exists()) {
@@ -118,57 +125,61 @@ public class LocationFragment extends Fragment implements OnMapReadyCallback {
         googleMap.clear();
         truckMarker = googleMap.addMarker(new MarkerOptions()
                 .position(latLng)
-                .title("Drag to update location")
+                .title("Truck Location")
                 .draggable(true));
 
-        googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(latLng, 15));
+        googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(latLng, 16));
 
         googleMap.setOnMarkerDragListener(new GoogleMap.OnMarkerDragListener() {
             @Override public void onMarkerDragStart(@NonNull Marker marker) {}
             @Override public void onMarkerDrag(@NonNull Marker marker) {}
-
             @Override
             public void onMarkerDragEnd(@NonNull Marker marker) {
                 currentLatLng = marker.getPosition();
+                simulateMovement = false;
+                simulateSwitch.setChecked(false);
                 Toast.makeText(getContext(), "New location selected", Toast.LENGTH_SHORT).show();
             }
         });
     }
 
-    private void updateLocationInFirestore(LatLng latLng) {
-        db.collection("trucks").document(uid)
-                .update("latitude", latLng.latitude,
-                        "longitude", latLng.longitude)
-                .addOnSuccessListener(unused -> Toast.makeText(getContext(), "Location updated!", Toast.LENGTH_SHORT).show())
-                .addOnFailureListener(e -> Toast.makeText(getContext(), "Failed to update: " + e.getMessage(), Toast.LENGTH_SHORT).show());
-    }
-
     private void startSimulation() {
-        simulationRunnable = new Runnable() {
+        handler.postDelayed(new Runnable() {
             @Override
             public void run() {
-                if (truckMarker != null && isSimulating) {
-                    LatLng oldPos = truckMarker.getPosition();
-                    LatLng newPos = new LatLng(oldPos.latitude + 0.0001, oldPos.longitude + 0.0001);
-                    truckMarker.setPosition(newPos);
-                    googleMap.animateCamera(CameraUpdateFactory.newLatLng(newPos));
-                    currentLatLng = newPos;
-                    updateLocationInFirestore(newPos);
-                    simulationHandler.postDelayed(this, 3000); // every 3 seconds
-                }
+                if (!simulateMovement || googleMap == null || roadPath.isEmpty()) return;
+
+                currentLatLng = roadPath.get(roadIndex);
+                truckMarker.setPosition(currentLatLng);
+                googleMap.animateCamera(CameraUpdateFactory.newLatLng(currentLatLng));
+
+                db.collection("trucks").document(uid)
+                        .update("latitude", currentLatLng.latitude, "longitude", currentLatLng.longitude);
+
+                roadIndex = (roadIndex + 1) % roadPath.size();
+                handler.postDelayed(this, SIMULATION_INTERVAL);
             }
-        };
-        simulationHandler.post(simulationRunnable);
+        }, SIMULATION_INTERVAL);
     }
 
-    private void stopSimulation() {
-        simulationHandler.removeCallbacks(simulationRunnable);
+    private void generateRoadPath() {
+        // Add short steps for smooth simulation (pretend road points)
+        roadPath.clear();
+        roadPath.add(new LatLng(43.6532, -79.3832));
+        roadPath.add(new LatLng(43.6534, -79.3829));
+        roadPath.add(new LatLng(43.6536, -79.3826));
+        roadPath.add(new LatLng(43.6538, -79.3823));
+        roadPath.add(new LatLng(43.6540, -79.3820));
+        roadPath.add(new LatLng(43.6542, -79.3817));
+        roadPath.add(new LatLng(43.6544, -79.3814));
+        roadPath.add(new LatLng(43.6546, -79.3811));
+        roadPath.add(new LatLng(43.6548, -79.3808));
+        roadPath.add(new LatLng(43.6550, -79.3805));
     }
 
-    // MapView lifecycle
     @Override public void onResume() { super.onResume(); mapView.onResume(); }
-    @Override public void onPause() { super.onPause(); mapView.onPause(); stopSimulation(); }
-    @Override public void onDestroy() { super.onDestroy(); mapView.onDestroy(); stopSimulation(); }
+    @Override public void onPause() { super.onPause(); mapView.onPause(); handler.removeCallbacksAndMessages(null); }
+    @Override public void onDestroy() { super.onDestroy(); mapView.onDestroy(); handler.removeCallbacksAndMessages(null); }
     @Override public void onLowMemory() { super.onLowMemory(); mapView.onLowMemory(); }
 
     @Override
