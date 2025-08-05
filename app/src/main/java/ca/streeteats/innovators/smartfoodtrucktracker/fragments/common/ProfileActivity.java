@@ -100,8 +100,44 @@ public class ProfileActivity extends AppCompatActivity {
     }
 
     @SuppressLint("SetTextI18n")
-    private void loadUserData() {
-        String userName = getString(R.string.emma_phillips1); // example user name
+    private void loadCurrentUserData() {
+        FirebaseUser currentUser = mAuth.getCurrentUser();
+
+        if (currentUser == null) {
+            // No user logged in, redirect to login
+            startActivity(new Intent(this, LoginActivity.class));
+            finish();
+            return;
+        }
+
+        String uid = currentUser.getUid();
+
+        // Get user data from Firestore
+        db.collection("users").document(uid).get()
+                .addOnSuccessListener(this::displayUserData)
+                .addOnFailureListener(e -> {
+                    Toast.makeText(this, "Error loading user data: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    // Use basic Firebase Auth data as fallback
+                    displayFallbackUserData(currentUser);
+                });
+    }
+
+    // Placeholder methods - will implement in next commits
+    private void displayUserData(DocumentSnapshot document) {
+        // For now, keep the old static data
+        String userName = getString(R.string.emma_phillips1);
+        tvProfileAvatar.setText(getUserInitials(userName));
+        tvName.setText(userName);
+        tvSubtitle.setText(R.string.food_enthusiast1);
+        tvPhone.setText("(581) 307-6902");
+        tvEmail.setText("emma.phillips@gmail.com");
+        tvWalletAmount.setText("$140.00");
+        tvOrdersCount.setText("12");
+    }
+
+    private void displayFallbackUserData(FirebaseUser user) {
+        // For now, keep the old static data
+        String userName = getString(R.string.emma_phillips1);
         tvProfileAvatar.setText(getUserInitials(userName));
         tvName.setText(userName);
         tvSubtitle.setText(R.string.food_enthusiast1);
