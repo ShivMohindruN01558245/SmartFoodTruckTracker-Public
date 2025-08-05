@@ -246,6 +246,27 @@ public class ProfileActivity extends AppCompatActivity {
         }
     }
 
+    private String formatPhoneNumber(String phone) {
+        // Remove non-digits
+        String digitsOnly = phone.replaceAll("[^\\d]", "");
+
+        if (digitsOnly.length() == 10) {
+            // Format as (XXX) XXX-XXXX
+            return String.format("(%s) %s-%s",
+                    digitsOnly.substring(0, 3),
+                    digitsOnly.substring(3, 6),
+                    digitsOnly.substring(6, 10));
+        } else if (digitsOnly.length() == 11 && digitsOnly.startsWith("1")) {
+            // Format as +1 (XXX) XXX-XXXX
+            return String.format("+1 (%s) %s-%s",
+                    digitsOnly.substring(1, 4),
+                    digitsOnly.substring(4, 7),
+                    digitsOnly.substring(7, 11));
+        }
+
+        return phone; // Return as-is if format is unexpected
+    }
+
     private void switchToOwner() {
         SharedPreferences.Editor editor = getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit();
         editor.putString(getString(R.string.activerole), getString(R.string.owner));
