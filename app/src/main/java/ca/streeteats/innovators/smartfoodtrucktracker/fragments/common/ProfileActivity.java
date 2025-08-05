@@ -175,16 +175,28 @@ public class ProfileActivity extends AppCompatActivity {
         tvOrdersCount.setText("0");
     }
 
+    @SuppressLint("SetTextI18n")
     private void displayFallbackUserData(FirebaseUser user) {
-        // For now, keep the old static data
-        String userName = getString(R.string.emma_phillips1);
-        tvProfileAvatar.setText(getUserInitials(userName));
-        tvName.setText(userName);
-        tvSubtitle.setText(R.string.food_enthusiast1);
-        tvPhone.setText("(581) 307-6902");
-        tvEmail.setText("emma.phillips@gmail.com");
-        tvWalletAmount.setText("$140.00");
-        tvOrdersCount.setText("12");
+        if (user != null) {
+            String displayName = user.getDisplayName();
+            String email = user.getEmail();
+
+            if (displayName != null && !displayName.isEmpty()) {
+                tvName.setText(displayName);
+                tvProfileAvatar.setText(getUserInitials(displayName));
+            } else {
+                // Extract name from email
+                String emailName = extractNameFromEmail(email);
+                tvName.setText(emailName);
+                tvProfileAvatar.setText(getUserInitials(emailName));
+            }
+
+            tvEmail.setText(email != null ? email : "Email not available");
+            tvPhone.setText("Phone not provided");
+
+            String subtitle = generateSubtitle(email);
+            tvSubtitle.setText(subtitle);
+        }
     }
 
     private void switchToOwner() {
