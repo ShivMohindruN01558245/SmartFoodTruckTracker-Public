@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- activity_profile.xml -->
 
-
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -10,13 +9,10 @@
     android:background="@color/background_cream"
     tools:context=".fragments.common.ProfileActivity">
 
-
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
-
-
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -41,11 +37,9 @@
                 android:layout_height="1dp"
                 android:layout_weight="1" />
 
-
         </LinearLayout>
 
         <!-- Profile Section -->
-
         <!-- Stats Section -->
 
         <LinearLayout
@@ -69,7 +63,6 @@
                 android:textStyle="bold" />
 
             <!-- Name -->
-
             <TextView
                 android:id="@+id/tv_name"
                 android:layout_width="wrap_content"
@@ -213,7 +206,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- Payment -->
+            <!-- Customer Feedback -->
             <LinearLayout
                 android:id="@+id/menu_feedback"
                 style="@style/MenuItemStyle">
@@ -221,7 +214,7 @@
                 <ImageView
                     android:layout_width="24dp"
                     android:layout_height="24dp"
-                    android:src="@drawable/ic_payment"
+                    android:src="@drawable/ic_star"
                     app:tint="@color/primary_green"
                     android:layout_marginEnd="20dp" />
 
@@ -297,7 +290,7 @@
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- ✅ Order History -->
+            <!-- Order History -->
             <LinearLayout
                 android:id="@+id/menu_order_history"
                 style="@style/MenuItemStyle">
@@ -359,6 +352,7 @@
                     android:textColor="@color/logout_red"
                     android:textStyle="bold" />
             </LinearLayout>
+
             <!-- Switch to Owner View -->
             <LinearLayout
                 android:id="@+id/menu_switch_to_owner"
