@@ -2,22 +2,61 @@
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical"
-    android:padding="16dp"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
 
-    <EditText
-        android:id="@+id/searchBar"
+    <!-- Header Section -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Search by truck name"
-        android:drawableStart="@android:drawable/ic_menu_search"
-        android:padding="10dp"
-        android:background="@drawable/search_background"/>
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:background="#FFFFFF">
 
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Customer Reviews"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="#2E2E2E"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="See what our customers are saying"
+            android:textSize="16sp"
+            android:textColor="#666666"
+            android:layout_marginBottom="20dp" />
+
+        <!-- Search Bar -->
+        <EditText
+            android:id="@+id/searchBar"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:hint="Search reviews..."
+            android:drawableStart="@android:drawable/ic_menu_search"
+            android:drawablePadding="12dp"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="12dp"
+            android:background="@drawable/search_background_improved"
+            android:textSize="16sp"
+            android:textColor="#2E2E2E"
+            android:textColorHint="#999999"
+            android:drawableTint="#4CAF50" />
+
+    </LinearLayout>
+
+    <!-- Reviews List -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerFeedback"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:layout_weight="1"
+        android:background="#F8F9FA"
+        android:paddingTop="8dp"
+        android:clipToPadding="false" />
+
 </LinearLayout>
