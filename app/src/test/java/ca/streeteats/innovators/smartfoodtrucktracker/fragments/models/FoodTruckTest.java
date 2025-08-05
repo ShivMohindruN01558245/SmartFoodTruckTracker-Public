@@ -1,10 +1,11 @@
-package ca.streeteats.innovators.smartfoodtrucktracker.activities.models;
+package ca.streeteats.innovators.smartfoodtrucktracker.fragments.models;
 
 import org.junit.Before;
 import org.junit.Test;
-import static org.junit.Assert.*;
 
 import ca.streeteats.innovators.smartfoodtrucktracker.models.FoodTruck;
+
+import static org.junit.Assert.*;
 
 public class FoodTruckTest {
 
@@ -12,7 +13,15 @@ public class FoodTruckTest {
 
     @Before
     public void setUp() {
-        truck = new FoodTruck("Taco Express", "Mexican", 43.65107, -79.347015, true, 4.5f, 2.1f);
+        truck = new FoodTruck(
+                "Taco Express",
+                "Mexican",
+                43.65107,
+                -79.347015,
+                true,
+                4.5f,
+                2.1f
+        );
     }
 
     @Test

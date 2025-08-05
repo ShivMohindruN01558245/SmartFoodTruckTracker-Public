@@ -19,6 +19,7 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.DocumentSnapshot;
 import androidx.navigation.Navigation;
 
+import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -37,6 +38,7 @@ public class OwnerDashboardFragment extends Fragment {
 
     private FirebaseFirestore db;
     private String uid;
+    private FoodTruck currentTruck;
 
     @Nullable
     @Override
@@ -47,7 +49,7 @@ public class OwnerDashboardFragment extends Fragment {
 
         initializeViews(view);
         setupClickListeners();
-        checkAndCreateTruck(); // Also loads dashboard
+        checkAndCreateTruck();
         return view;
     }
 
@@ -63,7 +65,7 @@ public class OwnerDashboardFragment extends Fragment {
         cardAnalytics = view.findViewById(R.id.cardAnalytics);
         cardLocation = view.findViewById(R.id.cardLocation);
         cardReviews = view.findViewById(R.id.cardReviews);
-        cardTruckInfo = view.findViewById(R.id.cardTruckInfo); // Add this to your XML
+        cardTruckInfo = view.findViewById(R.id.cardTruckInfo);
     }
 
     private void setupClickListeners() {
@@ -96,19 +98,50 @@ public class OwnerDashboardFragment extends Fragment {
         db.collection("trucks").document(uid).get()
                 .addOnSuccessListener(document -> {
                     if (!document.exists()) {
-                        FoodTruck truck = new FoodTruck("My Food Truck", "Fast Food", 0.0, 0.0, true, 4.0f, 0.0f);
-                        db.collection("trucks").document(uid).set(truck)
-                                .addOnSuccessListener(unused -> loadDashboardData(truck))
-                                .addOnFailureListener(e -> Log.e("OwnerDashboard", "Truck creation failed", e));
+                        // Create initial truck with complete data
+                        Map<String, Object> truckData = new HashMap<>();
+                        truckData.put("name", "My Food Truck");
+                        truckData.put("foodType", "Fast Food");
+                        truckData.put("latitude", 43.7315);
+                        truckData.put("longitude", -79.7627);
+                        truckData.put("open", true);
+                        truckData.put("rating", 4.0f);
+                        truckData.put("distance", 0.0f);
+                        truckData.put("ownerId", uid);
+                        truckData.put("description", "Welcome to our food truck!");
+                        truckData.put("phoneNumber", "");
+                        truckData.put("createdAt", new Date());
+
+                        db.collection("trucks").document(uid).set(truckData)
+                                .addOnSuccessListener(unused -> {
+                                    Log.d("OwnerDashboard", "Truck created successfully");
+                                    // Load the truck data
+                                    FoodTruck truck = new FoodTruck();
+                                    truck.setName("My Food Truck");
+                                    truck.setFoodType("Fast Food");
+                                    truck.setOpen(true);
+                                    loadDashboardData(truck);
+                                })
+                                .addOnFailureListener(e -> {
+                                    Log.e("OwnerDashboard", "Truck creation failed", e);
+                                    Toast.makeText(getContext(), "Failed to create truck", Toast.LENGTH_SHORT).show();
+                                });
                     } else {
-                        FoodTruck truck = document.toObject(FoodTruck.class);
-                        if (truck != null) loadDashboardData(truck);
+
+                        currentTruck = document.toObject(FoodTruck.class);
+                        if (currentTruck != null) {
+                            loadDashboardData(currentTruck);
+                        }
                     }
                 })
-                .addOnFailureListener(e -> Log.e("OwnerDashboard", "Failed to check truck", e));
+                .addOnFailureListener(e -> {
+                    Log.e("OwnerDashboard", "Failed to check truck", e);
+                    Toast.makeText(getContext(), "Failed to load truck data", Toast.LENGTH_SHORT).show();
+                });
     }
 
     private void loadDashboardData(FoodTruck truck) {
+        currentTruck = truck;
         tvOwnerName.setText(truck.getName());
         tvTodayRevenue.setText("$1,234");
         tvTodayOrders.setText("45");
@@ -129,8 +162,18 @@ public class OwnerDashboardFragment extends Fragment {
         if (uid != null) {
             db.collection("trucks").document(uid)
                     .update("open", isOpen)
-                    .addOnSuccessListener(unused -> Log.d("OwnerDashboard", "Truck status updated"))
-                    .addOnFailureListener(e -> Log.e("OwnerDashboard", "Failed to update status", e));
+                    .addOnSuccessListener(unused -> {
+                        Log.d("OwnerDashboard", "Truck status updated to: " + isOpen);
+                        if (currentTruck != null) {
+                            currentTruck.setOpen(isOpen);
+                        }
+                    })
+                    .addOnFailureListener(e -> {
+                        Log.e("OwnerDashboard", "Failed to update status", e);
+                        Toast.makeText(getContext(), "Failed to update status", Toast.LENGTH_SHORT).show();
+
+                        switchStatus.setChecked(!isOpen);
+                    });
         }
     }
 
@@ -138,6 +181,12 @@ public class OwnerDashboardFragment extends Fragment {
         View dialogView = LayoutInflater.from(getContext()).inflate(R.layout.dialog_truck_info, null);
         EditText etTruckName = dialogView.findViewById(R.id.etTruckName);
         EditText etFoodType = dialogView.findViewById(R.id.etFoodType);
+
+
+        if (currentTruck != null) {
+            etTruckName.setText(currentTruck.getName());
+            etFoodType.setText(currentTruck.getFoodType());
+        }
 
         new AlertDialog.Builder(getContext())
                 .setTitle("Update Truck Info")
@@ -151,22 +200,28 @@ public class OwnerDashboardFragment extends Fragment {
                         return;
                     }
 
-                    Map<String, Object> truckData = new HashMap<>();
-                    truckData.put("name", truckName);
-                    truckData.put("foodType", foodType);
-                    truckData.put("ownerId", uid);
-                    truckData.put("latitude", 0.0);
-                    truckData.put("longitude", 0.0);
-                    truckData.put("open", true);
-                    truckData.put("rating", 4.0);
-                    truckData.put("distance", 0.0);
 
-                    db.collection("trucks").document(uid).set(truckData)
+                    Map<String, Object> updates = new HashMap<>();
+                    updates.put("name", truckName);
+                    updates.put("foodType", foodType);
+                    updates.put("latitude", 43.7315);
+                    updates.put("longitude", -79.7627);
+                    updates.put("lastUpdated", new Date());
+
+                    db.collection("trucks").document(uid).update(updates)
                             .addOnSuccessListener(aVoid -> {
-                                Toast.makeText(getContext(), "Truck info saved!", Toast.LENGTH_SHORT).show();
-                                checkAndCreateTruck();
+                                Toast.makeText(getContext(), "Truck info updated!", Toast.LENGTH_SHORT).show();
+                                // Update local data
+                                if (currentTruck != null) {
+                                    currentTruck.setName(truckName);
+                                    currentTruck.setFoodType(foodType);
+                                    loadDashboardData(currentTruck);
+                                }
                             })
-                            .addOnFailureListener(e -> Toast.makeText(getContext(), "Failed to save truck info", Toast.LENGTH_SHORT).show());
+                            .addOnFailureListener(e -> {
+                                Toast.makeText(getContext(), "Failed to update truck info", Toast.LENGTH_SHORT).show();
+                                Log.e("OwnerDashboard", "Update failed", e);
+                            });
                 })
                 .setNegativeButton("Cancel", null)
                 .show();
@@ -174,5 +229,6 @@ public class OwnerDashboardFragment extends Fragment {
 
     private void loadActiveOrders() {
         // TODO: Implement order loading from Firestore
+        // Customer needs to be able to see each truck's menu once they click on it.
     }
 }

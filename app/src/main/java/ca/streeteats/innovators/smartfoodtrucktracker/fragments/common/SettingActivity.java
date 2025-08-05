@@ -22,17 +22,12 @@ import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
+
 import ca.streeteats.innovators.smartfoodtrucktracker.R;
 import ca.streeteats.innovators.smartfoodtrucktracker.activities.LoginActivity;
 import ca.streeteats.innovators.smartfoodtrucktracker.activities.OrderHistoryActivity;
 
 public class SettingActivity extends AppCompatActivity {
-
-    private ImageButton btnBack;
-    private Switch switchLockPortrait;
-    private Switch switchNotifications;
-    private LinearLayout themeSelector;
-    private LinearLayout fontSizeSelector;
 
     private static final String PREFS_NAME = "AppSettingsPrefs";
     private static final String PREF_LOCK_PORTRAIT = "LockPortrait";
@@ -43,11 +38,32 @@ public class SettingActivity extends AppCompatActivity {
     private final String[] themes = {"Light", "Dark", "System Default"};
     private final String[] fontSizes = {"Small", "Medium", "Large"};
 
+    private ImageButton btnBack;
+    private Switch switchLockPortrait;
+    private Switch switchNotifications;
+    private LinearLayout themeSelector;
+    private LinearLayout fontSizeSelector;
+
+    private SharedPreferences sharedPreferences;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        SharedPreferences sharedPreferences = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        sharedPreferences = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        applySavedTheme();
+        applyFontSize(sharedPreferences.getInt(PREF_FONT_SIZE, 1));
 
-        // Apply saved theme
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_setting);
+
+        if (sharedPreferences.getBoolean(PREF_LOCK_PORTRAIT, false)) {
+            setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+        }
+
+        initViews();
+        setupListeners();
+    }
+
+    private void applySavedTheme() {
         int themeMode = sharedPreferences.getInt(PREF_SELECTED_THEME, 2);
         switch (themeMode) {
             case 0:
@@ -58,102 +74,15 @@ public class SettingActivity extends AppCompatActivity {
                 break;
             default:
                 AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
-                break;
         }
-
-        // Apply saved font size
-        int fontSize = sharedPreferences.getInt(PREF_FONT_SIZE, 1);
-        applyFontSize(fontSize);
-
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_setting);
-
-        boolean isPortraitLocked = sharedPreferences.getBoolean(PREF_LOCK_PORTRAIT, false);
-        boolean isNotificationsEnabled = sharedPreferences.getBoolean(PREF_NOTIFICATIONS_ENABLED, true);
-
-        if (isPortraitLocked) {
-            setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
-        }
-
-        // Initialize views
-        btnBack = findViewById(R.id.btn_back);
-        switchLockPortrait = findViewById(R.id.switchLockPortrait);
-        switchNotifications = findViewById(R.id.switchNotifications);
-        themeSelector = findViewById(R.id.themeSelector);
-        fontSizeSelector = findViewById(R.id.fontSizeSelector);
-
-        switchLockPortrait.setChecked(isPortraitLocked);
-        switchNotifications.setChecked(isNotificationsEnabled);
-
-        // Back button
-        btnBack.setOnClickListener(v -> finish());
-
-        // Lock Portrait switch
-        switchLockPortrait.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            sharedPreferences.edit().putBoolean(PREF_LOCK_PORTRAIT, isChecked).apply();
-            if (isChecked) {
-                setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
-            } else {
-                setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
-            }
-        });
-
-        // Notifications switch
-        switchNotifications.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            sharedPreferences.edit().putBoolean(PREF_NOTIFICATIONS_ENABLED, isChecked).apply();
-
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && isChecked) {
-                if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
-                        != PackageManager.PERMISSION_GRANTED) {
-                    ActivityCompat.requestPermissions(this,
-                            new String[]{Manifest.permission.POST_NOTIFICATIONS}, 101);
-                }
-            }
-        });
-
-        // Theme selection dialog
-        themeSelector.setOnClickListener(v -> {
-            int selected = sharedPreferences.getInt(PREF_SELECTED_THEME, 2);
-            new AlertDialog.Builder(this)
-                    .setTitle("Choose Theme")
-                    .setSingleChoiceItems(themes, selected, (dialog, which) -> {
-                        sharedPreferences.edit().putInt(PREF_SELECTED_THEME, which).apply();
-                        Toast.makeText(this, "Theme set to: " + themes[which], Toast.LENGTH_SHORT).show();
-                        dialog.dismiss();
-                        recreate();
-                    })
-                    .setNegativeButton("Cancel", null)
-                    .show();
-        });
-
-        // Font size selection dialog
-        fontSizeSelector.setOnClickListener(v -> {
-            int selected = sharedPreferences.getInt(PREF_FONT_SIZE, 1);
-            new AlertDialog.Builder(this)
-                    .setTitle("Choose Font Size")
-                    .setSingleChoiceItems(fontSizes, selected, (dialog, which) -> {
-                        sharedPreferences.edit().putInt(PREF_FONT_SIZE, which).apply();
-                        Toast.makeText(this, "Font size set to: " + fontSizes[which], Toast.LENGTH_SHORT).show();
-                        dialog.dismiss();
-                        recreate();
-                    })
-                    .setNegativeButton("Cancel", null)
-                    .show();
-        });
     }
 
     private void applyFontSize(int fontSizeIndex) {
         float scale;
         switch (fontSizeIndex) {
-            case 0:
-                scale = 0.85f;
-                break;
-            case 2:
-                scale = 1.15f;
-                break;
-            case 1:
-            default:
-                scale = 1.0f;
+            case 0: scale = 0.85f; break;
+            case 2: scale = 1.15f; break;
+            default: scale = 1.0f;
         }
 
         getResources().getConfiguration().fontScale = scale;
@@ -163,15 +92,83 @@ public class SettingActivity extends AppCompatActivity {
         );
     }
 
-    // Inflate menu (Logout, Profile, Settings, Order History)
+    private void initViews() {
+        btnBack = findViewById(R.id.btn_back);
+        switchLockPortrait = findViewById(R.id.switchLockPortrait);
+        switchNotifications = findViewById(R.id.switchNotifications);
+        themeSelector = findViewById(R.id.themeSelector);
+        fontSizeSelector = findViewById(R.id.fontSizeSelector);
+
+        switchLockPortrait.setChecked(sharedPreferences.getBoolean(PREF_LOCK_PORTRAIT, false));
+        switchNotifications.setChecked(sharedPreferences.getBoolean(PREF_NOTIFICATIONS_ENABLED, true));
+    }
+
+    private void setupListeners() {
+        btnBack.setOnClickListener(v -> finish());
+
+        switchLockPortrait.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            sharedPreferences.edit().putBoolean(PREF_LOCK_PORTRAIT, isChecked).apply();
+            setRequestedOrientation(isChecked
+                    ? ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+                    : ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
+        });
+
+        switchNotifications.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            sharedPreferences.edit().putBoolean(PREF_NOTIFICATIONS_ENABLED, isChecked).apply();
+            requestNotificationPermissionIfNeeded(isChecked);
+        });
+
+        themeSelector.setOnClickListener(v -> showThemeDialog());
+        fontSizeSelector.setOnClickListener(v -> showFontSizeDialog());
+    }
+
+    private void requestNotificationPermissionIfNeeded(boolean isChecked) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && isChecked) {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                    != PackageManager.PERMISSION_GRANTED) {
+                ActivityCompat.requestPermissions(
+                        this,
+                        new String[]{Manifest.permission.POST_NOTIFICATIONS},
+                        101
+                );
+            }
+        }
+    }
+
+    private void showThemeDialog() {
+        int selected = sharedPreferences.getInt(PREF_SELECTED_THEME, 2);
+        new AlertDialog.Builder(this)
+                .setTitle("Choose Theme")
+                .setSingleChoiceItems(themes, selected, (dialog, which) -> {
+                    sharedPreferences.edit().putInt(PREF_SELECTED_THEME, which).apply();
+                    Toast.makeText(this, "Theme set to: " + themes[which], Toast.LENGTH_SHORT).show();
+                    dialog.dismiss();
+                    recreate();
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
+    private void showFontSizeDialog() {
+        int selected = sharedPreferences.getInt(PREF_FONT_SIZE, 1);
+        new AlertDialog.Builder(this)
+                .setTitle("Choose Font Size")
+                .setSingleChoiceItems(fontSizes, selected, (dialog, which) -> {
+                    sharedPreferences.edit().putInt(PREF_FONT_SIZE, which).apply();
+                    Toast.makeText(this, "Font size set to: " + fontSizes[which], Toast.LENGTH_SHORT).show();
+                    dialog.dismiss();
+                    recreate();
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-        MenuInflater inflater = getMenuInflater();
-        inflater.inflate(R.menu.main, menu);
+        getMenuInflater().inflate(R.menu.main, menu);
         return true;
     }
 
-    // Handle toolbar menu item clicks
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
@@ -179,6 +176,7 @@ public class SettingActivity extends AppCompatActivity {
         if (id == R.id.action_logout) {
             confirmLogout();
             return true;
+
         } else if (id == R.id.user_profile) {
             if (isCurrentActivity("ProfileActivity")) {
                 Toast.makeText(this, "You are already in Profile", Toast.LENGTH_SHORT).show();
@@ -186,6 +184,7 @@ public class SettingActivity extends AppCompatActivity {
                 startActivity(new Intent(this, ProfileActivity.class));
             }
             return true;
+
         } else if (id == R.id.action_settings) {
             if (isCurrentActivity("SettingActivity")) {
                 Toast.makeText(this, "You are already in Settings", Toast.LENGTH_SHORT).show();
@@ -193,6 +192,7 @@ public class SettingActivity extends AppCompatActivity {
                 startActivity(new Intent(this, SettingActivity.class));
             }
             return true;
+
         } else if (id == R.id.action_order_history) {
             if (isCurrentActivity("OrderHistoryActivity")) {
                 Toast.makeText(this, "You are already in Order History", Toast.LENGTH_SHORT).show();
@@ -200,16 +200,16 @@ public class SettingActivity extends AppCompatActivity {
                 startActivity(new Intent(this, OrderHistoryActivity.class));
             }
             return true;
-        }
 
-        return super.onOptionsItemSelected(item);
+        } else {
+            return super.onOptionsItemSelected(item);
+        }
     }
 
     private boolean isCurrentActivity(String activityName) {
         return getClass().getSimpleName().equals(activityName);
     }
 
-    // Logout confirmation dialog
     private void confirmLogout() {
         new AlertDialog.Builder(this)
                 .setTitle("Log Out")
@@ -219,12 +219,8 @@ public class SettingActivity extends AppCompatActivity {
                 .show();
     }
 
-    // Perform logout and clear preferences
     private void performLogout() {
-        SharedPreferences.Editor editor = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).edit();
-        editor.clear();
-        editor.apply();
-
+        sharedPreferences.edit().clear().apply();
         Toast.makeText(this, "Logged out successfully", Toast.LENGTH_SHORT).show();
 
         Intent intent = new Intent(this, LoginActivity.class);

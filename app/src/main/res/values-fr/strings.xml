@@ -3,26 +3,81 @@
 <!-- Full Name: Renz Jubran Abdul Baki, Shiv Mohindru, Arya Ketankumar Patel, Newkarin Rai
 . student ID: n01556548, n01558245, n01540737, n01558307. Section Number: Group 3 -->
 
+<!-- res/values-fr/strings.xml -->
 <resources>
-    <string name="app_name">SmartFoodTruckTracker</string>
+    <string name="app_name">EatzNearU</string>
     <string name="navigation_drawer_open">Ouvrir le tiroir de navigation</string>
     <string name="navigation_drawer_close">Fermer le tiroir de navigation</string>
+    <string name="nav_header_title" translatable="false">Android Studio</string>
+    <string name="nav_header_subtitle" translatable="false">android.studio@android.com</string>
     <string name="nav_header_desc">En-tête de navigation</string>
     <string name="action_settings">Paramètres</string>
-    <string name="menu_home">Maison</string>
+
+    <string name="menu_home">Accueil</string>
     <string name="menu_gallery">Galerie</string>
     <string name="menu_slideshow">Diaporama</string>
-    <string name="checkout">Vérifier</string>
-    <string name="your_cart">Votre panier</string>
+    <string name="food_truck_icon_description" translatable="false">/food_truck_icon_description</string>
+    <string name="checkout">Paiement</string>
+    <string name="total_0_00" translatable="false">Total : 0,00 $</string>
+    <string name="your_cart">Votre Panier</string>
     <string name="item_name">Nom de l\'article</string>
     <string name="qty_1">Qté : 1</string>
+    <string name="_0_00" translatable="false">0,00 $</string>
     <string name="settings">Paramètres</string>
     <string name="lock_screen_to_portrait">Verrouiller l\'écran en mode portrait</string>
     <string name="enable_notifications">Activer les notifications</string>
-    <string name="select_theme">Sélectionnez un thème</string>
+    <string name="select_theme">Sélectionner le thème</string>
     <string name="adjust_font_size">Ajuster la taille de la police</string>
+    <string name="logout">Déconnexion</string>
+    <string name="user_profile">Profil utilisateur</string>
+    <string name="default_web_client_id">default_web_client_id</string>
+    <string name="back">Retour</string>
     <string name="aaa_bbb_com">aaa@bbb.com</string>
-    <string name="order_history">Order History</string>
-    <string name="no_orders_yet">No orders yet</string>
-    <string name="your_order_history_will_appear_here">Your order history will appear here</string>
+    <string name="order_history">Historique des commandes</string>
+    <string name="active">Actif</string>
+    <string name="completed">Terminé</string>
+    <string name="no_orders_yet">Aucune commande pour le moment</string>
+    <string name="your_order_history_will_appear_here">Votre historique de commandes apparaîtra ici</string>
+    <string name="appearance">Apparence</string>
+    <string name="display_settings">Paramètres d\'affichage</string>
+    <string name="orderhistory">Historique</string>
+    <string name="customer_feedback">Avis des clients</string>
+    <string name="orders">Commandes</string>
+    <string name="payment">Paiement</string>
+    <string name="tell_your_friend">Parlez-en à un ami</string>
+    <string name="promotions">Promotions</string>
+    <string name="log_out">Déconnexion</string>
+    <string name="switch_to_owner_view">Basculer vers la vue Propriétaire</string>
+    <string name="ep">EP</string>
+    <string name="emma_phillips">Emma Phillips</string>
+    <string name="emma_da_best">Emma_da_best</string>
+    <string name="_581_307_6902">(581) 307–6902</string>
+    <string name="emma_phillips_gmail_com">emma.phillips@gmail.com</string>
+    <string name="_140_00">140,00 $</string>
+    <string name="wallet">Portefeuille</string>
+    <string name="_12">12</string>
+    <string name="settings1">Paramètres</string>
+    <string name="order_history1">Historique des commandes</string>
+    <string name="emma_phillips1">Emma Phillips</string>
+    <string name="food_enthusiast1">Passionnée de nourriture</string>
+    <string name="activerole">rôleActif</string>
+    <string name="owner">propriétaire</string>
+    <string name="log_out1">Déconnexion</string>
+    <string name="back1">Retour</string>
+    <string name="fab_menu_desc">Menu</string>
+    <string name="fab_location_desc">Ma position</string>
+    <string name="search_hint">Rechercher des food trucks…</string>
+    <string name="chip_open_now">Ouvert maintenant</string>
+    <string name="chip_nearby">À proximité</string>
+    <string name="chip_favorites">Favoris</string>
+    <string name="filter">Filtrer</string>
+
+    <string-array name="menu_categories">
+        <item>Entrées</item>
+        <item>Plat principal</item>
+        <item>Accompagnements</item>
+        <item>Desserts</item>
+        <item>Boissons</item>
+        <item>Spécialités</item>
+    </string-array>
 </resources>

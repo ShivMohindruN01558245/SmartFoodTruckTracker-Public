@@ -216,6 +216,7 @@ public class PaymentActivity extends AppCompatActivity {
     private void processPaymentOnly(String name, String cardNumber, String expiry, String cvv) {
         // Simulate payment processing
         // In a real app, this would integrate with a payment processor
+        //
 
         new android.os.Handler().postDelayed(() -> {
             showLoadingState(false);

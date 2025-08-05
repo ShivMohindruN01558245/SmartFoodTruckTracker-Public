@@ -50,7 +50,7 @@ public class OwnerMainActivity extends AppCompatActivity {
         NavigationView navigationView = binding.navView;
 
         mAppBarConfiguration = new AppBarConfiguration.Builder(
-                R.id.nav_owner_home, R.id.nav_gallery)
+                R.id.nav_owner_home)
                 .setOpenableLayout(drawer)
                 .build();
 

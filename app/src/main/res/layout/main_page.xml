@@ -32,7 +32,7 @@
         android:layout_gravity="start|top"
         android:layout_marginTop="16dp"
         android:layout_marginStart="16dp"
-        android:contentDescription="Menu"
+        android:contentDescription="@string/fab_menu_desc"
         android:src="@drawable/ic_menu"
         app:backgroundTint="#FC350B"
         app:tint="#FFFFFF" />
@@ -45,7 +45,7 @@
         android:layout_gravity="end|top"
         android:layout_marginTop="16dp"
         android:layout_marginEnd="16dp"
-        android:contentDescription="My Location"
+        android:contentDescription="@string/fab_location_desc"
         android:src="@drawable/ic_my_location"
         app:backgroundTint="#FC350B"
         app:tint="#FFFFFF" />
@@ -104,7 +104,7 @@
                     android:id="@+id/searchEditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="       Search food trucks..."
+                    android:hint="@string/search_hint"
                     android:textColor="#333333"
                     android:textColorHint="#888888"
                     android:textSize="16sp"
@@ -121,7 +121,7 @@
                 app:iconTint="#FFFFFF"
                 app:iconGravity="textStart"
                 app:iconPadding="0dp"
-                android:contentDescription="Filter" />
+                android:contentDescription="@string/filter" />
         </LinearLayout>
 
         <!-- Filter Chips -->
@@ -137,7 +137,7 @@
                 android:id="@+id/chipOpenNow"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Open Now"
+                android:text="@string/chip_open_now"
                 android:layout_marginEnd="8dp"
                 app:chipBackgroundColor="@color/chip_background_selector"
                 app:chipStrokeColor="#FC350B"
@@ -150,7 +150,7 @@
                 android:id="@+id/chipNearby"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Nearby"
+                android:text="@string/chip_nearby"
                 android:layout_marginEnd="8dp"
                 app:chipBackgroundColor="@color/chip_background_selector"
                 app:chipStrokeColor="#FC350B"
@@ -163,7 +163,7 @@
                 android:id="@+id/chipFavorites"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Favorites"
+                android:text="@string/chip_favorites"
                 app:chipBackgroundColor="@color/chip_background_selector"
                 app:chipStrokeColor="#FC350B"
                 app:chipStrokeWidth="1dp"
