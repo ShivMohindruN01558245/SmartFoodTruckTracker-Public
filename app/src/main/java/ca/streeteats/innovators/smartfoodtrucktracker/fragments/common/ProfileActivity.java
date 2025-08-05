@@ -279,9 +279,13 @@ public class ProfileActivity extends AppCompatActivity {
     }
 
     private String getUserInitials(String fullName) {
-        String[] names = fullName.split(" ");
+        if (fullName == null || fullName.isEmpty()) {
+            return "U";
+        }
+
+        String[] names = fullName.trim().split("\\s+");
         if (names.length >= 2) {
-            return ("" + names[0].charAt(0) + names[1].charAt(0)).toUpperCase();
+            return (names[0].charAt(0) + "" + names[1].charAt(0)).toUpperCase();
         } else {
             return names[0].substring(0, Math.min(2, names[0].length())).toUpperCase();
         }
