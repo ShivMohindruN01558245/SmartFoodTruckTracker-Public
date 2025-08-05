@@ -1,6 +1,8 @@
 // Student Info Header (as provided)
 package ca.streeteats.innovators.smartfoodtrucktracker.activities;
 
+
+import ca.streeteats.innovators.smartfoodtrucktracker.fragments.customer.FoodTruckDetailsFragment;
 import android.Manifest;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -140,13 +142,24 @@ public class CustomerMainActivity extends AppCompatActivity implements OnMapRead
                 boolean isSameTruck = lastClickedTruck != null && truck.equals(lastClickedTruck);
 
                 if (isSameTruck && (now - lastClickTime < 1500)) {
+                    // Double click → open food truck details screen
+                    FoodTruckDetailsFragment detailsFragment = FoodTruckDetailsFragment.newInstance(
+                            truck.getOwnerUid(),
+                            truck.getName(),
+                            truck.getFoodType(),
+                            truck.isOpen(),
+                            truck.getRating(),
+                            truck.getDistance(),
+                            truck.getLatitude(),
+                            truck.getLongitude()
+                    );
 
                     FragmentTransaction ft = getSupportFragmentManager().beginTransaction();
-                    ft.replace(R.id.nav_host_fragment_customer, CustomerMenuFragment.newInstance(truck.getOwnerUid()));
+                    ft.replace(R.id.nav_host_fragment_customer, detailsFragment);
                     ft.addToBackStack(null);
                     ft.commit();
                 } else {
-
+                    // Single click → zoom to truck
                     if (googleMap != null) {
                         LatLng truckLocation = new LatLng(truck.getLatitude(), truck.getLongitude());
                         googleMap.animateCamera(CameraUpdateFactory.newLatLngZoom(truckLocation, 16f));
