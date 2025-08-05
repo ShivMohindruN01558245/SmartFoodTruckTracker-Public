@@ -1,6 +1,7 @@
 package ca.streeteats.innovators.smartfoodtrucktracker.fragments.common;
 
 import android.annotation.SuppressLint;
+import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
@@ -18,6 +19,9 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.gms.auth.api.signin.GoogleSignIn;
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
 
 import ca.streeteats.innovators.smartfoodtrucktracker.R;
 import ca.streeteats.innovators.smartfoodtrucktracker.activities.FeedbackActivity;
@@ -28,11 +32,7 @@ import ca.streeteats.innovators.smartfoodtrucktracker.activities.PaymentActivity
 import ca.streeteats.innovators.smartfoodtrucktracker.activities.PromotionsActivity;
 import ca.streeteats.innovators.smartfoodtrucktracker.activities.ReferFriendActivity;
 import ca.streeteats.innovators.smartfoodtrucktracker.fragments.common.SettingActivity;
-
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseUser;
-import com.google.firebase.firestore.DocumentSnapshot;
-import com.google.firebase.firestore.FirebaseFirestore;
+import ca.streeteats.innovators.smartfoodtrucktracker.fragments.customer.FeedbackFragment;
 
 public class ProfileActivity extends AppCompatActivity {
 
@@ -42,6 +42,7 @@ public class ProfileActivity extends AppCompatActivity {
     private LinearLayout menuSwitchToOwner;
 
     private static final String PREFS_NAME = "AppSettingsPrefs";
+
     private FirebaseAuth mAuth;
     private FirebaseFirestore db;
 
@@ -56,7 +57,7 @@ public class ProfileActivity extends AppCompatActivity {
 
         initializeViews();
         setupClickListeners();
-        loadUserData();
+        loadCurrentUserData();
     }
 
     private void initializeViews() {
@@ -99,7 +100,6 @@ public class ProfileActivity extends AppCompatActivity {
         menuSwitchToOwner.setOnClickListener(v -> switchToOwner());
     }
 
-    @SuppressLint("SetTextI18n")
     private void loadCurrentUserData() {
         FirebaseUser currentUser = mAuth.getCurrentUser();
 
@@ -121,7 +121,6 @@ public class ProfileActivity extends AppCompatActivity {
                     displayFallbackUserData(currentUser);
                 });
     }
-
 
     @SuppressLint("SetTextI18n")
     private void displayUserData(DocumentSnapshot document) {
@@ -166,13 +165,16 @@ public class ProfileActivity extends AppCompatActivity {
             tvSubtitle.setText(subtitle);
 
         } else {
-            // Document doesn't exist use Firebase Auth data
+            // Document doesn't exist, use Firebase Auth data
             displayFallbackUserData(currentUser);
         }
 
-        // Set default wallet and orders
+        // Set default wallet and orders (you can load these from database later)
         tvWalletAmount.setText("$0.00");
         tvOrdersCount.setText("0");
+
+        // TODO: Load actual wallet balance and order count from database
+        loadUserStats(currentUser.getUid());
     }
 
     @SuppressLint("SetTextI18n")
@@ -207,7 +209,7 @@ public class ProfileActivity extends AppCompatActivity {
         // Extract the part before @ and clean it up
         String localPart = email.split("@")[0];
 
-        // Replace separators with spaces and capitalize
+        // Replace common separators with spaces and capitalize
         String cleanName = localPart.replaceAll("[._-]", " ");
 
         // Capitalize each word
@@ -247,7 +249,7 @@ public class ProfileActivity extends AppCompatActivity {
     }
 
     private String formatPhoneNumber(String phone) {
-        // Remove non-digits
+        // Remove all non-digits
         String digitsOnly = phone.replaceAll("[^\\d]", "");
 
         if (digitsOnly.length() == 10) {
@@ -265,6 +267,29 @@ public class ProfileActivity extends AppCompatActivity {
         }
 
         return phone; // Return as-is if format is unexpected
+    }
+
+    private void loadUserStats(String uid) {
+        // TODO: Implement loading user wallet balance and order count from database
+        // For now, using default values
+
+        // Example implementation:
+        /*
+        db.collection("users").document(uid).collection("orders")
+            .get()
+            .addOnSuccessListener(queryDocumentSnapshots -> {
+                tvOrdersCount.setText(String.valueOf(queryDocumentSnapshots.size()));
+            });
+
+        db.collection("users").document(uid)
+            .get()
+            .addOnSuccessListener(documentSnapshot -> {
+                if (documentSnapshot.exists() && documentSnapshot.contains("walletBalance")) {
+                    Double balance = documentSnapshot.getDouble("walletBalance");
+                    tvWalletAmount.setText(String.format("$%.2f", balance != null ? balance : 0.0));
+                }
+            });
+        */
     }
 
     private void switchToOwner() {
@@ -301,8 +326,10 @@ public class ProfileActivity extends AppCompatActivity {
     }
 
     private void performLogout() {
+        // Firebase sign out
         FirebaseAuth.getInstance().signOut();
 
+        // Google Sign-Out (optional, only if Google Sign-In is used)
         GoogleSignInOptions gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
                 .requestIdToken(getString(R.string.default_web_client_id))
                 .requestEmail()
@@ -310,21 +337,25 @@ public class ProfileActivity extends AppCompatActivity {
 
         GoogleSignIn.getClient(this, gso).signOut();
 
+        // Clear shared preferences
         SharedPreferences.Editor editor = getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit();
         editor.clear();
         editor.apply();
 
         Toast.makeText(this, "Logged out successfully", Toast.LENGTH_SHORT).show();
 
+        // Go to Login screen and clear back stack
         Intent intent = new Intent(this, LoginActivity.class);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);
         finish();
     }
 
+    // Inflate menu to add logout and profile options in the toolbar
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.main, menu);
+        MenuInflater inflater = getMenuInflater();
+        inflater.inflate(R.menu.main, menu);
         return true;
     }
 
@@ -362,6 +393,8 @@ public class ProfileActivity extends AppCompatActivity {
     }
 
     private boolean isCurrentActivity(String activityName) {
-        return this.getClass().getSimpleName().equals(activityName);
+        String currentActivityName = this.getClass().getSimpleName();
+        return currentActivityName.equals(activityName);
     }
+
 }
