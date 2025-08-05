@@ -10,6 +10,7 @@ import android.location.Location;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.util.Log;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.Toast;
@@ -140,9 +141,10 @@ public class CustomerMainActivity extends AppCompatActivity implements OnMapRead
             public void onTruckClick(FoodTruck truck) {
                 long now = System.currentTimeMillis();
                 boolean isSameTruck = lastClickedTruck != null && truck.equals(lastClickedTruck);
+                long timeDiff = now - lastClickTime;
 
-                if (isSameTruck && (now - lastClickTime < 1500)) {
-                    // Double click → open food truck details screen
+                if (isSameTruck && (timeDiff < 3000)) {
+                    // Double click - open details screen
                     FoodTruckDetailsFragment detailsFragment = FoodTruckDetailsFragment.newInstance(
                             truck.getOwnerUid(),
                             truck.getName(),
@@ -155,11 +157,11 @@ public class CustomerMainActivity extends AppCompatActivity implements OnMapRead
                     );
 
                     FragmentTransaction ft = getSupportFragmentManager().beginTransaction();
-                    ft.replace(R.id.nav_host_fragment_customer, detailsFragment);
+                    ft.replace(android.R.id.content, detailsFragment);
                     ft.addToBackStack(null);
                     ft.commit();
                 } else {
-                    // Single click → zoom to truck
+                    // Single click - zoom to location
                     if (googleMap != null) {
                         LatLng truckLocation = new LatLng(truck.getLatitude(), truck.getLongitude());
                         googleMap.animateCamera(CameraUpdateFactory.newLatLngZoom(truckLocation, 16f));
