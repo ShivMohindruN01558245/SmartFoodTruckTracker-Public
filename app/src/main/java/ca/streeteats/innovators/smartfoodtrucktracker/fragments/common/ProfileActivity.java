@@ -122,17 +122,57 @@ public class ProfileActivity extends AppCompatActivity {
                 });
     }
 
-    // Placeholder methods - will implement in next commits
+
+    @SuppressLint("SetTextI18n")
     private void displayUserData(DocumentSnapshot document) {
-        // For now, keep the old static data
-        String userName = getString(R.string.emma_phillips1);
-        tvProfileAvatar.setText(getUserInitials(userName));
-        tvName.setText(userName);
-        tvSubtitle.setText(R.string.food_enthusiast1);
-        tvPhone.setText("(581) 307-6902");
-        tvEmail.setText("emma.phillips@gmail.com");
-        tvWalletAmount.setText("$140.00");
-        tvOrdersCount.setText("12");
+        FirebaseUser currentUser = mAuth.getCurrentUser();
+
+        if (document.exists()) {
+            // Get data from Firestore document
+            String name = document.getString("name");
+            String phone = document.getString("phone");
+            String email = document.getString("email");
+
+            // Set name and avatar
+            if (name != null && !name.isEmpty()) {
+                tvName.setText(name);
+                tvProfileAvatar.setText(getUserInitials(name));
+            } else if (currentUser != null && currentUser.getDisplayName() != null) {
+                tvName.setText(currentUser.getDisplayName());
+                tvProfileAvatar.setText(getUserInitials(currentUser.getDisplayName()));
+            } else {
+                // Extract name from email if no name available
+                String emailName = extractNameFromEmail(email != null ? email : currentUser.getEmail());
+                tvName.setText(emailName);
+                tvProfileAvatar.setText(getUserInitials(emailName));
+            }
+
+            // Set email
+            if (email != null && !email.isEmpty()) {
+                tvEmail.setText(email);
+            } else if (currentUser != null && currentUser.getEmail() != null) {
+                tvEmail.setText(currentUser.getEmail());
+            }
+
+            // Set phone
+            if (phone != null && !phone.isEmpty()) {
+                tvPhone.setText(formatPhoneNumber(phone));
+            } else {
+                tvPhone.setText("Phone not provided");
+            }
+
+            // Set subtitle based on email domain or name
+            String subtitle = generateSubtitle(email != null ? email : currentUser.getEmail());
+            tvSubtitle.setText(subtitle);
+
+        } else {
+            // Document doesn't exist, use Firebase Auth data
+            displayFallbackUserData(currentUser);
+        }
+
+        // Set default wallet and orders (you can load these from database later)
+        tvWalletAmount.setText("$0.00");
+        tvOrdersCount.setText("0");
     }
 
     private void displayFallbackUserData(FirebaseUser user) {
