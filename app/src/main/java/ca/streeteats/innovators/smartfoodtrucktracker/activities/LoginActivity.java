@@ -59,6 +59,15 @@ public class LoginActivity extends AppCompatActivity {
         showPasswordIcon = findViewById(R.id.show_password);
         signupLink = findViewById(R.id.signup_link);
 
+        // 🔐 Check if logout was requested
+        if (getIntent().getBooleanExtra("logout", false)) {
+            FirebaseAuth.getInstance().signOut();
+            SharedPreferences.Editor editor = sharedPrefs.edit();
+            editor.clear();
+            editor.apply();
+        }
+
+
         if (FirebaseAuth.getInstance().getCurrentUser() != null) {
             // User is already logged in, check role and redirect
             fetchUserRoleAndRedirect(FirebaseAuth.getInstance().getCurrentUser().getUid());
