@@ -22,6 +22,7 @@ import androidx.navigation.ui.NavigationUI;
 
 import com.google.android.material.navigation.NavigationView;
 import com.google.android.material.snackbar.Snackbar;
+import com.google.firebase.auth.FirebaseAuth;
 
 import androidx.appcompat.widget.SwitchCompat;
 
@@ -114,18 +115,22 @@ public class OwnerMainActivity extends AppCompatActivity {
     }
 
     private void performLogout() {
-        // Optional Firebase sign-out
-        // FirebaseAuth.getInstance().signOut();
+        // ✅ Sign out from Firebase
+        FirebaseAuth.getInstance().signOut();
 
-        getSharedPreferences("AppSettingsPrefs", MODE_PRIVATE).edit().clear().apply();
+        // ✅ Clear saved login preferences
+        getSharedPreferences("loginPrefs", MODE_PRIVATE).edit().clear().apply();
 
         Toast.makeText(this, "Logged out successfully", Toast.LENGTH_SHORT).show();
 
+        // ✅ Redirect to login screen with logout flag
         Intent intent = new Intent(this, LoginActivity.class);
+        intent.putExtra("logout", true); // 🔑 Prevents auto-login
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);
         finish();
     }
+
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
