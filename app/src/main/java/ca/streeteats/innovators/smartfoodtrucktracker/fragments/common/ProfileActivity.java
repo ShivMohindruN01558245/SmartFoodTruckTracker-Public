@@ -166,11 +166,11 @@ public class ProfileActivity extends AppCompatActivity {
             tvSubtitle.setText(subtitle);
 
         } else {
-            // Document doesn't exist, use Firebase Auth data
+            // Document doesn't exist use Firebase Auth data
             displayFallbackUserData(currentUser);
         }
 
-        // Set default wallet and orders (you can load these from database later)
+        // Set default wallet and orders
         tvWalletAmount.setText("$0.00");
         tvOrdersCount.setText("0");
     }
@@ -197,6 +197,32 @@ public class ProfileActivity extends AppCompatActivity {
             String subtitle = generateSubtitle(email);
             tvSubtitle.setText(subtitle);
         }
+    }
+
+    private String extractNameFromEmail(String email) {
+        if (email == null || email.isEmpty()) {
+            return "User";
+        }
+
+        // Extract the part before @ and clean it up
+        String localPart = email.split("@")[0];
+
+        // Replace separators with spaces and capitalize
+        String cleanName = localPart.replaceAll("[._-]", " ");
+
+        // Capitalize each word
+        String[] words = cleanName.split(" ");
+        StringBuilder result = new StringBuilder();
+
+        for (String word : words) {
+            if (word.length() > 0) {
+                result.append(Character.toUpperCase(word.charAt(0)))
+                        .append(word.substring(1).toLowerCase())
+                        .append(" ");
+            }
+        }
+
+        return result.toString().trim();
     }
 
     private void switchToOwner() {
