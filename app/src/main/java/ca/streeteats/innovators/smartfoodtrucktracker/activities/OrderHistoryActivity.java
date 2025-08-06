@@ -6,6 +6,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
@@ -21,9 +22,13 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.tabs.TabLayout;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import ca.streeteats.innovators.smartfoodtrucktracker.R;
 import ca.streeteats.innovators.smartfoodtrucktracker.adapters.OrderHistoryAdapter;
@@ -45,7 +50,12 @@ public class OrderHistoryActivity extends AppCompatActivity {
     private List<Order> currentOrders;
 
     @Override
+
     protected void onCreate(Bundle savedInstanceState) {
+        // Log the current Firebase user BEFORE any activity setup
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        Log.d("DEBUG_USER", "CurrentUser: " + (user != null ? user.getEmail() : "null"));
+
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_order_history);
 
@@ -54,6 +64,7 @@ public class OrderHistoryActivity extends AppCompatActivity {
         setupRecyclerView();  // MUST come before loadOrders()
         loadOrders();         // MUST come after setupRecyclerView()
     }
+
 
     private void initializeViews() {
         recyclerViewOrders = findViewById(R.id.recyclerViewOrders);
@@ -137,36 +148,34 @@ public class OrderHistoryActivity extends AppCompatActivity {
     }
 
     private void loadOrders() {
-        // Sample active orders
-        List<OrderItem> items1 = new ArrayList<>();
-        items1.add(new OrderItem("Beef Tacos", 2, 12.00));
-        items1.add(new OrderItem("Chips & Salsa", 1, 5.00));
+        List<Map<String, Object>> items1 = new ArrayList<>();
+        items1.add(createItemMap("Beef Tacos", 2, 12.00));
+        items1.add(createItemMap("Chips & Salsa", 1, 5.00));
         activeOrders.add(new Order("1234", "Delicious Tacos", "Today, 2:30 PM",
                 Order.OrderStatus.PREPARING, items1, 29.00));
 
-        List<OrderItem> items2 = new ArrayList<>();
-        items2.add(new OrderItem("Margherita Pizza", 1, 15.00));
-        items2.add(new OrderItem("Garlic Bread", 1, 6.00));
+        List<Map<String, Object>> items2 = new ArrayList<>();
+        items2.add(createItemMap("Margherita Pizza", 1, 15.00));
+        items2.add(createItemMap("Garlic Bread", 1, 6.00));
         activeOrders.add(new Order("1235", "Pizza Paradise", "Today, 1:45 PM",
                 Order.OrderStatus.READY, items2, 21.00));
 
-        // Sample completed orders
-        List<OrderItem> items3 = new ArrayList<>();
-        items3.add(new OrderItem("Classic Burger", 2, 10.00));
-        items3.add(new OrderItem("French Fries", 2, 4.00));
-        items3.add(new OrderItem("Milkshake", 2, 6.00));
+        List<Map<String, Object>> items3 = new ArrayList<>();
+        items3.add(createItemMap("Classic Burger", 2, 10.00));
+        items3.add(createItemMap("French Fries", 2, 4.00));
+        items3.add(createItemMap("Milkshake", 2, 6.00));
         completedOrders.add(new Order("1230", "Burger Bonanza", "Yesterday, 6:30 PM",
                 Order.OrderStatus.DELIVERED, items3, 40.00));
 
-        List<OrderItem> items4 = new ArrayList<>();
-        items4.add(new OrderItem("California Roll", 2, 12.00));
-        items4.add(new OrderItem("Miso Soup", 2, 4.00));
+        List<Map<String, Object>> items4 = new ArrayList<>();
+        items4.add(createItemMap("California Roll", 2, 12.00));
+        items4.add(createItemMap("Miso Soup", 2, 4.00));
         completedOrders.add(new Order("1229", "Sushi on Wheels", "Dec 15, 7:00 PM",
                 Order.OrderStatus.DELIVERED, items4, 32.00));
 
-        // Show active orders by default
         showActiveOrders();
     }
+
 
     private void showActiveOrders() {
         currentOrders.clear();
@@ -264,4 +273,12 @@ public class OrderHistoryActivity extends AppCompatActivity {
         startActivity(intent);
         finish();
     }
+    private Map<String, Object> createItemMap(String name, int quantity, double price) {
+        Map<String, Object> map = new HashMap<>();
+        map.put("name", name);
+        map.put("quantity", quantity);
+        map.put("price", price);
+        return map;
+    }
+
 }
