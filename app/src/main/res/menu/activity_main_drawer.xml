@@ -8,10 +8,7 @@
             android:id="@+id/nav_owner_home"
             android:icon="@drawable/ic_menu_home"
             android:title="Dashboard" />
-        <item
-            android:id="@+id/nav_owner_orders"
-            android:icon="@drawable/ic_orders"
-            android:title="All Orders" />
+
         <item
             android:id="@+id/nav_owner_location"
             android:title="Update Location"
@@ -28,10 +25,6 @@
 
     <item android:title="Account">
         <menu>
-            <item
-                android:id="@+id/nav_settings"
-                android:icon="@drawable/ic_settings"
-                android:title="Settings" />
             <item
                 android:id="@+id/nav_logout"
                 android:icon="@drawable/ic_logout"
