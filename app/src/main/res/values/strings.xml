@@ -14,6 +14,7 @@
     <string name="menu_slideshow">Slideshow</string>
     <string name="food_truck_icon_description" translatable="false">/food_truck_icon_description</string>
     <string name="checkout">Checkout</string>
+    <string name="google_maps_key">AIzaSyDcplQRBx_NM_VPS65CwcUClC5cuhZmq64</string>
     <string name="total_0_00" translatable="false">Total: $0.00</string>
     <string name="your_cart">Your Cart</string>
     <string name="item_name">Item Name</string>
@@ -47,7 +48,7 @@
     <string name="ep">EP</string>
     <string name="emma_phillips">Emma Phillips</string>
     <string name="emma_da_best">Emma_da_best</string>
-    <string name="_581_307_6902">(581) 307-6902</string>
+    <string name="_581_307_6902">(581) 307–6902</string>
     <string name="emma_phillips_gmail_com">emma.phillips@gmail.com</string>
     <string name="_140_00">$140.00</string>
     <string name="wallet">Wallet</string>
@@ -62,7 +63,7 @@
     <string name="back1">Back</string>
     <string name="fab_menu_desc">Menu</string>
     <string name="fab_location_desc">My Location</string>
-    <string name="search_hint">Search food trucks...</string>
+    <string name="search_hint">Search food trucks…</string>
     <string name="chip_open_now">Open Now</string>
     <string name="chip_nearby">Nearby</string>
     <string name="chip_favorites">Favorites</string>

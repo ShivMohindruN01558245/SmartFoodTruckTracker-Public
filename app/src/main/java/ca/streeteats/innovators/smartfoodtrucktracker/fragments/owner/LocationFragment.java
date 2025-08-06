@@ -29,6 +29,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import ca.streeteats.innovators.smartfoodtrucktracker.R;
+import ca.streeteats.innovators.smartfoodtrucktracker.models.DirectionsFetcher;
 
 public class LocationFragment extends Fragment implements OnMapReadyCallback {
 
@@ -80,9 +81,22 @@ public class LocationFragment extends Fragment implements OnMapReadyCallback {
         });
 
         simulateSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            if (currentLatLng == null) {
+                simulateSwitch.setChecked(false);
+                Toast.makeText(getContext(), "Location not loaded yet!", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
             simulateMovement = isChecked;
-            if (simulateMovement) startSimulation();
+
+            if (simulateMovement) {
+                LatLng endPoint = new LatLng(currentLatLng.latitude + 0.005, currentLatLng.longitude + 0.005); // Customize
+                generateRoadPath(currentLatLng, endPoint);
+            } else {
+                handler.removeCallbacksAndMessages(null); // Stop simulation if switch turned OFF
+            }
         });
+
 
         return view;
     }
@@ -119,6 +133,9 @@ public class LocationFragment extends Fragment implements OnMapReadyCallback {
                 .addOnFailureListener(e -> Toast.makeText(getContext(), "Failed to load truck location", Toast.LENGTH_SHORT).show());
     }
 
+    private void generateRoadPath() {
+    }
+
     private void placeDraggableMarker(LatLng latLng) {
         if (googleMap == null) return;
 
@@ -140,7 +157,9 @@ public class LocationFragment extends Fragment implements OnMapReadyCallback {
                 simulateSwitch.setChecked(false);
                 Toast.makeText(getContext(), "New location selected", Toast.LENGTH_SHORT).show();
             }
-        });
+
+        }
+        );
     }
 
     private void startSimulation() {
@@ -162,20 +181,23 @@ public class LocationFragment extends Fragment implements OnMapReadyCallback {
         }, SIMULATION_INTERVAL);
     }
 
-    private void generateRoadPath() {
-        // Add short steps for smooth simulation (pretend road points)
-        roadPath.clear();
-        roadPath.add(new LatLng(43.6532, -79.3832));
-        roadPath.add(new LatLng(43.6534, -79.3829));
-        roadPath.add(new LatLng(43.6536, -79.3826));
-        roadPath.add(new LatLng(43.6538, -79.3823));
-        roadPath.add(new LatLng(43.6540, -79.3820));
-        roadPath.add(new LatLng(43.6542, -79.3817));
-        roadPath.add(new LatLng(43.6544, -79.3814));
-        roadPath.add(new LatLng(43.6546, -79.3811));
-        roadPath.add(new LatLng(43.6548, -79.3808));
-        roadPath.add(new LatLng(43.6550, -79.3805));
+
+    private void generateRoadPath(LatLng start, LatLng end) {
+        new Thread(() -> {
+            List<LatLng> path = DirectionsFetcher.getDirectionsPath(start, end, getString(R.string.google_maps_key));
+            requireActivity().runOnUiThread(() -> {
+                if (!path.isEmpty()) {
+                    roadPath.clear();
+                    roadPath.addAll(path);
+                    roadIndex = 0;
+                    startSimulation(); // Only if simulateMovement is true
+                } else {
+                    Toast.makeText(getContext(), "Failed to load directions", Toast.LENGTH_SHORT).show();
+                }
+            });
+        }).start();
     }
+
 
     @Override public void onResume() { super.onResume(); mapView.onResume(); }
     @Override public void onPause() { super.onPause(); mapView.onPause(); handler.removeCallbacksAndMessages(null); }
