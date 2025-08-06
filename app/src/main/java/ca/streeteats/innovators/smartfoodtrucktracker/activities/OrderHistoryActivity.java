@@ -1,5 +1,7 @@
 package ca.streeteats.innovators.smartfoodtrucktracker.activities;
 
+import static com.google.android.material.snackbar.BaseTransientBottomBar.BaseCallback.DISMISS_EVENT_TIMEOUT;
+
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -17,6 +19,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.tabs.TabLayout;
 
 import java.util.ArrayList;
@@ -96,12 +99,30 @@ public class OrderHistoryActivity extends AppCompatActivity {
                         "Tracking order #" + order.getOrderNumber(), Toast.LENGTH_SHORT).show();
             }
 
+
             @Override
             public void onContactTruck(Order order) {
-                // TODO: Implement contact functionality
-                Toast.makeText(OrderHistoryActivity.this,
-                        "Contacting " + order.getTruckName(), Toast.LENGTH_SHORT).show();
+                View rootView = findViewById(android.R.id.content); // required for Snackbar to anchor properly
+
+                Snackbar.make(rootView, "Contact " + order.getTruckName() + "?", Snackbar.LENGTH_LONG)
+                        .setAction("Yes", v -> {
+                            // TODO: Replace with actual contact logic (call, chat, etc.)
+                            Toast.makeText(OrderHistoryActivity.this,
+                                    "Contacting " + order.getTruckName(), Toast.LENGTH_SHORT).show();
+                        })
+                        .setActionTextColor(getResources().getColor(R.color.teal_200)) // Optional: style "Yes"
+                        .addCallback(new Snackbar.Callback() {
+                            @Override
+                            public void onDismissed(Snackbar snackbar, int event) {
+                                if (event == DISMISS_EVENT_TIMEOUT) {
+                                    Toast.makeText(OrderHistoryActivity.this,
+                                            "Contact cancelled", Toast.LENGTH_SHORT).show();
+                                }
+                            }
+                        })
+                        .show();
             }
+
 
             @Override
             public void onReorder(Order order) {
