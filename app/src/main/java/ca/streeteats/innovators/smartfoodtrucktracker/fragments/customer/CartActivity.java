@@ -8,6 +8,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -26,8 +27,12 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 
 import ca.streeteats.innovators.smartfoodtrucktracker.R;
 import ca.streeteats.innovators.smartfoodtrucktracker.adapters.CartAdapter;
@@ -39,8 +44,11 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.OnCar
 
     private RecyclerView rvCartItems;
     private LinearLayout llEmptyCart, llCheckoutSection;
+    private ScrollView llOrderReceipt;
     private TextView tvTotalPrice, tvRestaurantName, tvRestaurantAddress;
-    private MaterialButton btnCheckout, btnAddItems;
+    private TextView tvOrderId, tvOrderDate, tvOrderStatus, tvReceiptTotal;
+    private LinearLayout llReceiptItems;
+    private MaterialButton btnCheckout, btnAddItems, btnBackToMenu;
     private ImageButton btnBack;
 
     private CartAdapter cartAdapter;
@@ -59,10 +67,11 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.OnCar
                     boolean success = result.getData().getBooleanExtra("success", false);
                     String orderId = result.getData().getStringExtra("orderId");
 
-                    if (success) {
-                        Toast.makeText(this, "Order placed successfully! Order ID: " + orderId,
-                                Toast.LENGTH_LONG).show();
-                        // Cart should be empty now, reload to reflect this
+                    if (success && orderId != null) {
+                        // Show receipt instead of empty cart
+                        showOrderReceipt(orderId);
+                    } else {
+                        // Reload cart normally
                         loadCartItems();
                     }
                 }
@@ -95,11 +104,22 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.OnCar
         rvCartItems = findViewById(R.id.rv_cart_items);
         llEmptyCart = findViewById(R.id.ll_empty_cart);
         llCheckoutSection = findViewById(R.id.ll_checkout_section);
+        llOrderReceipt = findViewById(R.id.ll_order_receipt);
+
         tvTotalPrice = findViewById(R.id.tv_total_price);
         tvRestaurantName = findViewById(R.id.tv_restaurant_name);
         tvRestaurantAddress = findViewById(R.id.tv_restaurant_address);
+
+        // Receipt views
+        tvOrderId = findViewById(R.id.tv_order_id);
+        tvOrderDate = findViewById(R.id.tv_order_date);
+        tvOrderStatus = findViewById(R.id.tv_order_status);
+        tvReceiptTotal = findViewById(R.id.tv_receipt_total);
+        llReceiptItems = findViewById(R.id.ll_receipt_items);
+
         btnCheckout = findViewById(R.id.btn_checkout);
         btnAddItems = findViewById(R.id.btn_add_items);
+        btnBackToMenu = findViewById(R.id.btn_back_to_menu);
         btnBack = findViewById(R.id.btn_back);
 
         cartItems = new ArrayList<>();
@@ -116,10 +136,11 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.OnCar
     private void setupClickListeners() {
         btnBack.setOnClickListener(v -> finish());
 
-        btnAddItems.setOnClickListener(v -> {
-            // Navigate back to food truck details or main screen
-            finish();
-        });
+        btnAddItems.setOnClickListener(v -> finish());
+
+        if (btnBackToMenu != null) {
+            btnBackToMenu.setOnClickListener(v -> finish());
+        }
 
         btnCheckout.setOnClickListener(v -> {
             if (cartItems.isEmpty()) {
@@ -169,6 +190,110 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.OnCar
                 });
     }
 
+    private void showOrderReceipt(String orderId) {
+        // Load order details from Firebase
+        String userId = auth.getCurrentUser().getUid();
+
+        db.collection("users").document(userId)
+                .collection("orders").document(orderId)
+                .get()
+                .addOnSuccessListener(documentSnapshot -> {
+                    if (documentSnapshot.exists()) {
+                        displayOrderReceipt(documentSnapshot);
+                    } else {
+                        Toast.makeText(this, "Order not found", Toast.LENGTH_SHORT).show();
+                        showEmptyCartState();
+                    }
+                })
+                .addOnFailureListener(e -> {
+                    Toast.makeText(this, "Failed to load order details", Toast.LENGTH_SHORT).show();
+                    showEmptyCartState();
+                });
+    }
+
+    private void displayOrderReceipt(DocumentSnapshot orderDoc) {
+        // Hide cart and empty state, show receipt
+        rvCartItems.setVisibility(View.GONE);
+        llEmptyCart.setVisibility(View.GONE);
+        llCheckoutSection.setVisibility(View.GONE);
+        llOrderReceipt.setVisibility(View.VISIBLE);
+
+        // Populate receipt data
+        String orderId = orderDoc.getString("orderId");
+        Long orderTime = orderDoc.getLong("orderTime");
+        String status = orderDoc.getString("status");
+        Double totalAmount = orderDoc.getDouble("totalAmount");
+        List<Map<String, Object>> items = (List<Map<String, Object>>) orderDoc.get("items");
+
+        // Format and display order info
+        if (orderId != null && orderId.length() >= 8) {
+            tvOrderId.setText("Order #" + orderId.substring(0, 8).toUpperCase());
+        }
+
+        if (orderTime != null) {
+            SimpleDateFormat sdf = new SimpleDateFormat("MMM dd, yyyy 'at' hh:mm a", Locale.getDefault());
+            tvOrderDate.setText(sdf.format(new Date(orderTime)));
+        }
+
+        if (status != null) {
+            tvOrderStatus.setText(getStatusDisplayName(status));
+        }
+
+        if (totalAmount != null) {
+            tvReceiptTotal.setText(String.format("$%.2f", totalAmount));
+        }
+
+        // Display order items
+        if (items != null && llReceiptItems != null) {
+            llReceiptItems.removeAllViews();
+            for (Map<String, Object> item : items) {
+                addReceiptItem(item);
+            }
+        }
+    }
+
+    private void addReceiptItem(Map<String, Object> item) {
+        View itemView = getLayoutInflater().inflate(R.layout.item_receipt_line, llReceiptItems, false);
+
+        TextView tvItemName = itemView.findViewById(R.id.tv_receipt_item_name);
+        TextView tvItemQuantity = itemView.findViewById(R.id.tv_receipt_item_quantity);
+        TextView tvItemPrice = itemView.findViewById(R.id.tv_receipt_item_price);
+
+        String name = (String) item.get("name");
+        Object quantityObj = item.get("quantity");
+        Object priceObj = item.get("price");
+
+        if (name != null) {
+            tvItemName.setText(name);
+        }
+
+        if (quantityObj != null) {
+            int quantity = quantityObj instanceof Long ? ((Long) quantityObj).intValue() : (Integer) quantityObj;
+            tvItemQuantity.setText(String.valueOf(quantity) + "x");
+        }
+
+        if (priceObj != null && quantityObj != null) {
+            double price = priceObj instanceof Double ? (Double) priceObj : ((Number) priceObj).doubleValue();
+            int quantity = quantityObj instanceof Long ? ((Long) quantityObj).intValue() : (Integer) quantityObj;
+            double subtotal = price * quantity;
+            tvItemPrice.setText(String.format("$%.2f", subtotal));
+        }
+
+        llReceiptItems.addView(itemView);
+    }
+
+    private String getStatusDisplayName(String status) {
+        switch (status != null ? status.toLowerCase() : "") {
+            case "pending": return "Order Received";
+            case "confirmed": return "Confirmed";
+            case "preparing": return "Being Prepared";
+            case "ready": return "Ready for Pickup";
+            case "completed": return "Completed";
+            case "cancelled": return "Cancelled";
+            default: return "Processing";
+        }
+    }
+
     private void loadTruckInfo(String truckId) {
         db.collection("trucks").document(truckId)
                 .get()
@@ -194,12 +319,14 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.OnCar
         llEmptyCart.setVisibility(View.VISIBLE);
         rvCartItems.setVisibility(View.GONE);
         llCheckoutSection.setVisibility(View.GONE);
+        llOrderReceipt.setVisibility(View.GONE);
     }
 
     private void showCartWithItems() {
         llEmptyCart.setVisibility(View.GONE);
         rvCartItems.setVisibility(View.VISIBLE);
         llCheckoutSection.setVisibility(View.VISIBLE);
+        llOrderReceipt.setVisibility(View.GONE);
     }
 
     private void updateTotalPrice() {
@@ -286,7 +413,9 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.OnCar
     @Override
     protected void onResume() {
         super.onResume();
-        // Reload cart items when returning to this activity
-        loadCartItems();
+        // Only reload cart if we're not showing a receipt
+        if (llOrderReceipt != null && llOrderReceipt.getVisibility() != View.VISIBLE) {
+            loadCartItems();
+        }
     }
 }

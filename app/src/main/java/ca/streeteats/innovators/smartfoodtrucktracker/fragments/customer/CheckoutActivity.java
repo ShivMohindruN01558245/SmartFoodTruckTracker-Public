@@ -20,10 +20,14 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.WriteBatch;
+import com.google.firebase.Timestamp;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 import ca.streeteats.innovators.smartfoodtrucktracker.R;
@@ -299,6 +303,7 @@ public class CheckoutActivity extends AppCompatActivity {
         return true;
     }
 
+    // UPDATED METHOD - This is the key fix
     private Map<String, Object> createOrderData(String orderId) {
         Map<String, Object> orderData = new HashMap<>();
 
@@ -319,13 +324,27 @@ public class CheckoutActivity extends AppCompatActivity {
         orderData.put("paymentMethod", getSelectedPaymentMethod());
         orderData.put("customerNotes", etCustomerNotes.getText().toString().trim());
 
-        // Timestamps
+        // Timestamps - ADD THESE NEW FIELDS
         long currentTime = System.currentTimeMillis();
-        orderData.put("orderTime", currentTime);
+        orderData.put("orderTime", currentTime); // Keep existing field
+        orderData.put("createdAt", new Timestamp(new Date())); // NEW - for OwnerDashboard
         orderData.put("estimatedReadyTime", currentTime + (30 * 60 * 1000)); // 30 minutes from now
 
-        // Order items
-        List<Map<String, Object>> orderItems = new ArrayList<>();
+        // Date field - ADD THIS NEW FIELD
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
+        orderData.put("date", sdf.format(new Date())); // NEW - for OwnerDashboard queries
+
+        // Create items summary string - ADD THIS NEW FIELD
+        StringBuilder itemsSummary = new StringBuilder();
+        for (int i = 0; i < cartItems.size(); i++) {
+            CartItem item = cartItems.get(i);
+            if (i > 0) itemsSummary.append(", ");
+            itemsSummary.append(item.getQuantity()).append("x ").append(item.getName());
+        }
+        orderData.put("items", itemsSummary.toString()); // NEW - for display in OwnerDashboard
+
+        // Order items array (keep existing structure for detailed data)
+        List<Map<String, Object>> orderItemsArray = new ArrayList<>();
         for (CartItem item : cartItems) {
             Map<String, Object> orderItem = new HashMap<>();
             orderItem.put("itemId", item.getItemId());
@@ -335,10 +354,18 @@ public class CheckoutActivity extends AppCompatActivity {
             orderItem.put("quantity", item.getQuantity());
             orderItem.put("category", item.getCategory());
             orderItem.put("subtotal", item.getPrice() * item.getQuantity());
-            orderItems.add(orderItem);
+            orderItemsArray.add(orderItem);
         }
-        orderData.put("items", orderItems);
+        orderData.put("orderItems", orderItemsArray); // Renamed to avoid conflict with items string
         orderData.put("itemCount", cartItems.size());
+
+        Log.d(TAG, "=== ORDER DATA CREATED ===");
+        Log.d(TAG, "Order ID: " + orderId);
+        Log.d(TAG, "Truck ID: " + truckId);
+        Log.d(TAG, "Date: " + orderData.get("date"));
+        Log.d(TAG, "Status: " + orderData.get("status"));
+        Log.d(TAG, "Items: " + orderData.get("items"));
+        Log.d(TAG, "Total: " + totalAmount);
 
         return orderData;
     }

@@ -112,6 +112,18 @@
                         android:textColor="#333333"
                         android:layout_marginTop="8dp" />
 
+                    <!-- NEW: Dynamic revenue text view -->
+                    <TextView
+                        android:id="@+id/tv_todays_revenue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="$1,234"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        android:textColor="#333333"
+                        android:layout_marginTop="8dp"
+                        android:visibility="gone" />
+
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -152,6 +164,18 @@
                         android:textColor="#333333"
                         android:layout_marginTop="8dp" />
 
+                    <!-- NEW: Dynamic orders count text view -->
+                    <TextView
+                        android:id="@+id/tv_orders_today_count"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="45"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        android:textColor="#333333"
+                        android:layout_marginTop="8dp"
+                        android:visibility="gone" />
+
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -161,6 +185,14 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
+
+        <!-- NEW: Container for incoming orders -->
+        <LinearLayout
+            android:id="@+id/ll_incoming_orders"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="20dp" />
 
         <!-- View All Orders Label -->
         <TextView
@@ -212,7 +244,6 @@
             </LinearLayout>
 
         </LinearLayout>
-
 
         <!-- Quick Actions -->
         <TextView
