@@ -97,6 +97,9 @@
     <string name="invalid_user_role">Your role is invalid. Contact support.</string>
     <string name="google_signin_failed">Google Sign-In failed: %1$s</string>
     <string name="google_signin_error">Google Sign-In error: %1$s</string>
+    <string name="font_size_set_to">"Font size set to: "</string>
+    <string name="are_you_sure_you_want_to_log_out">Are you sure you want to log out?</string>
+    <string name="cancel">Cancel</string>
 
 
     <!-- Menu Categories -->
