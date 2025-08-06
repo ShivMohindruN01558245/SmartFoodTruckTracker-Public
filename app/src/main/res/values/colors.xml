@@ -31,7 +31,7 @@
     <color name="dark_gray">#888888</color>
     <color name="text_dark">#333333</color>
     <color name="background_grey">#F5F5F5</color>
-    <color name="primary">#00BFA5</color> <!-- or your teal -->
+    <color name="primary">#00BFA5</color>
 
     <color name="ripple_green">#20388E3C</color>
 
@@ -40,7 +40,10 @@
 
     <color name="grey_text">#666666</color>
     <color name="grey_light">#E0E0E0</color>
-
+    <color name="text_hint">#999999</color>
+    <color name="medium_gray">#E0E0E0</color>
+    <color name="orange">#FC350B</color>
+    <color name="yellow">#FFC107</color>
 
 
 </resources>

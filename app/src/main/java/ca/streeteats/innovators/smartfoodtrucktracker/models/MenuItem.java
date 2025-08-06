@@ -7,6 +7,7 @@ public class MenuItem {
     private double price;
     private String category;
     private boolean available;
+    private String imageUrl;
 
     // Default constructor required for Firestore
     public MenuItem() {}
@@ -29,7 +30,7 @@ public class MenuItem {
     }
 
     public String getName() {
-        return name;
+        return name != null ? name : "";
     }
 
     public void setName(String name) {
@@ -37,7 +38,7 @@ public class MenuItem {
     }
 
     public String getDescription() {
-        return description;
+        return description != null ? description : "";
     }
 
     public void setDescription(String description) {
@@ -53,7 +54,7 @@ public class MenuItem {
     }
 
     public String getCategory() {
-        return category;
+        return category != null ? category : "";
     }
 
     public void setCategory(String category) {
@@ -66,5 +67,13 @@ public class MenuItem {
 
     public void setAvailable(boolean available) {
         this.available = available;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
     }
 }

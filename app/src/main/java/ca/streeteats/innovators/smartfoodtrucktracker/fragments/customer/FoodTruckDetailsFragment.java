@@ -3,6 +3,7 @@ package ca.streeteats.innovators.smartfoodtrucktracker.fragments.customer;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -16,19 +17,20 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.google.android.material.button.MaterialButton;
-import com.google.android.material.card.MaterialCardView;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.util.HashMap;
 import java.util.Map;
 
 import ca.streeteats.innovators.smartfoodtrucktracker.R;
-import ca.streeteats.innovators.smartfoodtrucktracker.models.CartItem;
 import ca.streeteats.innovators.smartfoodtrucktracker.models.MenuItem;
 
 public class FoodTruckDetailsFragment extends Fragment {
 
+    private static final String TAG = "FoodTruckDetails";
     private static final String ARG_TRUCK_ID = "truck_id";
     private static final String ARG_TRUCK_NAME = "truck_name";
     private static final String ARG_FOOD_TYPE = "food_type";
@@ -50,10 +52,12 @@ public class FoodTruckDetailsFragment extends Fragment {
     private TextView tvTruckName, tvFoodType, tvStatus, tvRating, tvDistance, tvEmptyMenu;
     private ImageButton btnBack, btnFavorite;
     private MaterialButton btnDirections, btnCall;
+    private FloatingActionButton fabViewCart;
     private LinearLayout menuItemsContainer;
 
     private FirebaseFirestore db;
     private FirebaseAuth auth;
+    private int cartItemCount = 0;
 
     public static FoodTruckDetailsFragment newInstance(String truckId, String truckName,
                                                        String foodType, boolean isOpen, float rating, float distance,
@@ -99,6 +103,7 @@ public class FoodTruckDetailsFragment extends Fragment {
         setupClickListeners();
         displayTruckInfo();
         loadMenuItems();
+        loadCartItemCount();
 
         return view;
     }
@@ -115,6 +120,7 @@ public class FoodTruckDetailsFragment extends Fragment {
         btnFavorite = view.findViewById(R.id.btnFavorite);
         btnDirections = view.findViewById(R.id.btnDirections);
         btnCall = view.findViewById(R.id.btnCall);
+        fabViewCart = view.findViewById(R.id.fabViewCart);
 
         menuItemsContainer = view.findViewById(R.id.menuItemsContainer);
     }
@@ -125,13 +131,18 @@ public class FoodTruckDetailsFragment extends Fragment {
         btnDirections.setOnClickListener(v -> openDirections());
 
         btnCall.setOnClickListener(v -> {
-            // TODO: Implement call functionality when phone number is available
             Toast.makeText(getContext(), "Call feature coming soon!", Toast.LENGTH_SHORT).show();
         });
 
         btnFavorite.setOnClickListener(v -> {
-            // TODO: Implement favorite functionality
             Toast.makeText(getContext(), "Added to favorites!", Toast.LENGTH_SHORT).show();
+        });
+
+        fabViewCart.setOnClickListener(v -> {
+            Intent intent = new Intent(getActivity(), CartActivity.class);
+            intent.putExtra("truckId", truckId);
+            intent.putExtra("truckName", truckName);
+            startActivity(intent);
         });
     }
 
@@ -159,16 +170,17 @@ public class FoodTruckDetailsFragment extends Fragment {
                         tvEmptyMenu.setVisibility(View.GONE);
                         menuItemsContainer.setVisibility(View.VISIBLE);
 
-                        for (com.google.firebase.firestore.DocumentSnapshot doc : queryDocumentSnapshots) {
+                        for (DocumentSnapshot doc : queryDocumentSnapshots) {
                             MenuItem item = doc.toObject(MenuItem.class);
                             if (item != null) {
-                                item.setId(doc.getId()); // Set the document ID
+                                item.setId(doc.getId());
                                 addMenuItemView(item);
                             }
                         }
                     }
                 })
                 .addOnFailureListener(e -> {
+                    Log.e(TAG, "Failed to load menu items", e);
                     Toast.makeText(getContext(), "Failed to load menu", Toast.LENGTH_SHORT).show();
                     tvEmptyMenu.setVisibility(View.VISIBLE);
                 });
@@ -189,23 +201,36 @@ public class FoodTruckDetailsFragment extends Fragment {
         tvPrice.setText(String.format("$%.2f", item.getPrice()));
         tvCategory.setText(item.getCategory());
 
-        // Set up Add to Cart button click listener
         btnAddToCart.setOnClickListener(v -> addToCart(item, btnAddToCart));
 
         menuItemsContainer.addView(itemView);
     }
 
     private void addToCart(MenuItem item, MaterialButton button) {
+        // Check authentication first
         if (auth.getCurrentUser() == null) {
             Toast.makeText(getContext(), "Please log in to add items to cart", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        // Disable button temporarily to prevent multiple clicks
+        // Update button state
         button.setEnabled(false);
         button.setText("Adding...");
 
         String userId = auth.getCurrentUser().getUid();
+        Log.d(TAG, "Adding item to cart for user: " + userId);
+
+        // Create cart item data
+        Map<String, Object> cartItemData = new HashMap<>();
+        cartItemData.put("itemId", item.getId());
+        cartItemData.put("name", item.getName());
+        cartItemData.put("description", item.getDescription());
+        cartItemData.put("price", item.getPrice());
+        cartItemData.put("category", item.getCategory());
+        cartItemData.put("truckId", truckId);
+        cartItemData.put("truckName", truckName);
+        cartItemData.put("quantity", 1);
+        cartItemData.put("timestamp", System.currentTimeMillis());
 
         // Check if item already exists in cart
         db.collection("users").document(userId)
@@ -215,69 +240,98 @@ public class FoodTruckDetailsFragment extends Fragment {
                 .get()
                 .addOnSuccessListener(queryDocumentSnapshots -> {
                     if (!queryDocumentSnapshots.isEmpty()) {
-                        // Item already exists, update quantity
-                        com.google.firebase.firestore.DocumentSnapshot existingItem = queryDocumentSnapshots.getDocuments().get(0);
-                        int currentQuantity = existingItem.getLong("quantity").intValue();
+                        // Item exists, update quantity
+                        DocumentSnapshot existingItem = queryDocumentSnapshots.getDocuments().get(0);
+                        Long currentQuantity = existingItem.getLong("quantity");
+                        int newQuantity = (currentQuantity != null ? currentQuantity.intValue() : 0) + 1;
 
                         existingItem.getReference()
-                                .update("quantity", currentQuantity + 1)
+                                .update("quantity", newQuantity)
                                 .addOnSuccessListener(aVoid -> {
+                                    Log.d(TAG, "Updated item quantity to: " + newQuantity);
                                     showAddToCartSuccess(button);
+                                    updateCartCount();
                                     Toast.makeText(getContext(), "Item quantity updated in cart", Toast.LENGTH_SHORT).show();
                                 })
-                                .addOnFailureListener(e -> showAddToCartError(button));
+                                .addOnFailureListener(e -> {
+                                    Log.e(TAG, "Failed to update item quantity", e);
+                                    showAddToCartError(button, "Failed to update quantity");
+                                });
                     } else {
                         // Create new cart item
-                        CartItem cartItem = new CartItem(
-                                item.getId(),
-                                item.getName(),
-                                item.getDescription(),
-                                item.getPrice(),
-                                1,
-                                item.getCategory(),
-                                truckId,
-                                truckName
-                        );
-
-                        Map<String, Object> cartItemMap = new HashMap<>();
-                        cartItemMap.put("itemId", cartItem.getItemId());
-                        cartItemMap.put("name", cartItem.getName());
-                        cartItemMap.put("description", cartItem.getDescription());
-                        cartItemMap.put("price", cartItem.getPrice());
-                        cartItemMap.put("quantity", cartItem.getQuantity());
-                        cartItemMap.put("category", cartItem.getCategory());
-                        cartItemMap.put("truckId", cartItem.getTruckId());
-                        cartItemMap.put("truckName", cartItem.getTruckName());
-
                         db.collection("users").document(userId)
                                 .collection("cart")
-                                .add(cartItemMap)
+                                .add(cartItemData)
                                 .addOnSuccessListener(documentReference -> {
+                                    Log.d(TAG, "Item added to cart with ID: " + documentReference.getId());
                                     showAddToCartSuccess(button);
+                                    updateCartCount();
                                     Toast.makeText(getContext(), "Item added to cart", Toast.LENGTH_SHORT).show();
                                 })
-                                .addOnFailureListener(e -> showAddToCartError(button));
+                                .addOnFailureListener(e -> {
+                                    Log.e(TAG, "Failed to add item to cart", e);
+                                    showAddToCartError(button, "Failed to add item to cart");
+                                });
                     }
                 })
-                .addOnFailureListener(e -> showAddToCartError(button));
+                .addOnFailureListener(e -> {
+                    Log.e(TAG, "Failed to check existing cart items", e);
+                    showAddToCartError(button, "Failed to check cart");
+                });
     }
 
     private void showAddToCartSuccess(MaterialButton button) {
         button.setText("Added!");
-        button.setBackgroundColor(getResources().getColor(R.color.green));
+        button.setBackgroundTintList(getResources().getColorStateList(R.color.green));
 
-        // Reset button after 1 second
+        // Reset button after 1.5 seconds
         button.postDelayed(() -> {
-            button.setText("Add");
-            button.setBackgroundColor(getResources().getColor(R.color.primary_green));
-            button.setEnabled(true);
-        }, 1000);
+            if (button != null && getContext() != null) {
+                button.setText("Add");
+                button.setBackgroundTintList(getResources().getColorStateList(R.color.primary_green));
+                button.setEnabled(true);
+            }
+        }, 1500);
     }
 
-    private void showAddToCartError(MaterialButton button) {
+    private void showAddToCartError(MaterialButton button, String errorMessage) {
         button.setText("Add");
         button.setEnabled(true);
-        Toast.makeText(getContext(), "Failed to add item to cart", Toast.LENGTH_SHORT).show();
+        Toast.makeText(getContext(), errorMessage, Toast.LENGTH_LONG).show();
+    }
+
+    private void loadCartItemCount() {
+        if (auth.getCurrentUser() == null) return;
+
+        String userId = auth.getCurrentUser().getUid();
+        db.collection("users").document(userId)
+                .collection("cart")
+                .addSnapshotListener((value, error) -> {
+                    if (error != null) {
+                        Log.e(TAG, "Error loading cart count", error);
+                        return;
+                    }
+
+                    if (value != null) {
+                        cartItemCount = value.size();
+                        updateCartBadge();
+                    }
+                });
+    }
+
+    private void updateCartCount() {
+        loadCartItemCount();
+    }
+
+    private void updateCartBadge() {
+        if (fabViewCart != null) {
+            if (cartItemCount > 0) {
+                fabViewCart.setVisibility(View.VISIBLE);
+                // You can add a badge to show count if needed
+            } else {
+                fabViewCart.setVisibility(View.GONE);
+            }
+        }
     }
 
     private void openDirections() {
@@ -288,11 +342,16 @@ public class FoodTruckDetailsFragment extends Fragment {
         if (intent.resolveActivity(getActivity().getPackageManager()) != null) {
             startActivity(intent);
         } else {
-            // Fallback to web browser
             String webUri = String.format("https://www.google.com/maps/dir/?api=1&destination=%f,%f",
                     latitude, longitude);
             Intent webIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(webUri));
             startActivity(webIntent);
         }
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        updateCartCount();
     }
 }
