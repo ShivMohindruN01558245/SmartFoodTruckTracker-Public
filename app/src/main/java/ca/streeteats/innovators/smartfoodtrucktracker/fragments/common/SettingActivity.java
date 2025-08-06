@@ -155,7 +155,7 @@ public class SettingActivity extends AppCompatActivity {
                 .setTitle("Choose Font Size")
                 .setSingleChoiceItems(fontSizes, selected, (dialog, which) -> {
                     sharedPreferences.edit().putInt(PREF_FONT_SIZE, which).apply();
-                    Toast.makeText(this, getString(R.string.font_size_set_to) + fontSizes[which], Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, "Font size set to: " + fontSizes[which], Toast.LENGTH_SHORT).show();
                     dialog.dismiss();
                     recreate();
                 })
@@ -213,9 +213,9 @@ public class SettingActivity extends AppCompatActivity {
     private void confirmLogout() {
         new AlertDialog.Builder(this)
                 .setTitle("Log Out")
-                .setMessage(R.string.are_you_sure_you_want_to_log_out)
+                .setMessage("Are you sure you want to log out?")
                 .setPositiveButton("Log Out", (dialog, which) -> performLogout())
-                .setNegativeButton(R.string.cancel, null)
+                .setNegativeButton("Cancel", null)
                 .show();
     }
 
