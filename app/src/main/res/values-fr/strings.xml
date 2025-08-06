@@ -92,6 +92,19 @@
     <string name="chip_available">Disponible</string>
     <string name="content_desc_edit">Modifier l\'article</string>
     <string name="content_desc_delete">Supprimer l\'article</string>
+    <string name="invalid_email">Veuillez entrer une adresse e-mail valide</string>
+    <string name="invalid_password">Le mot de passe doit contenir au moins 6 caractères, une majuscule, une minuscule, un chiffre et un caractère spécial</string>
+    <string name="invalid_credentials">Email ou mot de passe invalide</string>
+    <string name="user_role_not_found">Rôle utilisateur non trouvé</string>
+    <string name="error_loading_user_role">Erreur lors du chargement du rôle utilisateur</string>
+    <string name="invalid_user_role">Votre rôle est invalide. Veuillez contacter le support.</string>
+    <string name="google_signin_failed">Échec de la connexion Google : %1$s</string>
+    <string name="google_signin_error">Erreur de connexion Google : %1$s</string>
+    <string name="sign_in_google">Se connecter avec Google</string>
+    <string name="login">Connexion</string>
+    <string name="sign_up">S\'inscrire</string>
+    <string name="remember_me">Se souvenir de moi</string>
+    <string name="dont_have_account">Vous n\'avez pas de compte ?</string>
 
     <string-array name="menu_categories">
         <item>Entrées</item>
