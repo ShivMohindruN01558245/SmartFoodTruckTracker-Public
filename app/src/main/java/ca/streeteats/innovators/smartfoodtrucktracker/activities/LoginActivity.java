@@ -5,7 +5,6 @@ import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.method.HideReturnsTransformationMethod;
 import android.text.method.PasswordTransformationMethod;
-import android.util.Patterns;
 import android.widget.*;
 
 import androidx.annotation.Nullable;
@@ -18,11 +17,9 @@ import com.google.firebase.auth.*;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 
-import java.util.HashMap;
-import java.util.Map;
-
 import ca.streeteats.innovators.smartfoodtrucktracker.R;
 import ca.streeteats.innovators.smartfoodtrucktracker.repositories.AuthRepository;
+import ca.streeteats.innovators.smartfoodtrucktracker.repositories.ValidationUtils;
 
 public class LoginActivity extends AppCompatActivity {
 
@@ -45,8 +42,6 @@ public class LoginActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
 
-
-
         mAuth = FirebaseAuth.getInstance();
         db = FirebaseFirestore.getInstance();
         sharedPrefs = getSharedPreferences("loginPrefs", MODE_PRIVATE);
@@ -59,23 +54,16 @@ public class LoginActivity extends AppCompatActivity {
         showPasswordIcon = findViewById(R.id.show_password);
         signupLink = findViewById(R.id.signup_link);
 
-        // 🔐 Check if logout was requested
         if (getIntent().getBooleanExtra("logout", false)) {
             FirebaseAuth.getInstance().signOut();
-            SharedPreferences.Editor editor = sharedPrefs.edit();
-            editor.clear();
-            editor.apply();
+            sharedPrefs.edit().clear().apply();
         }
 
-
         if (FirebaseAuth.getInstance().getCurrentUser() != null) {
-            // User is already logged in, check role and redirect
             fetchUserRoleAndRedirect(FirebaseAuth.getInstance().getCurrentUser().getUid());
             return;
         }
 
-
-        // Restore saved email and password if checkbox was checked
         if (sharedPrefs.getBoolean("remember", false)) {
             emailInput.setText(sharedPrefs.getString("email", ""));
             passwordInput.setText(sharedPrefs.getString("password", ""));
@@ -101,13 +89,13 @@ public class LoginActivity extends AppCompatActivity {
         String email = emailInput.getText().toString().trim();
         String password = passwordInput.getText().toString().trim();
 
-        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-            emailInput.setError("Invalid email");
+        if (!ValidationUtils.isValidEmail(email)) {
+            emailInput.setError(getString(R.string.invalid_email));
             return;
         }
 
-        if (!password.matches("^(?=.*[A-Z])(?=.*[a-z])(?=.*\\d)(?=.*[@#$%^&+=!]).{6,}$")) {
-            passwordInput.setError("Password must be at least 6 chars, include uppercase, lowercase, digit, and special character");
+        if (!ValidationUtils.isValidPassword(password)) {
+            passwordInput.setError(getString(R.string.invalid_password));
             return;
         }
 
@@ -117,7 +105,7 @@ public class LoginActivity extends AppCompatActivity {
                     fetchUserRoleAndRedirect(mAuth.getCurrentUser().getUid());
                 })
                 .addOnFailureListener(e ->
-                        Toast.makeText(this, "Login failed: " + e.getMessage(), Toast.LENGTH_SHORT).show());
+                        Toast.makeText(this, getString(R.string.invalid_credentials), Toast.LENGTH_SHORT).show());
     }
 
     private void fetchUserRoleAndRedirect(String uid) {
@@ -127,16 +115,18 @@ public class LoginActivity extends AppCompatActivity {
                         String role = snapshot.getString("role");
                         if ("owner".equals(role)) {
                             startActivity(new Intent(this, OwnerMainActivity.class));
-                        } else {
+                        } else if ("customer".equals(role)) {
                             startActivity(new Intent(this, CustomerMainActivity.class));
+                        } else {
+                            Toast.makeText(this, getString(R.string.invalid_user_role), Toast.LENGTH_SHORT).show();
                         }
                         finish();
                     } else {
-                        Toast.makeText(this, "User role not found", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(this, getString(R.string.user_role_not_found), Toast.LENGTH_SHORT).show();
                     }
                 })
                 .addOnFailureListener(e ->
-                        Toast.makeText(this, "Error loading user role", Toast.LENGTH_SHORT).show());
+                        Toast.makeText(this, getString(R.string.error_loading_user_role), Toast.LENGTH_SHORT).show());
     }
 
     private void saveLoginIfRemembered(String email, String password) {
@@ -153,7 +143,7 @@ public class LoginActivity extends AppCompatActivity {
 
     private void setupGoogleSignIn() {
         GoogleSignInOptions options = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
-                .requestIdToken(getString(R.string.default_web_client_id)) // Make sure this is set in strings.xml
+                .requestIdToken(getString(R.string.default_web_client_id))
                 .requestEmail()
                 .build();
         mGoogleSignInClient = GoogleSignIn.getClient(this, options);
@@ -165,7 +155,6 @@ public class LoginActivity extends AppCompatActivity {
 
         if (requestCode == RC_SIGN_IN && data != null) {
             Task<GoogleSignInAccount> task = GoogleSignIn.getSignedInAccountFromIntent(data);
-
             try {
                 GoogleSignInAccount account = task.getResult(ApiException.class);
                 new AuthRepository().signInWithGoogle(account, new AuthRepository.OnAuthCompleteListener() {
@@ -182,11 +171,11 @@ public class LoginActivity extends AppCompatActivity {
 
                     @Override
                     public void onFailure(Exception e) {
-                        Toast.makeText(LoginActivity.this, "Google Sign-In failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                        Toast.makeText(LoginActivity.this, getString(R.string.google_signin_failed, e.getMessage()), Toast.LENGTH_SHORT).show();
                     }
                 });
             } catch (ApiException e) {
-                Toast.makeText(this, "Google Sign-In error: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getString(R.string.google_signin_error, e.getMessage()), Toast.LENGTH_SHORT).show();
             }
         }
     }
