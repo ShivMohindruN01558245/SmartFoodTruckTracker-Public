@@ -68,6 +68,21 @@
     <string name="chip_nearby">Nearby</string>
     <string name="chip_favorites">Favorites</string>
     <string name="filter">Filter</string>
+    <string name="truck_name">Delicious Tacos</string>
+    <string name="order_time">Today, 2:30 PM</string>
+    <string name="order_status_preparing">Preparing</string>
+    <string name="order_number">Order #1234</string>
+    <string name="total">Total:</string>
+    <string name="total_price">$24.00</string>
+    <string name="track_order">Track Order</string>
+    <string name="contact">Contact</string>
+    <string name="reorder">Reorder</string>
+    <string name="menu_item_name">Menu Item Name</string>
+    <string name="item_price_default">$0.00</string>
+    <string name="item_description">Item description</string>
+    <string name="item_category">Category</string>
+    <string name="add_to_cart">Add</string>
+
     <!-- Menu Categories -->
     <string-array name="menu_categories">
         <item>Appetizers</item>

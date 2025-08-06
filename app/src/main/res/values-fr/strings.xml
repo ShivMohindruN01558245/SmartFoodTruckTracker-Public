@@ -71,6 +71,20 @@
     <string name="chip_nearby">À proximité</string>
     <string name="chip_favorites">Favoris</string>
     <string name="filter">Filtrer</string>
+    <string name="truck_name">Tacos Délicieux</string>
+    <string name="order_time">Aujourd\'hui, 14h30</string>
+    <string name="order_status_preparing">En préparation</string>
+    <string name="order_number">Commande #1234</string>
+    <string name="total">Total :</string>
+    <string name="total_price">24,00 $</string>
+    <string name="track_order">Suivre la commande</string>
+    <string name="contact">Contacter</string>
+    <string name="reorder">Commander à nouveau</string>
+    <string name="menu_item_name">Nom de l\'article</string>
+    <string name="item_price_default">0,00 $</string>
+    <string name="item_description">Description de l\'article</string>
+    <string name="item_category">Catégorie</string>
+    <string name="add_to_cart">Ajouter</string>
 
     <string-array name="menu_categories">
         <item>Entrées</item>
