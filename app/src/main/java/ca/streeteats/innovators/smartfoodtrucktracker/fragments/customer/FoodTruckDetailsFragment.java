@@ -1,5 +1,7 @@
 package ca.streeteats.innovators.smartfoodtrucktracker.fragments.customer;
 
+//(fixed cart error before because of firebase rules)
+
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
