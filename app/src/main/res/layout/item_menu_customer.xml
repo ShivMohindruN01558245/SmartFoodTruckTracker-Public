@@ -12,59 +12,88 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="16dp">
+        android:orientation="horizontal"
+        android:padding="16dp"
+        android:gravity="center_vertical">
 
-        <!-- Item Name and Price -->
+        <!-- Item Info -->
         <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
+            android:layout_weight="1"
+            android:orientation="vertical">
 
-            <TextView
-                android:id="@+id/tvItemName"
-                android:layout_width="0dp"
+            <!-- Item Name and Price -->
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Menu Item Name"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:textColor="#333333" />
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
 
+                <TextView
+                    android:id="@+id/tvItemName"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Menu Item Name"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#333333" />
+
+                <TextView
+                    android:id="@+id/tvItemPrice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="$0.00"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#4CAF50" />
+
+            </LinearLayout>
+
+            <!-- Description -->
             <TextView
-                android:id="@+id/tvItemPrice"
+                android:id="@+id/tvItemDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Item description"
+                android:textSize="14sp"
+                android:textColor="#666666"
+                android:maxLines="2"
+                android:ellipsize="end" />
+
+            <!-- Category Badge -->
+            <TextView
+                android:id="@+id/tvItemCategory"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="$0.00"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:textColor="#FC350B" />
+                android:layout_marginTop="8dp"
+                android:text="Category"
+                android:textSize="12sp"
+                android:textColor="#FFFFFF"
+                android:background="@drawable/category_badge_background"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="2dp" />
 
         </LinearLayout>
 
-        <!-- Description -->
-        <TextView
-            android:id="@+id/tvItemDescription"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="Item description"
-            android:textSize="14sp"
-            android:textColor="#666666" />
-
-        <!-- Category Badge -->
-        <TextView
-            android:id="@+id/tvItemCategory"
+        <!-- Add to Cart Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAddToCart"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Category"
-            android:textSize="12sp"
-            android:textColor="#FFFFFF"
-            android:background="@drawable/category_badge_background"
-            android:paddingHorizontal="8dp"
-            android:paddingVertical="2dp" />
+            android:layout_marginStart="16dp"
+            android:text="Add"
+            android:textAllCaps="false"
+            android:textSize="14sp"
+            android:backgroundTint="#4CAF50"
+            app:cornerRadius="20dp"
+            android:minWidth="80dp"
+            android:paddingHorizontal="16dp"
+            app:icon="@drawable/ic_add"
+            app:iconTint="#FFFFFF"
+            app:iconSize="16dp" />
 
     </LinearLayout>
 
