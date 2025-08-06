@@ -1,6 +1,7 @@
 package ca.streeteats.innovators.smartfoodtrucktracker.fragments.owner;
 
-import android.app.AlertDialog;
+import android.content.res.ColorStateList;
+import android.graphics.Typeface;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -12,223 +13,387 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
-import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.switchmaterial.SwitchMaterial;
 import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.DocumentSnapshot;
-import androidx.navigation.Navigation;
+import com.google.firebase.firestore.FirebaseFirestore;
 
+import java.text.SimpleDateFormat;
 import java.util.Date;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.Locale;
 
 import ca.streeteats.innovators.smartfoodtrucktracker.R;
-import ca.streeteats.innovators.smartfoodtrucktracker.models.FoodTruck;
 
 public class OwnerDashboardFragment extends Fragment {
 
-    private TextView tvOwnerName, tvStatusText, tvTodayRevenue, tvTodayOrders, tvViewAllOrders;
+    private static final String TAG = "OwnerDashboard";
+
+    private TextView tvOwnerName, tvTodayRevenue, tvTodayOrders;
     private SwitchMaterial switchStatus;
-    private LinearLayout activeOrdersContainer;
-    private MaterialCardView cardMenuManagement, cardAnalytics, cardLocation, cardReviews, cardTruckInfo;
-
-    private static final String STATUS_OPEN = "OPEN";
-    private static final String STATUS_CLOSED = "CLOSED";
-
+    private TextView tvStatusText;
+    private LinearLayout llIncomingOrders;
     private FirebaseFirestore db;
     private String uid;
-    private FoodTruck currentTruck;
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_home, container, false);
-        db = FirebaseFirestore.getInstance();
-        uid = FirebaseAuth.getInstance().getUid();
+        Log.d(TAG, "=== STARTING onCreateView ===");
 
-        initializeViews(view);
-        setupClickListeners();
-        checkAndCreateTruck();
-        return view;
+        try {
+            View view = inflater.inflate(R.layout.fragment_home, container, false);
+            Log.d(TAG, "✅ Layout inflated successfully");
+
+            // Initialize Firebase
+            db = FirebaseFirestore.getInstance();
+            uid = FirebaseAuth.getInstance().getUid();
+            Log.d(TAG, "✅ Firebase initialized - UID: " + uid);
+
+            // Initialize views
+            initializeViews(view);
+
+            // Set up basic functionality
+            setupBasicClickListeners();
+
+            // Load data
+            if (uid != null) {
+                loadBasicData();
+            }
+
+            Log.d(TAG, "🎉 onCreateView completed successfully");
+            return view;
+
+        } catch (Exception e) {
+            Log.e(TAG, "💥💥💥 CRASH in onCreateView: " + e.getMessage(), e);
+            TextView errorView = new TextView(getContext());
+            errorView.setText("Error: " + e.getMessage());
+            errorView.setPadding(50, 50, 50, 50);
+            return errorView;
+        }
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        Log.d(TAG, "onResume called - refreshing data");
+        if (uid != null) {
+            loadBasicData();
+        }
     }
 
     private void initializeViews(View view) {
-        tvOwnerName = view.findViewById(R.id.tvOwnerName);
-        tvStatusText = view.findViewById(R.id.tvStatusText);
-        tvTodayRevenue = view.findViewById(R.id.tvTodayRevenue);
-        tvTodayOrders = view.findViewById(R.id.tvTodayOrders);
-        tvViewAllOrders = view.findViewById(R.id.tvViewAllOrders);
-        switchStatus = view.findViewById(R.id.switchStatus);
-        activeOrdersContainer = view.findViewById(R.id.activeOrdersContainer);
-        cardMenuManagement = view.findViewById(R.id.cardMenu);
-        cardAnalytics = view.findViewById(R.id.cardAnalytics);
-        cardLocation = view.findViewById(R.id.cardLocation);
-        cardReviews = view.findViewById(R.id.cardReviews);
-        cardTruckInfo = view.findViewById(R.id.cardTruckInfo);
-    }
+        try {
+            tvOwnerName = view.findViewById(R.id.tvOwnerName);
+            tvTodayRevenue = view.findViewById(R.id.tvTodayRevenue);
+            tvTodayOrders = view.findViewById(R.id.tvTodayOrders);
+            switchStatus = view.findViewById(R.id.switchStatus);
+            tvStatusText = view.findViewById(R.id.tvStatusText);
+            llIncomingOrders = view.findViewById(R.id.ll_incoming_orders);
 
-    private void setupClickListeners() {
-        switchStatus.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            setStatusUI(isChecked);
-            updateTruckStatus(isChecked);
-        });
+            Log.d(TAG, "✅ Basic views initialized");
+            Log.d(TAG, "llIncomingOrders: " + (llIncomingOrders != null ? "Found" : "Not found"));
 
-        cardMenuManagement.setOnClickListener(v -> Navigation.findNavController(v).navigate(R.id.nav_menu_management));
-        cardAnalytics.setOnClickListener(v -> Navigation.findNavController(v).navigate(R.id.nav_analytics));
-        cardLocation.setOnClickListener(v -> Navigation.findNavController(v).navigate(R.id.nav_owner_location));
-        cardReviews.setOnClickListener(v -> Navigation.findNavController(v).navigate(R.id.nav_owner_feedback));
-        cardTruckInfo.setOnClickListener(v -> showTruckInfoDialog());
+            // Set default values
+            if (tvOwnerName != null) tvOwnerName.setText("Newkarin's TacoTruck");
+            if (tvTodayRevenue != null) tvTodayRevenue.setText("$0.00");
+            if (tvTodayOrders != null) tvTodayOrders.setText("0");
 
-        View sampleOrderCard = activeOrdersContainer.getChildAt(0);
-        if (sampleOrderCard != null) {
-            View acceptButton = sampleOrderCard.findViewById(R.id.btnAcceptOrder);
-            if (acceptButton != null) {
-                acceptButton.setOnClickListener(v -> Toast.makeText(getContext(), "Order Accepted!", Toast.LENGTH_SHORT).show());
+            // Hide sample order card if it exists
+            View sampleOrderCard = view.findViewById(R.id.sampleOrderCard);
+            if (sampleOrderCard != null) {
+                sampleOrderCard.setVisibility(View.GONE);
+                Log.d(TAG, "✅ Hidden sample order card");
             }
+
+        } catch (Exception e) {
+            Log.e(TAG, "Error in initializeViews", e);
         }
     }
 
-    private void checkAndCreateTruck() {
+    private void setupBasicClickListeners() {
+        try {
+            if (switchStatus != null) {
+                switchStatus.setOnCheckedChangeListener((buttonView, isChecked) -> {
+                    updateStatusUI(isChecked);
+                    updateTruckStatusInFirebase(isChecked);
+                });
+            }
+            Log.d(TAG, "✅ Click listeners set up");
+        } catch (Exception e) {
+            Log.e(TAG, "Error setting up click listeners", e);
+        }
+    }
+
+    private void updateStatusUI(boolean isOpen) {
+        try {
+            if (tvStatusText != null) {
+                tvStatusText.setText(isOpen ? "OPEN" : "CLOSED");
+                int colorId = isOpen ? R.color.green : R.color.red;
+                if (getResources() != null) {
+                    tvStatusText.setTextColor(getResources().getColor(colorId, null));
+                }
+            }
+        } catch (Exception e) {
+            Log.e(TAG, "Error updating status UI", e);
+        }
+    }
+
+    private void updateTruckStatusInFirebase(boolean isOpen) {
+        if (uid == null) return;
+
+        try {
+            db.collection("trucks").document(uid)
+                    .update("open", isOpen)
+                    .addOnSuccessListener(aVoid -> {
+                        Log.d(TAG, "✅ Truck status updated to: " + isOpen);
+                    })
+                    .addOnFailureListener(e -> {
+                        Log.e(TAG, "Failed to update truck status", e);
+                        if (getContext() != null) {
+                            Toast.makeText(getContext(), "Failed to update status", Toast.LENGTH_SHORT).show();
+                        }
+                    });
+        } catch (Exception e) {
+            Log.e(TAG, "Error updating truck status", e);
+        }
+    }
+
+    private void loadBasicData() {
         if (uid == null) {
-            Toast.makeText(getContext(), "User not logged in!", Toast.LENGTH_SHORT).show();
+            Log.w(TAG, "UID is null, cannot load data");
             return;
         }
 
-        db.collection("trucks").document(uid).get()
-                .addOnSuccessListener(document -> {
-                    if (!document.exists()) {
-                        // Create initial truck with complete data
-                        Map<String, Object> truckData = new HashMap<>();
-                        truckData.put("name", "My Food Truck");
-                        truckData.put("foodType", "Fast Food");
-                        truckData.put("latitude", 43.7315);
-                        truckData.put("longitude", -79.7627);
-                        truckData.put("open", true);
-                        truckData.put("rating", 4.0f);
-                        truckData.put("distance", 0.0f);
-                        truckData.put("ownerId", uid);
-                        truckData.put("description", "Welcome to our food truck!");
-                        truckData.put("phoneNumber", "");
-                        truckData.put("createdAt", new Date());
-
-                        db.collection("trucks").document(uid).set(truckData)
-                                .addOnSuccessListener(unused -> {
-                                    Log.d("OwnerDashboard", "Truck created successfully");
-                                    // Load the truck data
-                                    FoodTruck truck = new FoodTruck();
-                                    truck.setName("My Food Truck");
-                                    truck.setFoodType("Fast Food");
-                                    truck.setOpen(true);
-                                    loadDashboardData(truck);
-                                })
-                                .addOnFailureListener(e -> {
-                                    Log.e("OwnerDashboard", "Truck creation failed", e);
-                                    Toast.makeText(getContext(), "Failed to create truck", Toast.LENGTH_SHORT).show();
-                                });
-                    } else {
-
-                        currentTruck = document.toObject(FoodTruck.class);
-                        if (currentTruck != null) {
-                            loadDashboardData(currentTruck);
-                        }
-                    }
-                })
-                .addOnFailureListener(e -> {
-                    Log.e("OwnerDashboard", "Failed to check truck", e);
-                    Toast.makeText(getContext(), "Failed to load truck data", Toast.LENGTH_SHORT).show();
-                });
+        Log.d(TAG, "Loading basic data...");
+        loadTodaysRevenue();
+        loadTodaysOrderCount();
+        loadIncomingOrders(); // NEW: Load incoming orders
     }
 
-    private void loadDashboardData(FoodTruck truck) {
-        currentTruck = truck;
-        tvOwnerName.setText(truck.getName());
-        tvTodayRevenue.setText("$1,234");
-        tvTodayOrders.setText("45");
+    private void loadTodaysRevenue() {
+        try {
+            String today = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(new Date());
+            Log.d(TAG, "Loading revenue for: " + today);
 
-        boolean isOpen = truck.isOpen();
-        switchStatus.setChecked(isOpen);
-        setStatusUI(isOpen);
+            db.collection("orders")
+                    .whereEqualTo("truckId", uid)
+                    .whereEqualTo("date", today)
+                    .get()
+                    .addOnSuccessListener(queryDocumentSnapshots -> {
+                        try {
+                            double totalRevenue = 0.0;
+                            Log.d(TAG, "Found " + queryDocumentSnapshots.size() + " orders for revenue");
 
-        loadActiveOrders();
-    }
+                            for (DocumentSnapshot doc : queryDocumentSnapshots) {
+                                Double amount = doc.getDouble("totalAmount");
+                                String status = doc.getString("status");
+                                Log.d(TAG, "Order " + doc.getId() + ": $" + amount + " - " + status);
 
-    private void setStatusUI(boolean isOpen) {
-        tvStatusText.setText(isOpen ? STATUS_OPEN : STATUS_CLOSED);
-        tvStatusText.setTextColor(getResources().getColor(isOpen ? R.color.green : R.color.red, null));
-    }
+                                if (amount != null) {
+                                    totalRevenue += amount;
+                                }
+                            }
 
-    private void updateTruckStatus(boolean isOpen) {
-        if (uid != null) {
-            db.collection("trucks").document(uid)
-                    .update("open", isOpen)
-                    .addOnSuccessListener(unused -> {
-                        Log.d("OwnerDashboard", "Truck status updated to: " + isOpen);
-                        if (currentTruck != null) {
-                            currentTruck.setOpen(isOpen);
+                            String revenueText = String.format(Locale.getDefault(), "$%.2f", totalRevenue);
+                            Log.d(TAG, "Total revenue: " + revenueText);
+
+                            if (tvTodayRevenue != null) {
+                                tvTodayRevenue.setText(revenueText);
+                            }
+
+                        } catch (Exception e) {
+                            Log.e(TAG, "Error processing revenue data", e);
                         }
                     })
                     .addOnFailureListener(e -> {
-                        Log.e("OwnerDashboard", "Failed to update status", e);
-                        Toast.makeText(getContext(), "Failed to update status", Toast.LENGTH_SHORT).show();
-
-                        switchStatus.setChecked(!isOpen);
+                        Log.e(TAG, "Failed to load revenue", e);
+                        if (tvTodayRevenue != null) {
+                            tvTodayRevenue.setText("$0.00");
+                        }
                     });
+        } catch (Exception e) {
+            Log.e(TAG, "Error in loadTodaysRevenue", e);
         }
     }
 
-    private void showTruckInfoDialog() {
-        View dialogView = LayoutInflater.from(getContext()).inflate(R.layout.dialog_truck_info, null);
-        EditText etTruckName = dialogView.findViewById(R.id.etTruckName);
-        EditText etFoodType = dialogView.findViewById(R.id.etFoodType);
+    private void loadTodaysOrderCount() {
+        try {
+            String today = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(new Date());
+            Log.d(TAG, "Loading order count for: " + today);
 
+            db.collection("orders")
+                    .whereEqualTo("truckId", uid)
+                    .whereEqualTo("date", today)
+                    .get()
+                    .addOnSuccessListener(queryDocumentSnapshots -> {
+                        try {
+                            int orderCount = queryDocumentSnapshots.size();
+                            Log.d(TAG, "Order count: " + orderCount);
 
-        if (currentTruck != null) {
-            etTruckName.setText(currentTruck.getName());
-            etFoodType.setText(currentTruck.getFoodType());
+                            if (tvTodayOrders != null) {
+                                tvTodayOrders.setText(String.valueOf(orderCount));
+                            }
+
+                        } catch (Exception e) {
+                            Log.e(TAG, "Error processing order count", e);
+                        }
+                    })
+                    .addOnFailureListener(e -> {
+                        Log.e(TAG, "Failed to load order count", e);
+                        if (tvTodayOrders != null) {
+                            tvTodayOrders.setText("0");
+                        }
+                    });
+        } catch (Exception e) {
+            Log.e(TAG, "Error in loadTodaysOrderCount", e);
+        }
+    }
+
+    // NEW METHOD: Load and display incoming orders
+    private void loadIncomingOrders() {
+        if (uid == null || llIncomingOrders == null) {
+            Log.w(TAG, "Cannot load incoming orders - uid or container is null");
+            return;
         }
 
-        new AlertDialog.Builder(getContext())
-                .setTitle("Update Truck Info")
-                .setView(dialogView)
-                .setPositiveButton("Save", (dialog, which) -> {
-                    String truckName = etTruckName.getText().toString().trim();
-                    String foodType = etFoodType.getText().toString().trim();
+        Log.d(TAG, "Loading incoming orders...");
 
-                    if (truckName.isEmpty() || foodType.isEmpty()) {
-                        Toast.makeText(getContext(), "All fields are required", Toast.LENGTH_SHORT).show();
-                        return;
+        // Clear existing orders
+        llIncomingOrders.removeAllViews();
+
+        // Query for pending orders
+        db.collection("orders")
+                .whereEqualTo("truckId", uid)
+                .whereEqualTo("status", "pending")
+                .get()
+                .addOnSuccessListener(queryDocumentSnapshots -> {
+                    try {
+                        Log.d(TAG, "Found " + queryDocumentSnapshots.size() + " pending orders");
+
+                        if (queryDocumentSnapshots.isEmpty()) {
+                            // Show "no orders" message
+                            TextView noOrdersText = new TextView(getContext());
+                            noOrdersText.setText("No pending orders");
+                            noOrdersText.setTextColor(getResources().getColor(android.R.color.darker_gray, null));
+                            noOrdersText.setPadding(16, 16, 16, 16);
+                            noOrdersText.setTextSize(14);
+                            llIncomingOrders.addView(noOrdersText);
+                            return;
+                        }
+
+                        // Add each pending order
+                        for (DocumentSnapshot doc : queryDocumentSnapshots) {
+                            Log.d(TAG, "Adding pending order: " + doc.getId());
+                            addOrderToUI(doc);
+                        }
+
+                    } catch (Exception e) {
+                        Log.e(TAG, "Error processing incoming orders", e);
                     }
-
-
-                    Map<String, Object> updates = new HashMap<>();
-                    updates.put("name", truckName);
-                    updates.put("foodType", foodType);
-                    updates.put("latitude", 43.7315);
-                    updates.put("longitude", -79.7627);
-                    updates.put("lastUpdated", new Date());
-
-                    db.collection("trucks").document(uid).update(updates)
-                            .addOnSuccessListener(aVoid -> {
-                                Toast.makeText(getContext(), "Truck info updated!", Toast.LENGTH_SHORT).show();
-                                // Update local data
-                                if (currentTruck != null) {
-                                    currentTruck.setName(truckName);
-                                    currentTruck.setFoodType(foodType);
-                                    loadDashboardData(currentTruck);
-                                }
-                            })
-                            .addOnFailureListener(e -> {
-                                Toast.makeText(getContext(), "Failed to update truck info", Toast.LENGTH_SHORT).show();
-                                Log.e("OwnerDashboard", "Update failed", e);
-                            });
                 })
-                .setNegativeButton("Cancel", null)
-                .show();
+                .addOnFailureListener(e -> {
+                    Log.e(TAG, "Failed to load incoming orders", e);
+                });
     }
 
-    private void loadActiveOrders() {
-        // TODO: Implement order loading from Firestore
-        // Customer needs to be able to see each truck's menu once they click on it.
+    // NEW METHOD: Add order to UI
+    private void addOrderToUI(DocumentSnapshot orderDoc) {
+        if (llIncomingOrders == null || getContext() == null) return;
+
+        try {
+            // Get order data
+            String orderId = orderDoc.getId();
+            String customerName = orderDoc.getString("customerName");
+            String items = orderDoc.getString("items");
+            Double totalAmount = orderDoc.getDouble("totalAmount");
+
+            Log.d(TAG, "Creating UI for order: " + orderId);
+            Log.d(TAG, "Customer: " + customerName + ", Items: " + items + ", Total: $" + totalAmount);
+
+            // Create order card
+            LinearLayout orderCard = new LinearLayout(getContext());
+            orderCard.setOrientation(LinearLayout.HORIZONTAL);
+            orderCard.setPadding(24, 16, 24, 16);
+            orderCard.setLayoutParams(new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT));
+
+            // Add margin
+            LinearLayout.LayoutParams params = (LinearLayout.LayoutParams) orderCard.getLayoutParams();
+            params.setMargins(0, 0, 0, 12);
+            orderCard.setLayoutParams(params);
+
+            // Set background
+            orderCard.setBackgroundColor(getResources().getColor(android.R.color.white, null));
+            orderCard.setElevation(4);
+
+            // Order text
+            TextView orderText = new TextView(getContext());
+            String displayText = String.format("Order #%s - %s ($%.2f)",
+                    orderId.substring(0, Math.min(orderId.length(), 6)),
+                    items != null ? items : "Unknown items",
+                    totalAmount != null ? totalAmount : 0.0);
+
+            orderText.setText(displayText);
+            orderText.setTextColor(getResources().getColor(android.R.color.black, null));
+            orderText.setTextSize(14);
+            orderText.setTypeface(null, Typeface.BOLD);
+
+            LinearLayout.LayoutParams textParams = new LinearLayout.LayoutParams(
+                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1);
+            orderText.setLayoutParams(textParams);
+
+            // Accept button
+            Button acceptButton = new Button(getContext());
+            acceptButton.setText("ACCEPT");
+            acceptButton.setTextColor(getResources().getColor(android.R.color.white, null));
+            acceptButton.setBackgroundTintList(ColorStateList.valueOf(
+                    getResources().getColor(R.color.green, null)));
+            acceptButton.setTextSize(12);
+
+            LinearLayout.LayoutParams buttonParams = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT);
+            acceptButton.setLayoutParams(buttonParams);
+
+            // Accept button click
+            acceptButton.setOnClickListener(v -> {
+                Log.d(TAG, "Accepting order: " + orderId);
+                acceptOrder(orderId);
+            });
+
+            // Add to card
+            orderCard.addView(orderText);
+            orderCard.addView(acceptButton);
+
+            // Add to container
+            llIncomingOrders.addView(orderCard);
+            Log.d(TAG, "✅ Added order card to UI");
+
+        } catch (Exception e) {
+            Log.e(TAG, "Error adding order to UI", e);
+        }
+    }
+
+    // NEW METHOD: Accept order
+    private void acceptOrder(String orderId) {
+        Log.d(TAG, "Accepting order: " + orderId);
+
+        db.collection("orders").document(orderId)
+                .update("status", "accepted")
+                .addOnSuccessListener(aVoid -> {
+                    Log.d(TAG, "✅ Order accepted successfully");
+                    if (getContext() != null) {
+                        Toast.makeText(getContext(), "Order accepted!", Toast.LENGTH_SHORT).show();
+                    }
+                    // Refresh the dashboard
+                    loadBasicData();
+                })
+                .addOnFailureListener(e -> {
+                    Log.e(TAG, "Failed to accept order", e);
+                    if (getContext() != null) {
+                        Toast.makeText(getContext(), "Failed to accept order", Toast.LENGTH_SHORT).show();
+                    }
+                });
     }
 }
