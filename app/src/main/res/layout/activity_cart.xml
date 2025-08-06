@@ -8,7 +8,7 @@
     android:background="#F5F5F5"
     tools:context=".fragments.customer.CartActivity">
 
-    <!-- Header with back button and title -->
+    <!-- Header -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -16,7 +16,7 @@
         android:gravity="center_vertical"
         android:padding="16dp"
         android:background="#FFFFFF"
-        android:elevation="4dp">
+        android:elevation="2dp">
 
         <ImageButton
             android:id="@+id/btn_back"
@@ -36,21 +36,17 @@
             android:textSize="20sp"
             android:textStyle="bold"
             android:textColor="#333333"
-            android:gravity="center"
-            android:layout_marginStart="8dp"
-            android:layout_marginEnd="48dp" />
+            android:gravity="center" />
 
     </LinearLayout>
 
     <!-- Restaurant Info Card -->
     <com.google.android.material.card.MaterialCardView
-        android:id="@+id/restaurant_info_card"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="16dp"
         app:cardCornerRadius="8dp"
-        app:cardElevation="2dp"
-        app:cardBackgroundColor="#FFFFFF">
+        app:cardElevation="2dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -60,10 +56,9 @@
             android:gravity="center_vertical">
 
             <ImageView
-                android:id="@+id/iv_restaurant_image"
                 android:layout_width="60dp"
                 android:layout_height="60dp"
-                android:background="@drawable/ic_restaurant_placeholder"
+                android:background="#E0E0E0"
                 android:scaleType="centerCrop" />
 
             <LinearLayout
@@ -92,7 +87,6 @@
                     android:layout_marginTop="4dp" />
 
                 <TextView
-                    android:id="@+id/tv_delivery_info"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Available for pickup"
@@ -106,105 +100,239 @@
 
     </com.google.android.material.card.MaterialCardView>
 
-    <!-- Delivery Options -->
-    <com.google.android.material.card.MaterialCardView
+    <!-- Content Area -->
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="16dp"
-        android:layout_marginBottom="16dp"
-        app:cardCornerRadius="8dp"
-        app:cardElevation="2dp"
-        app:cardBackgroundColor="#FFFFFF">
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
+        <!-- Cart Items -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp">
+            android:layout_height="match_parent"
+            android:orientation="vertical">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Delivery options"
-                android:textSize="16sp"
+                android:text="Your Order"
+                android:textSize="18sp"
                 android:textStyle="bold"
                 android:textColor="#333333"
-                android:layout_marginBottom="12dp" />
+                android:layout_marginStart="16dp"
+                android:layout_marginBottom="8dp" />
 
-            <RadioGroup
-                android:id="@+id/rg_delivery_options"
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_cart_items"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
-                <RadioButton
-                    android:id="@+id/rb_pickup"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Meet at truck"
-                    android:textSize="14sp"
-                    android:textColor="#333333"
-                    android:checked="true" />
-
-            </RadioGroup>
+                android:layout_height="match_parent"
+                android:paddingHorizontal="16dp"
+                android:clipToPadding="false" />
 
         </LinearLayout>
 
-    </com.google.android.material.card.MaterialCardView>
+        <!-- Empty Cart State -->
+        <LinearLayout
+            android:id="@+id/ll_empty_cart"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:visibility="gone">
 
-    <!-- Cart Items -->
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Your Order"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:textColor="#333333"
-        android:layout_marginStart="16dp"
-        android:layout_marginBottom="8dp" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🛒"
+                android:textSize="64sp"
+                android:alpha="0.5" />
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rv_cart_items"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:paddingHorizontal="16dp"
-        android:clipToPadding="false" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Your cart is empty"
+                android:textSize="16sp"
+                android:textColor="#999999"
+                android:layout_marginTop="16dp" />
 
-    <!-- Empty Cart State -->
-    <LinearLayout
-        android:id="@+id/ll_empty_cart"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:orientation="vertical"
-        android:gravity="center"
-        android:visibility="gone">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Add some delicious items to get started"
+                android:textSize="14sp"
+                android:textColor="#CCCCCC"
+                android:layout_marginTop="4dp" />
 
-        <ImageView
-            android:layout_width="80dp"
-            android:layout_height="80dp"
-            android:src="@drawable/ic_empty_cart"
-            android:alpha="0.5" />
+        </LinearLayout>
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Your cart is empty"
-            android:textSize="16sp"
-            android:textColor="#999999"
-            android:layout_marginTop="16dp" />
+        <!-- Order Receipt -->
+        <ScrollView
+            android:id="@+id/ll_order_receipt"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Add some delicious items to get started"
-            android:textSize="14sp"
-            android:textColor="#CCCCCC"
-            android:layout_marginTop="4dp" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
 
-    </LinearLayout>
+                <!-- Order Confirmed -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="#FFFFFF"
+                    android:padding="24dp"
+                    android:gravity="center"
+                    android:layout_marginBottom="16dp"
+                    android:elevation="2dp">
 
-    <!-- Bottom Section with Total and Checkout -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="✅ Order Confirmed!"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:textColor="#4CAF50"
+                        android:layout_marginBottom="8dp" />
+
+                    <TextView
+                        android:id="@+id/tv_order_id"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Order #ABC123"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="#333333"
+                        android:layout_marginBottom="4dp" />
+
+                    <TextView
+                        android:id="@+id/tv_order_date"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Dec 25, 2024 at 2:30 PM"
+                        android:textSize="14sp"
+                        android:textColor="#666666"
+                        android:layout_marginBottom="8dp" />
+
+                    <TextView
+                        android:id="@+id/tv_order_status"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Order Received"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFF"
+                        android:background="#FF9800"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="4dp" />
+
+                </LinearLayout>
+
+                <!-- Order Items -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="#FFFFFF"
+                    android:padding="16dp"
+                    android:layout_marginBottom="16dp"
+                    android:elevation="2dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Order Items"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#333333"
+                        android:layout_marginBottom="12dp" />
+
+                    <LinearLayout
+                        android:id="@+id/ll_receipt_items"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="#E0E0E0"
+                        android:layout_marginVertical="12dp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Total"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:textColor="#333333" />
+
+                        <TextView
+                            android:id="@+id/tv_receipt_total"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="$0.00"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:textColor="#4CAF50" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- Estimated Time -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="#FFF3E0"
+                    android:padding="16dp"
+                    android:gravity="center"
+                    android:elevation="2dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="⏱️ Estimated Ready Time"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#FF9800"
+                        android:layout_marginBottom="4dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="20-30 minutes"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="#FF9800" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="We'll notify you when it's ready!"
+                        android:textSize="14sp"
+                        android:textColor="#666666"
+                        android:layout_marginTop="4dp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </ScrollView>
+
+    </FrameLayout>
+
+    <!-- Bottom Buttons -->
     <LinearLayout
         android:id="@+id/ll_checkout_section"
         android:layout_width="match_parent"
@@ -214,21 +342,6 @@
         android:elevation="8dp"
         android:padding="16dp">
 
-        <!-- Add Items Button -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btn_add_items"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Add items"
-            android:textAllCaps="false"
-            android:textColor="#4CAF50"
-            android:backgroundTint="#FFFFFF"
-            app:strokeColor="#4CAF50"
-            app:strokeWidth="1dp"
-            app:cornerRadius="8dp"
-            android:layout_marginBottom="16dp" />
-
-        <!-- Total Price -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -256,7 +369,19 @@
 
         </LinearLayout>
 
-        <!-- Checkout Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_add_items"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Add items"
+            android:textAllCaps="false"
+            android:textColor="#4CAF50"
+            android:backgroundTint="#FFFFFF"
+            app:strokeColor="#4CAF50"
+            app:strokeWidth="1dp"
+            app:cornerRadius="8dp"
+            android:layout_marginBottom="8dp" />
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_checkout"
             android:layout_width="match_parent"
@@ -267,6 +392,18 @@
             android:textStyle="bold"
             android:backgroundTint="#4CAF50"
             app:cornerRadius="8dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_back_to_menu"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Back to Menu"
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:backgroundTint="#4CAF50"
+            app:cornerRadius="8dp"
+            android:visibility="gone" />
 
     </LinearLayout>
 
