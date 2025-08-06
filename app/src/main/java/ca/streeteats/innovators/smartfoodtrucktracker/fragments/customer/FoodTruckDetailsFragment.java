@@ -17,9 +17,14 @@ import androidx.fragment.app.Fragment;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
+import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.FirebaseFirestore;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import ca.streeteats.innovators.smartfoodtrucktracker.R;
+import ca.streeteats.innovators.smartfoodtrucktracker.models.CartItem;
 import ca.streeteats.innovators.smartfoodtrucktracker.models.MenuItem;
 
 public class FoodTruckDetailsFragment extends Fragment {
@@ -48,6 +53,7 @@ public class FoodTruckDetailsFragment extends Fragment {
     private LinearLayout menuItemsContainer;
 
     private FirebaseFirestore db;
+    private FirebaseAuth auth;
 
     public static FoodTruckDetailsFragment newInstance(String truckId, String truckName,
                                                        String foodType, boolean isOpen, float rating, float distance,
@@ -80,6 +86,7 @@ public class FoodTruckDetailsFragment extends Fragment {
             longitude = getArguments().getDouble(ARG_LONGITUDE);
         }
         db = FirebaseFirestore.getInstance();
+        auth = FirebaseAuth.getInstance();
     }
 
     @Nullable
@@ -155,6 +162,7 @@ public class FoodTruckDetailsFragment extends Fragment {
                         for (com.google.firebase.firestore.DocumentSnapshot doc : queryDocumentSnapshots) {
                             MenuItem item = doc.toObject(MenuItem.class);
                             if (item != null) {
+                                item.setId(doc.getId()); // Set the document ID
                                 addMenuItemView(item);
                             }
                         }
@@ -174,13 +182,102 @@ public class FoodTruckDetailsFragment extends Fragment {
         TextView tvDescription = itemView.findViewById(R.id.tvItemDescription);
         TextView tvPrice = itemView.findViewById(R.id.tvItemPrice);
         TextView tvCategory = itemView.findViewById(R.id.tvItemCategory);
+        MaterialButton btnAddToCart = itemView.findViewById(R.id.btnAddToCart);
 
         tvName.setText(item.getName());
         tvDescription.setText(item.getDescription());
         tvPrice.setText(String.format("$%.2f", item.getPrice()));
         tvCategory.setText(item.getCategory());
 
+        // Set up Add to Cart button click listener
+        btnAddToCart.setOnClickListener(v -> addToCart(item, btnAddToCart));
+
         menuItemsContainer.addView(itemView);
+    }
+
+    private void addToCart(MenuItem item, MaterialButton button) {
+        if (auth.getCurrentUser() == null) {
+            Toast.makeText(getContext(), "Please log in to add items to cart", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        // Disable button temporarily to prevent multiple clicks
+        button.setEnabled(false);
+        button.setText("Adding...");
+
+        String userId = auth.getCurrentUser().getUid();
+
+        // Check if item already exists in cart
+        db.collection("users").document(userId)
+                .collection("cart")
+                .whereEqualTo("itemId", item.getId())
+                .whereEqualTo("truckId", truckId)
+                .get()
+                .addOnSuccessListener(queryDocumentSnapshots -> {
+                    if (!queryDocumentSnapshots.isEmpty()) {
+                        // Item already exists, update quantity
+                        com.google.firebase.firestore.DocumentSnapshot existingItem = queryDocumentSnapshots.getDocuments().get(0);
+                        int currentQuantity = existingItem.getLong("quantity").intValue();
+
+                        existingItem.getReference()
+                                .update("quantity", currentQuantity + 1)
+                                .addOnSuccessListener(aVoid -> {
+                                    showAddToCartSuccess(button);
+                                    Toast.makeText(getContext(), "Item quantity updated in cart", Toast.LENGTH_SHORT).show();
+                                })
+                                .addOnFailureListener(e -> showAddToCartError(button));
+                    } else {
+                        // Create new cart item
+                        CartItem cartItem = new CartItem(
+                                item.getId(),
+                                item.getName(),
+                                item.getDescription(),
+                                item.getPrice(),
+                                1,
+                                item.getCategory(),
+                                truckId,
+                                truckName
+                        );
+
+                        Map<String, Object> cartItemMap = new HashMap<>();
+                        cartItemMap.put("itemId", cartItem.getItemId());
+                        cartItemMap.put("name", cartItem.getName());
+                        cartItemMap.put("description", cartItem.getDescription());
+                        cartItemMap.put("price", cartItem.getPrice());
+                        cartItemMap.put("quantity", cartItem.getQuantity());
+                        cartItemMap.put("category", cartItem.getCategory());
+                        cartItemMap.put("truckId", cartItem.getTruckId());
+                        cartItemMap.put("truckName", cartItem.getTruckName());
+
+                        db.collection("users").document(userId)
+                                .collection("cart")
+                                .add(cartItemMap)
+                                .addOnSuccessListener(documentReference -> {
+                                    showAddToCartSuccess(button);
+                                    Toast.makeText(getContext(), "Item added to cart", Toast.LENGTH_SHORT).show();
+                                })
+                                .addOnFailureListener(e -> showAddToCartError(button));
+                    }
+                })
+                .addOnFailureListener(e -> showAddToCartError(button));
+    }
+
+    private void showAddToCartSuccess(MaterialButton button) {
+        button.setText("Added!");
+        button.setBackgroundColor(getResources().getColor(R.color.green));
+
+        // Reset button after 1 second
+        button.postDelayed(() -> {
+            button.setText("Add");
+            button.setBackgroundColor(getResources().getColor(R.color.primary_green));
+            button.setEnabled(true);
+        }, 1000);
+    }
+
+    private void showAddToCartError(MaterialButton button) {
+        button.setText("Add");
+        button.setEnabled(true);
+        Toast.makeText(getContext(), "Failed to add item to cart", Toast.LENGTH_SHORT).show();
     }
 
     private void openDirections() {
