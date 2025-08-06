@@ -81,15 +81,15 @@ public class OrderHistoryAdapter extends RecyclerView.Adapter<OrderHistoryAdapte
             tvTotalPrice.setText(String.format(Locale.US, "$%.2f", order.getTotalPrice()));
 
             // Set status with color
-            tvOrderStatus.setText(order.getStatus().getDisplayName());
+            tvOrderStatus.setText(order.getStatusDisplayName());
             GradientDrawable background = (GradientDrawable) tvOrderStatus.getBackground();
             if (background != null) {
-                background.setColor(Color.parseColor(order.getStatus().getColorHex()));
+                background.setColor(order.getStatusColor());
             }
 
             // Clear and add order items
             orderItemsContainer.removeAllViews();
-            for (OrderItem item : order.getItems()) {
+            for (OrderItem item : order.getOrderItems()) {
                 LinearLayout itemLayout = new LinearLayout(itemView.getContext());
                 itemLayout.setOrientation(LinearLayout.HORIZONTAL);
                 itemLayout.setLayoutParams(new LinearLayout.LayoutParams(
@@ -132,8 +132,8 @@ public class OrderHistoryAdapter extends RecyclerView.Adapter<OrderHistoryAdapte
             }
 
             // Show/hide buttons based on order status
-            if (order.getStatus() == Order.OrderStatus.DELIVERED ||
-                    order.getStatus() == Order.OrderStatus.CANCELLED) {
+            if (order.getStatus().equals("delivered") ||
+                    order.getStatus().equals("completed")) {
                 // Completed order - show reorder button
                 actionButtonsContainer.setVisibility(View.GONE);
                 btnReorder.setVisibility(View.VISIBLE);
