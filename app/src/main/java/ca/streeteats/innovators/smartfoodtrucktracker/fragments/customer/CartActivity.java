@@ -12,6 +12,8 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -33,6 +35,8 @@ import ca.streeteats.innovators.smartfoodtrucktracker.models.CartItem;
 
 public class CartActivity extends AppCompatActivity implements CartAdapter.OnCartItemChangeListener {
 
+    private static final int REQUEST_CHECKOUT = 1001;
+
     private RecyclerView rvCartItems;
     private LinearLayout llEmptyCart, llCheckoutSection;
     private TextView tvTotalPrice, tvRestaurantName, tvRestaurantAddress;
@@ -44,7 +48,26 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.OnCar
     private FirebaseFirestore db;
     private FirebaseAuth auth;
     private String currentTruckId;
+    private String currentTruckName;
     private double totalPrice = 0.0;
+
+    // Activity result launcher for checkout
+    private ActivityResultLauncher<Intent> checkoutLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            result -> {
+                if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+                    boolean success = result.getData().getBooleanExtra("success", false);
+                    String orderId = result.getData().getStringExtra("orderId");
+
+                    if (success) {
+                        Toast.makeText(this, "Order placed successfully! Order ID: " + orderId,
+                                Toast.LENGTH_LONG).show();
+                        // Cart should be empty now, reload to reflect this
+                        loadCartItems();
+                    }
+                }
+            }
+    );
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -57,6 +80,10 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.OnCar
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        // Get truck info from intent
+        currentTruckId = getIntent().getStringExtra("truckId");
+        currentTruckName = getIntent().getStringExtra("truckName");
 
         initializeViews();
         setupFirebase();
@@ -126,6 +153,7 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.OnCar
                             // Set current truck ID from first item
                             if (currentTruckId == null) {
                                 currentTruckId = item.getTruckId();
+                                currentTruckName = item.getTruckName();
                                 loadTruckInfo(currentTruckId);
                             }
                         }
@@ -151,6 +179,9 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.OnCar
 
                         tvRestaurantName.setText(name != null ? name : "Food Truck");
                         tvRestaurantAddress.setText(address != null ? address : "Location unavailable");
+
+                        // Update current truck name
+                        if (name != null) currentTruckName = name;
                     }
                 })
                 .addOnFailureListener(e -> {
@@ -230,7 +261,32 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.OnCar
     }
 
     private void proceedToCheckout() {
-        // TODO: Implement checkout process
-        Toast.makeText(this, "Checkout functionality coming soon!", Toast.LENGTH_SHORT).show();
+        // Validate cart has items
+        if (cartItems.isEmpty()) {
+            Toast.makeText(this, "Your cart is empty", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        // Validate we have truck info
+        if (currentTruckId == null || currentTruckId.isEmpty()) {
+            Toast.makeText(this, "Invalid truck information", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        // Create checkout intent
+        Intent checkoutIntent = new Intent(this, CheckoutActivity.class);
+        checkoutIntent.putExtra("truckId", currentTruckId);
+        checkoutIntent.putExtra("truckName", currentTruckName);
+        checkoutIntent.putExtra("totalAmount", totalPrice);
+
+        // Launch checkout activity
+        checkoutLauncher.launch(checkoutIntent);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Reload cart items when returning to this activity
+        loadCartItems();
     }
 }
