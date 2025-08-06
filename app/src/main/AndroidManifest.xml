@@ -91,6 +91,10 @@
             android:exported="false" />
 
         <activity
+            android:name=".fragments.customer.CheckoutActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".fragments.common.SettingActivity"
             android:exported="false" />
 
