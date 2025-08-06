@@ -89,7 +89,19 @@
     <string name="chip_available">Available</string>
     <string name="content_desc_edit">Edit item</string>
     <string name="content_desc_delete">Delete item</string>
-
+    <string name="invalid_email">Please enter a valid email address</string>
+    <string name="invalid_password">Password must be at least 6 characters long, include uppercase, lowercase, a number, and a special character</string>
+    <string name="invalid_credentials">Invalid email or password</string>
+    <string name="user_role_not_found">User role not found</string>
+    <string name="error_loading_user_role">Error loading user role</string>
+    <string name="invalid_user_role">Your role is invalid. Contact support.</string>
+    <string name="google_signin_failed">Google Sign-In failed: %1$s</string>
+    <string name="google_signin_error">Google Sign-In error: %1$s</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="login">Login</string>
+    <string name="sign_up">Sign Up</string>
+    <string name="remember_me">Remember me</string>
+    <string name="dont_have_account">Don't have an account?</string>
     <!-- Menu Categories -->
     <string-array name="menu_categories">
         <item>Appetizers</item>
