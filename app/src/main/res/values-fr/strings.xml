@@ -85,6 +85,13 @@
     <string name="item_description">Description de l\'article</string>
     <string name="item_category">Catégorie</string>
     <string name="add_to_cart">Ajouter</string>
+    <string name="item_name_deluxe_burger">Burger Deluxe</string>
+    <string name="item_price_deluxe">12,99 $</string>
+    <string name="item_description_deluxe_burger">Galette de bœuf juteuse avec laitue, tomate, oignon et sauce spéciale</string>
+    <string name="chip_main_course">Plat principal</string>
+    <string name="chip_available">Disponible</string>
+    <string name="content_desc_edit">Modifier l\'article</string>
+    <string name="content_desc_delete">Supprimer l\'article</string>
 
     <string-array name="menu_categories">
         <item>Entrées</item>

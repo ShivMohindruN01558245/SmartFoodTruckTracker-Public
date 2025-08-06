@@ -28,7 +28,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Deluxe Burger"
+                android:text="@string/item_name_deluxe_burger"
                 android:textSize="18sp"
                 android:textStyle="bold"
                 android:textColor="#1A1A1A"
@@ -38,7 +38,7 @@
                 android:id="@+id/tvItemPrice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="$12.99"
+                android:text="@string/item_price_deluxe"
                 android:textSize="18sp"
                 android:textStyle="bold"
                 android:textColor="#FF6B35"
@@ -53,7 +53,7 @@
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:layout_marginEnd="4dp"
                 app:tint="#2196F3"
-                android:contentDescription="Edit item" />
+                android:contentDescription="@string/content_desc_edit" />
 
             <ImageButton
                 android:id="@+id/btnDelete"
@@ -62,7 +62,7 @@
                 android:src="@drawable/ic_delete"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 app:tint="#F44336"
-                android:contentDescription="Delete item" />
+                android:contentDescription="@string/content_desc_delete" />
 
         </LinearLayout>
 
@@ -71,7 +71,7 @@
             android:id="@+id/tvItemDescription"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Juicy beef patty with fresh lettuce, tomato, onion, and special sauce"
+            android:text="@string/item_description_deluxe_burger"
             android:textSize="14sp"
             android:textColor="#666666"
             android:layout_marginBottom="12dp"
@@ -88,7 +88,7 @@
                 android:id="@+id/chipCategory"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Main Course"
+                android:text="@string/chip_main_course"
                 android:textSize="12sp"
                 app:chipBackgroundColor="#E3F2FD"
                 app:chipStrokeWidth="0dp"
@@ -99,7 +99,7 @@
                 android:id="@+id/chipAvailability"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Available"
+                android:text="@string/chip_available"
                 android:textSize="12sp"
                 app:chipBackgroundColor="#4CAF50"
                 app:chipStrokeWidth="0dp"

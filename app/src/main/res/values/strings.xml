@@ -82,6 +82,13 @@
     <string name="item_description">Item description</string>
     <string name="item_category">Category</string>
     <string name="add_to_cart">Add</string>
+    <string name="item_name_deluxe_burger">Deluxe Burger</string>
+    <string name="item_price_deluxe">$12.99</string>
+    <string name="item_description_deluxe_burger">Juicy beef patty with fresh lettuce, tomato, onion, and special sauce</string>
+    <string name="chip_main_course">Main Course</string>
+    <string name="chip_available">Available</string>
+    <string name="content_desc_edit">Edit item</string>
+    <string name="content_desc_delete">Delete item</string>
 
     <!-- Menu Categories -->
     <string-array name="menu_categories">
