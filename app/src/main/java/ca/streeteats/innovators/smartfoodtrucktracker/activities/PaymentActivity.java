@@ -40,6 +40,7 @@ public class PaymentActivity extends AppCompatActivity {
     private ProgressBar progressBar;
 
     private static final String PREFS_NAME = "AppSettingsPrefs";
+    private static final String TAG = "PaymentActivity";
     private FirebaseFirestore db;
     private FirebaseAuth auth;
     private String userId;
@@ -68,7 +69,9 @@ public class PaymentActivity extends AppCompatActivity {
 
         if (auth.getCurrentUser() != null) {
             userId = auth.getCurrentUser().getUid();
+            Log.d(TAG, "User authenticated with ID: " + userId);
         } else {
+            Log.e(TAG, "User not authenticated");
             Toast.makeText(this, "Please log in to continue", Toast.LENGTH_SHORT).show();
             finish();
         }
@@ -106,7 +109,7 @@ public class PaymentActivity extends AppCompatActivity {
         showLoadingState(true);
 
         if (saveCard) {
-            saveCardToFirebase(name, cardNumber, expiry, cvv);
+            saveCardToFirebase(name, cardNumber, expiry);
         } else {
             // Process payment without saving
             processPaymentOnly(name, cardNumber, expiry, cvv);
@@ -178,45 +181,76 @@ public class PaymentActivity extends AppCompatActivity {
         return cvv.length() >= 3 && cvv.length() <= 4 && cvv.matches("\\d+");
     }
 
-    private void saveCardToFirebase(String name, String cardNumber, String expiry, String cvv) {
+    private void saveCardToFirebase(String name, String cardNumber, String expiry) {
         if (userId == null) {
             showLoadingState(false);
             Toast.makeText(this, "User not authenticated", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        // Create card data map
+        // Create card data map - NEVER store CVV or full card numbers in production!
         Map<String, Object> cardData = new HashMap<>();
         cardData.put("cardHolderName", name);
-        cardData.put("cardNumber", maskCardNumber(cardNumber)); // Store masked version
+        cardData.put("cardNumber", maskCardNumber(cardNumber)); // Store masked version only
         cardData.put("expiryDate", expiry);
         cardData.put("lastFourDigits", getLastFourDigits(cardNumber));
         cardData.put("cardType", getCardType(cardNumber));
         cardData.put("timestamp", new Date());
         cardData.put("isDefault", true);
 
-        // Note: In a real app, you would NEVER store CVV or full card numbers
-        // This is for educational purposes only
-
+        // First, remove any existing default cards
         db.collection("users").document(userId).collection("paymentMethods")
-                .add(cardData)
-                .addOnSuccessListener(documentReference -> {
-                    Log.d("PaymentActivity", "Card saved with ID: " + documentReference.getId());
-                    showLoadingState(false);
-                    Toast.makeText(this, "Payment method saved successfully!", Toast.LENGTH_SHORT).show();
-                    finish();
+                .whereEqualTo("isDefault", true)
+                .get()
+                .addOnSuccessListener(queryDocumentSnapshots -> {
+                    // Update existing default cards to false
+                    for (int i = 0; i < queryDocumentSnapshots.size(); i++) {
+                        queryDocumentSnapshots.getDocuments().get(i).getReference()
+                                .update("isDefault", false);
+                    }
+
+                    // Now add the new card
+                    db.collection("users").document(userId).collection("paymentMethods")
+                            .add(cardData)
+                            .addOnSuccessListener(documentReference -> {
+                                Log.d(TAG, "Card saved with ID: " + documentReference.getId());
+                                showLoadingState(false);
+                                Toast.makeText(this, "Payment method saved successfully!", Toast.LENGTH_SHORT).show();
+                                finish();
+                            })
+                            .addOnFailureListener(e -> {
+                                Log.e(TAG, "Error saving card", e);
+                                showLoadingState(false);
+                                handleFirebaseError(e);
+                            });
                 })
                 .addOnFailureListener(e -> {
-                    Log.e("PaymentActivity", "Error saving card", e);
+                    Log.e(TAG, "Error checking existing cards", e);
                     showLoadingState(false);
-                    Toast.makeText(this, "Failed to save payment method: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    handleFirebaseError(e);
                 });
+    }
+
+    private void handleFirebaseError(Exception e) {
+        String errorMessage = "Failed to save payment method";
+
+        if (e.getMessage() != null) {
+            if (e.getMessage().contains("PERMISSION_DENIED")) {
+                errorMessage = "Permission denied. Please check your Firebase security rules.";
+            } else if (e.getMessage().contains("UNAUTHENTICATED")) {
+                errorMessage = "Please log in again to continue.";
+                // Optionally redirect to login
+                // startActivity(new Intent(this, LoginActivity.class));
+                // finish();
+            }
+        }
+
+        Toast.makeText(this, errorMessage, Toast.LENGTH_LONG).show();
     }
 
     private void processPaymentOnly(String name, String cardNumber, String expiry, String cvv) {
         // Simulate payment processing
-        // In a real app, this would integrate with a payment processor
-        //
+        // In a real app, this would integrate with a payment processor like Stripe, PayPal, etc.
 
         new android.os.Handler().postDelayed(() -> {
             showLoadingState(false);
@@ -226,7 +260,10 @@ public class PaymentActivity extends AppCompatActivity {
     }
 
     private void loadSavedCardDetails() {
-        if (userId == null) return;
+        if (userId == null) {
+            Log.w(TAG, "Cannot load saved cards - user not authenticated");
+            return;
+        }
 
         db.collection("users").document(userId).collection("paymentMethods")
                 .whereEqualTo("isDefault", true)
@@ -241,11 +278,16 @@ public class PaymentActivity extends AppCompatActivity {
                             cardNumberEditText.setText((String) cardData.get("cardNumber"));
                             expiryEditText.setText((String) cardData.get("expiryDate"));
                             saveCardCheckBox.setChecked(true);
+
+                            Log.d(TAG, "Loaded saved card details");
                         }
+                    } else {
+                        Log.d(TAG, "No saved payment methods found");
                     }
                 })
                 .addOnFailureListener(e -> {
-                    Log.e("PaymentActivity", "Error loading saved card", e);
+                    Log.e(TAG, "Error loading saved card", e);
+                    // Don't show error to user for loading saved cards, just log it
                 });
     }
 
@@ -262,12 +304,15 @@ public class PaymentActivity extends AppCompatActivity {
 
     private String getCardType(String cardNumber) {
         // Basic card type detection
-        if (cardNumber.startsWith("4")) {
+        String cleanNumber = cardNumber.replaceAll("\\s+", "");
+        if (cleanNumber.startsWith("4")) {
             return "Visa";
-        } else if (cardNumber.startsWith("5")) {
+        } else if (cleanNumber.startsWith("5") || cleanNumber.startsWith("2")) {
             return "Mastercard";
-        } else if (cardNumber.startsWith("3")) {
+        } else if (cleanNumber.startsWith("3")) {
             return "American Express";
+        } else if (cleanNumber.startsWith("6")) {
+            return "Discover";
         } else {
             return "Unknown";
         }
@@ -345,6 +390,9 @@ public class PaymentActivity extends AppCompatActivity {
         SharedPreferences.Editor editor = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).edit();
         editor.clear();
         editor.apply();
+
+        // Sign out from Firebase
+        auth.signOut();
 
         Toast.makeText(this, "Logged out successfully", Toast.LENGTH_SHORT).show();
 
