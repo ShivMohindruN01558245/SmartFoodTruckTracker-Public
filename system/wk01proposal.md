@@ -1,13 +1,13 @@
 # Brief CENG Capstone Project Charter
 -  [x] Select Project area:
-1. [ ] :bike: Facilities: e.g. Bicycle Rental/Parking Lot/Vision System
+1. [x] :bike: Facilities: e.g. Bicycle Rental/Parking Lot/Vision System
 2. [ ] :factory: Building Automation: e.g. Greenhouse/SolarPanel/Home
 3. [ ] :movie_camera: Consumer: e.g. Entertainment Protocol DMX/Baby Monitoring Project
 4. [ ] :mortar_board: Education: e.g. Robust Hackable Educational Project
 5. [ ] :robot: Robotics: e.g. Control/Navigation/Dashboard
 6. [ ] :ski: Health and Wellness: e.g. Wearable
 ####  Project Title: 
-Replace this with your title
+SmartFoodTruck Tracker
 
 ####  Executive Summary/Description of the Project (75 to 100 words): 
 Write here
@@ -25,73 +25,73 @@ Write here
 </details>
 
 ####  List of Names of Students Involved in Project (first and last names and separate members by a comma):
-First Last, One Two
+Arthur Gaudio, Ron Dagaev, Shiv Mohindru, Newkarin Rai
 
 ####  Planned contact email for the [Expo submission form](https://appliedtechnology.humber.ca/shows/past-shows/advanced-manufacturing-projects/advanced-manufacturing-student-submission-form.html)
-example_at_example_dot_com
+shiv.mohindru@gmail.com
 
 ####  For each individual student state whether they have a complete parts kit, a multimeter, what development platform they have, what sensors/effectors they have along with system Requirements (List what sensors/effectors are to do), functionalty of prototype/describe any unsoldered connections.
-Student A:
-- [ ] Complete parts kit
+Student A: Arthur Gaudio
+- [x] Complete parts kit
 - [ ] Multimeter
 - Development platform: Broadcom single board computer
 - Sensor/effector 1:
-  - Device name:
-  - Product page (e.g. Sparkfun, Adafruit, etc.):
-  - Purchase page (e.g. DigiKey):
-  - I2C address:
-  - DEV_ID:
-  - Additional device specific components: 
-  - Additional device specific connections in addition to or instead of Qwiic cable: 
-  - Current hardware operational status:
+  - Device name: VCNL 4040 - Proximity and Lux Sensor
+  - Product page (e.g. Sparkfun, Adafruit, etc.): https://www.digikey.ca/en/products/detail/adafruit-industries-llc/4161/10385108
+  - Purchase page (e.g. DigiKey): https://www.digikey.ca/en/products/detail/adafruit-industries-llc/4161/10385108
+  - I2C address: 0x60
+  - DEV_ID: 0x01
+  - Additional device specific components: None strictly required
+  - Additional device specific connections in addition to or instead of Qwiic cable: Can be connected directly via I²C pins (SDA, SCL, VIN, GND).
+  - Current hardware operational status: Perfect State
 
-Student B:
-- [ ] Complete parts kit
+Student B: Ron Dagaev
+- [x] Complete parts kit
 - [ ] Multimeter
 - Development platform: Broadcom single board computer
 - Sensor/effector 2:
-  - Device name:
-  - Product page (e.g. Sparkfun, Adafruit, etc.):
-  - Purchase page (e.g. DigiKey):
-  - I2C address:
-  - DEV_ID:
-  - Additional device specific components: 
-  - Additional device specific connections in addition to or instead of Qwiic cable: 
-  - Current hardware operational status:
+  - Device name: Adafruit VL6180X Time-of-Flight Micro LIDAR Distance Sensor (short-range ranging sensor)
+  - Product page (e.g. Sparkfun, Adafruit, etc.): https://www.adafruit.com/product/3316
+  - Purchase page (e.g. DigiKey): https://www.amazon.ca/dp/B01N0ODI3Q?ref=ppx_yo2ov_dt_b_fed_asin_title
+  - I2C address: 0x29
+  - DEV_ID: 0xB4
+  - Additional device specific components: Pull-up resistors for I²C (often already included on the breakout board). 3.3 V or 5 V supply (the breakout has onboard regulator + level shifting, so it works with both).
+  - Additional device specific connections in addition to or instead of Qwiic cable: Solder connections directly
+  - Current hardware operational status: Perfect State
 
-Student C:
-- [ ] Complete parts kit
+Student C: Newkarin Rai
+- [x] Complete parts kit
 - [ ] Multimeter
 - Development platform: Broadcom single board computer
 - Sensor/effector 3:
-  - Device name:
-  - Product page (e.g. Sparkfun, Adafruit, etc.):
-  - Purchase page (e.g. DigiKey):
-  - I2C address:
-  - DEV_ID:
-  - Additional device specific components: 
-  - Additional device specific connections in addition to or instead of Qwiic cable: 
-  - Current hardware operational status:
+  - Device name: BOARD GPS HAT PI A+/B+/PI 2
+  - Product page (e.g. Sparkfun, Adafruit, etc.): https://www.digikey.ca/en/products/detail/adafruit-industries-llc/2324/5356876
+  - Purchase page (e.g. DigiKey): https://www.digikey.ca/en/products/detail/adafruit-industries-llc/2324/5356876
+  - I2C address: Not applicable
+  - DEV_ID: Not applicable
+  - Additional device specific components: CR1220 coin-cell battery for RTC, optional external antenna via u.FL connector
+  - Additional device specific connections in addition to or instead of Qwiic cable: 2×20 GPIO header soldering required, UART serial interface (TX/RX), PPS on GPIO4, Fix status LED
+  - Current hardware operational status: 
 
-Student D:
-- [ ] Complete parts kit
+Student D: Shiv Mohindru
+- [x] Complete parts kit
 - [ ] Multimeter
 - Development platform: Broadcom single board computer
 - Sensor/effector 4:
-  - Device name:
-  - Product page (e.g. Sparkfun, Adafruit, etc.):
-  - Purchase page (e.g. DigiKey):
-  - I2C address:
-  - DEV_ID:
-  - Additional device specific components: 
-  - Additional device specific connections in addition to or instead of Qwiic cable: 
-  - Current hardware operational status:
+  - Device name: Basic Fingerprint Sensor With Socket Header Cable
+  - Product page (e.g. Sparkfun, Adafruit, etc.): https://www.adafruit.com/product/4690
+  - Purchase page (e.g. DigiKey): https://www.adafruit.com/product/4690
+  - I2C address: N/A (serial communication, no I²C device ID)
+  - DEV_ID: N/A (serial communication, no I²C device ID)
+  - Additional device specific components: Socket header cable included (for easy connection), high-powered DSP chip for on-board image processing; no extra parts required 
+  - Additional device specific connections in addition to or instead of Qwiic cable: Connect via TTL serial (RX/TX and power), typically uses 4 wires (power, ground, TX, RX)
+  - Current hardware operational status: Perfect State
 
 ####  GitHub repository link(s):
-[Example link - ezpark](https://github.com/AkashSingh8137/ezpark)
+[SmartFoodTruck Tracker Repository](https://github.com/ShivMohindruN01558245/SmartFoodTruckTracker/tree/master)
 
 ####  Google Play App download link:
-[Example link - EZPARK](https://play.google.com/store/apps/details?id=ca.ezlock.it.ezpark&pli=1)
+[SmartFoodTruck Tracker App Download](https://play.google.com/store/apps/details?id=ca.ezlock.it.ezpark&pli=1)
 
 #### Hours per student:
 $14\*3=42$ in class hours, $14\*3=42+$ outside of class.
