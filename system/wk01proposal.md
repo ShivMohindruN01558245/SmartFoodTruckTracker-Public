@@ -107,8 +107,47 @@ Creation of a Prototype that is not to be left powered unattended. Keeping safet
 
 ####  Design approach:
 ```mermaid
-flowchart LR;RaspberryPi<-->Firebase;Firebase<-->Android;
-RaspberryPi<-.->Bluetooth;Bluetooth<-.->Android;Arduino<-->RaspberryPi;Arduino--->Stepper; LoadCellHX711--->RaspberryPi; RaspberryPi--->240x320LCD;RaspberryPi--->Relay;Relay--->Solenoid;
+flowchart LR
+  %% Design approach: Smart Food Truck Tracker
+
+  subgraph Truck [Food Truck]
+    RPi[Raspberry Pi]
+    GPS[GPS Sensor]
+    PROX[Prox/Lux Sensor]
+    FP[Fingerprint Sensor]
+    ToF[Time of Flight Sensor]
+    LCD[Optional 240x320 LCD]
+    NET[LTE/5G or Wi-Fi]
+    GPS --> RPi
+    PROX --> RPi
+    FP --> RPi
+    ToF --> RPi
+    RPi --> LCD
+    NET --- RPi
+  end
+
+  subgraph Firebase [Firebase Cloud]
+    Auth[Auth]
+    DB[Firestore or Realtime DB]
+    Funcs[Cloud Functions]
+    FCM[Cloud Messaging]
+    Auth --> DB
+    DB --> Funcs
+    Funcs --> FCM
+  end
+
+  subgraph App [Android App]
+    AppNode[Smart Food Truck App]
+    Maps[Google Maps SDK]
+    AppNode --> Maps
+  end
+
+  %% Data flows
+  RPi -->|upload location + status| DB
+  AppNode <--> |read/write| DB
+  FCM --> |push notifications| AppNode
+  AppNode -->|sign in| Auth
+  Funcs -. geofence or alerts .-> DB
 ```
 ####  Mandate: 
 Self funded (unless a sponsor has contractually agreed to contribute).
