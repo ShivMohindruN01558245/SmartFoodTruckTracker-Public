@@ -1,7 +1,7 @@
 # CENG 355 Project Name
 Title Page (1st odd page not numbered, X.0 sections begin on odd pages, otherwise double sided and numbered)  
 ## Declaration of Joint Authorship   
-[Declaration of Joint Authorship](hardware/Declaration_of_Authorship.md)
+[Declaration of Joint Authorship](../hardware/Declaration_of_Authorship.md)
 [^1]: Technology Report Guidelines. OACETT, Revised September 2022. Available at: https://www.oacett.org/getmedia/5ad707d7-f472-4b24-a7fe-f34e270b0c41/2022_TR_Guidelines_-_Updated_Version_-_Sept_2022.pdf
 ## Proposal/Project Specifications   
 [Link to proposal](wk01proposal.md).   
