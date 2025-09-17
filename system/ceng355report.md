@@ -84,7 +84,7 @@ Insert from proposal.
 ### 3.3 Deliverable 3      
 [Mobile Deliverable 3](../docs/deliverable3/StreetEatsInnovators_SmartFoodTruck_Group3_Deliverable_3.pdf)   
 ### 3.4 Deliverable 4      
-[Mobile Deliverable 4](../docs/deliverable4/.pdf)   
+[Mobile Deliverable 4](../docs/deliverable4/StreetEatsInnovators_SmartFoodTruck_Group3_Deliverable_4.pdf)   
 ### 3.4 Deliverable 5      
 [Mobile Deliverable 5](../docs/deliverable5/StreetEatzInnovators_SmartFoodTruckTracker_Deliverable5_Presentation.pdf)   
 
