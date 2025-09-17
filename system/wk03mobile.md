@@ -10,7 +10,7 @@ The key issue remains related to hardware substitution. As noted in the hardware
 ## Financial
 ### Expenditures since previous report
 
-Parts kits (x4): ~$400 CAD (~$100 Each)
+Parts kits (x4): ~$400 CAD (Approx. $100 Each)
 Sensors (fingerprint, proximity, time-of-flight, gps): ~$132 CAD
 Miscellaneous components: ~$50 CAD
 
