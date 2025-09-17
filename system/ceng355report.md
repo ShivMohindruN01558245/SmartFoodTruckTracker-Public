@@ -68,13 +68,13 @@ Insert from proposal.
 
 ## 2.0 Hardware Development Platform Report/Build Instructions   
 ### 2.1 Student One/A
-[Hardware report](../hardware/Arthur_Gaudio/Build_Instructions_VCNL4040_Arthur_Gaudio.pdf)   
+[Arthur Gaudio - Hardware Report](../hardware/Arthur_Gaudio/Build_Instructions_VCNL4040_Arthur_Gaudio.pdf)   
 ### 2.2 Student Two/B   
-[Hardware report](../hardware/Newkarin_Rai/NewkarinR-RGB Keypad.md)   
+[Newkarin Rai - Hardware Report](../hardware/Newkarin_Rai/NewkarinR-RGB_Keypad.md)   
 ### 2.3 Student Three/C   
-[Hardware report](../hardware/Shiv_Mohindru/ceng317report_ShivMohindru.md)   
+[Shiv Mohindru - Hardware Report](../hardware/Shiv_Mohindru/ceng317report_ShivMohindru.md)   
 ### 2.4 Student Four/D   
-[Hardware report](../hardware/Ron_Dagaev/Build_Instructions_VL06180X_Ron_Dagaev.docx)   
+[Ron Dagaev - Hardware Report](../hardware/Ron_Dagaev/Build_Instructions_VL06180X_Ron_Dagaev.docx)   
   
 ## 3.0 Mobile Application Report   
 ### 3.1 Deliverable 1
