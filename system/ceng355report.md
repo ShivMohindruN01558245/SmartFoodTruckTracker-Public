@@ -61,32 +61,32 @@ Insert from proposal.
 ### 1.1 Background   
 ### 1.2 Project Requirements and Specifications   
 ### 1.3 Project Schedule   
-![Gantt Chart 1](hardware/Gantt_Charts/gantt_1.png)
-![Gantt Chart 2](hardware/Gantt_Charts/gantt_2.png)
-![Gantt Chart 3](hardware/Gantt_Charts/gantt_3.png)
+![Gantt Chart 1](SmartFoodTruckTracker/hardware/Gantt_Charts/gantt_1.png)
+![Gantt Chart 2](SmartFoodTruckTracker/hardware/Gantt_Charts/gantt_2.png)
+![Gantt Chart 3](SmartFoodTruckTracker/hardware/Gantt_Charts/gantt_3.png)
 ###### Figure 1: Gantt Chart     
 
 ## 2.0 Hardware Development Platform Report/Build Instructions   
 ### 2.1 Student One/A
-[Hardware report](hardware/Arthur_Gaudio/Build_Instructions_VCNL4040_Arthur_Gaudio.pdf)   
+[Hardware report](SmartFoodTruckTracker/hardware/Arthur_Gaudio/Build_Instructions_VCNL4040_Arthur_Gaudio.pdf)   
 ### 2.2 Student Two/B   
-[Hardware report](hardware/Newkarin_Rai/NewkarinR-RGB Keypad.md)   
+[Hardware report](SmartFoodTruckTracker/hardware/Newkarin_Rai/NewkarinR-RGB Keypad.md)   
 ### 2.3 Student Three/C   
-[Hardware report](hardware/Shiv_Mohindru/ceng317report_ShivMohindru.md)   
+[Hardware report](SmartFoodTruckTracker/hardware/Shiv_Mohindru/ceng317report_ShivMohindru.md)   
 ### 2.4 Student Four/D   
-[Hardware report](hardware/Ron_Dagaev/Build_Instructions_VL06180X_Ron_Dagaev.docx)   
+[Hardware report](SmartFoodTruckTracker/hardware/Ron_Dagaev/Build_Instructions_VL06180X_Ron_Dagaev.docx)   
   
 ## 3.0 Mobile Application Report   
 ### 3.1 Deliverable 1
-[Mobile Deliverable 1](docs/deliverable1/StreetEatsInnovators_SmartFoodTruck_Group3_Deliverable_1.pdf)   
+[Mobile Deliverable 1](SmartFoodTruckTracker/docs/deliverable1/StreetEatsInnovators_SmartFoodTruck_Group3_Deliverable_1.pdf)   
 ### 3.2 Deliverable 2      
-[Mobile Deliverable 2](docs/deliverable2/StreetEatsInnovators_SmartFoodTruck_Group3_Deliverable_2.pdf)   
+[Mobile Deliverable 2](SmartFoodTruckTracker/docs/deliverable2/StreetEatsInnovators_SmartFoodTruck_Group3_Deliverable_2.pdf)   
 ### 3.3 Deliverable 3      
-[Mobile Deliverable 3](docs/deliverable3/StreetEatsInnovators_SmartFoodTruck_Group3_Deliverable_3.pdf)   
+[Mobile Deliverable 3](SmartFoodTruckTracker/docs/deliverable3/StreetEatsInnovators_SmartFoodTruck_Group3_Deliverable_3.pdf)   
 ### 3.4 Deliverable 4      
-[Mobile Deliverable 4](docs/deliverable4/.pdf)   
+[Mobile Deliverable 4](SmartFoodTruckTracker/docs/deliverable4/.pdf)   
 ### 3.4 Deliverable 5      
-[Mobile Deliverable 5](docs/deliverable5/StreetEatzInnovators_SmartFoodTruckTracker_Deliverable5_Presentation.pdf)   
+[Mobile Deliverable 5](SmartFoodTruckTracker/docs/deliverable5/StreetEatzInnovators_SmartFoodTruckTracker_Deliverable5_Presentation.pdf)   
 
 ## 4.0 Integration   
 ### 4.1 Enterprise Wireless Connectivity   
