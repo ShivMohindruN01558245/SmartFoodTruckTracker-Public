@@ -1,7 +1,7 @@
 # CENG 355 Project Name
 Title Page (1st odd page not numbered, X.0 sections begin on odd pages, otherwise double sided and numbered)  
 ## Declaration of Joint Authorship   
-Insert here.[^1]
+[Declaration of Joint Authorship](hardware/Declaration_of_Authorship.md)
 [^1]: Technology Report Guidelines. OACETT, Revised September 2022. Available at: https://www.oacett.org/getmedia/5ad707d7-f472-4b24-a7fe-f34e270b0c41/2022_TR_Guidelines_-_Updated_Version_-_Sept_2022.pdf
 ## Proposal/Project Specifications   
 [Link to proposal](wk01proposal.md).   
@@ -66,13 +66,13 @@ Insert Gantt Chart.
 
 ## 2.0 Hardware Development Platform Report/Build Instructions   
 ### 2.1 Student One/A
-[Hardware report](hardware/1a.md)   
+[Hardware report](hardware/Arthur_Gaudio/Build_Instructions_VCNL4040_Arthur_Gaudio.pdf)   
 ### 2.2 Student Two/B   
-[Hardware report](hardware/2b.md)   
+[Hardware report](hardware/Newkarin_Rai/NewkarinR-RGB Keypad.md)   
 ### 2.3 Student Three/C   
-[Hardware report](hardware/3c.md)   
+[Hardware report](hardware/Shiv_Mohindru/ceng317report_ShivMohindru.md)   
 ### 2.4 Student Four/D   
-[Hardware report](hardware/4d.md)   
+[Hardware report](hardware/Ron_Dagaev/name)   
   
 ## 3.0 Mobile Application Report   
 ### 3.1 Deliverable 1
