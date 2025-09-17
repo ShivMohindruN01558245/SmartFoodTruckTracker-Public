@@ -145,7 +145,7 @@ flowchart LR
   %% Data flows
   RPi -->|upload location + status| DB
   AppNode <--> |read/write| DB
-  FCM --> |push notifications| AppNode
+  FCM --> AppNode
   AppNode -->|sign in| Auth
   Funcs -. geofence or alerts .-> DB
 ```
