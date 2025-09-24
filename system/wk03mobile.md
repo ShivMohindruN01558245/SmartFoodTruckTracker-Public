@@ -10,11 +10,11 @@ The key issue remains related to hardware substitution. As noted in the hardware
 ## Financial
 ### Expenditures since previous report
 
-Parts kits (x4): ~$400 CAD (Approx. $100 Each)
-Sensors (fingerprint, proximity, time-of-flight, gps): ~$132 CAD
-Miscellaneous components: ~$50 CAD
+Parts kits (x4): ~$400 CAD (Approx. $100 Each)   
+Sensors (fingerprint, proximity, time-of-flight, gps): ~$132 CAD   
+Miscellaneous components: ~$50 CAD   
 
 ### Planned future expenses
-GPS tracker module: ~$45 CAD 
-Materials for food truck replica (presentation/demo): ~$100 CAD 
-PCB prototyping and enclosure printing costs: TBD (likely under $100 CAD combined)
+GPS tracker module: ~$45 CAD   
+Materials for food truck replica (presentation/demo): ~$100 CAD   
+PCB prototyping and enclosure printing costs: TBD (likely under $100 CAD combined)   
