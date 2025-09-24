@@ -10,8 +10,8 @@ Student C writes here
 Parts kits (x4): ~$400 CAD (Approx. $100 Each) Sensors (fingerprint, proximity, time-of-flight, gps): ~$132 CAD Miscellaneous components: ~$50 CAD
 
 WEEK 4 Purchase: 
-~ GPS HAT - $43.63 CAD: https://www.digikey.ca/en/products/detail/adafruit-industries-llc/2324/5356876
-~ ANALOG TO DIGITAL (ADC) - $14.50 CAD: https://www.digikey.ca/en/products/detail/adafruit-industries-llc/1083/4990763 
+~ GPS HAT - $43.63 CAD: https://www.digikey.ca/en/products/detail/adafruit-industries-llc/2324/5356876   
+~ ANALOG TO DIGITAL (ADC) - $14.50 CAD: https://www.digikey.ca/en/products/detail/adafruit-industries-llc/1083/4990763   
 
 
 
