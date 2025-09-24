@@ -1,6 +1,12 @@
 # Database Status Update
 ## Recent and current progress
-Student C writes here
+So far, Database is up to date and running containing the following: 
+* User information
+* Truck information
+* feedback provided by the users
+* Incoming orders
+* Payment method
+TO BE CONTIUNED.
 ## Problems and hyperlinks/urls to potential solutions
 Student C writes here
 ## Financial
