@@ -6,7 +6,7 @@ Title Page (1st odd page not numbered, X.0 sections begin on odd pages, otherwis
 ## Proposal/Project Specifications   
 [Link to proposal](wk01proposal.md).   
 ## Executive Summary   
-Insert from proposal.     
+SmartFoodTruck Tracker is a low-cost IoT system that lets customers and staff see a food truck’s live location and operating status in real time. A Raspberry Pi collects GPS, proximity/light, and short-range distance data and authenticates the operator by fingerprint, then publishes to Firebase. Cloud Functions manage geofences and push notifications, and the Android app shows map position, status, and basic controls. The project will deliver an expo-ready prototype with documented safety limits (≤20 W, ≤45 VDC) and a first-pass PCB. Demos target campus Wi-Fi with the app running on a physical phone.
 
 ## Table of Contents
 
