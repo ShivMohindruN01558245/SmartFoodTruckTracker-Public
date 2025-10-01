@@ -3,7 +3,7 @@
 - Present in person in a safe manner for the duration of the class: glasses, no food/drink, etc.
 - Hardware and any other project equipment present.
 ## Last week
-- Feedback:   
+- Feedback: consider something like the GeeekPi 40-pin GPIO 1 to 2 Expansion Board   
 ## This week
 - Working on status update [wk05connectivity.md](wk05connectivity.md) by student D on behalf of the group due the night before next class.
 - Mention which of your sensors/effectors have built in I2C bus pull-up resistors and whether they can be easily disconnected.
