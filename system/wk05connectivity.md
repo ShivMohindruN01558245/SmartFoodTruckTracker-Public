@@ -1,7 +1,7 @@
 # Hardware Connectivity Status Update
 ## Recent and current progress
 - Verified the Pi is on 2.4 GHz-capable Wi-Fi and can obtain an IP address on campus. The network used is eduguest for the connectivity between the database and the raspberrypi.
-- Currently the connection between the database and the sensors in the pi is not fully completed yet, but the group is currently working on this fix right now.
+- Currently the connection between the database and the sensors in the pi is not fully completed yet, but the group is currently working on this in this week.
 - Android App prep + Firebase test: we will use Rai's android phone for the demo.
 - Enclosure being designed this week: using AutoDesk Inventor Professional for the 3D print design
 ## Problems and hyperlinks/urls to potential solutions
