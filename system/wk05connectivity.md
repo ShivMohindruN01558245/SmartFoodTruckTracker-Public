@@ -26,6 +26,7 @@
 - **Misc. electronics (breadboards, wiring, headers)** — **~$25 CAD**
 
 ### Planned future expenses
+- **GeeekPi 40-pin GPIO 1 to 2 Expansion Board** — **~$20 CAD**
 - **Parts kits (x4)** — ~**$400 CAD** (≈$100 each)
 - **Extra sensors for redundancy/testing** — ~**$100 CAD**
 - **Misc. components** — ~**$50 CAD**
