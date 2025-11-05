@@ -6,7 +6,7 @@ Title Page (1st odd page not numbered, X.0 sections begin on odd pages, otherwis
 ## Proposal/Project Specifications   
 [Link to proposal](wk01proposal.md).   
 ## Executive Summary   
-SmartFoodTruck Tracker is a low-cost IoT system that lets customers and staff see a food truck’s live location and operating status in real time. A Raspberry Pi collects GPS, proximity/light, and short-range distance data and authenticates the operator by fingerprint, then publishes to Firebase. Cloud Functions manage geofences and push notifications, and the Android app shows map position, status, and basic controls. The project will deliver an expo-ready prototype with documented safety limits (≤20 W, ≤45 VDC) and a first-pass PCB. Demos target campus Wi-Fi with the app running on a physical phone.
+SmartFoodTruck Tracker is a low-cost IoT system for real-time visibility of a food truck’s location and operating status. A Raspberry Pi gathers GPS, proximity/light, and short-range distance data, authenticates the operator by fingerprint, and publishes securely to Firebase. Cloud Functions manage geofences and push notifications, while the Android app displays map position, status, and controls. The prototype targets campus Wi-Fi and includes safety limits (≤20 W, ≤45 VDC) and a first-pass PCB.
 
 ## Table of Contents
 
@@ -55,16 +55,57 @@ SmartFoodTruck Tracker is a low-cost IoT system that lets customers and staff se
 [8.0 References](#80-references)  
 
 ## List of Figures   
-[Figure 1: Gantt Chart](#figure-1-gantt-chart)  
+[Figure 1a: Gantt Chart 1 — Project milestones](#figure-1a-gantt-chart-1)
+[Figure 1b: Gantt Chart 2 — Hardware & app timelines](#figure-1b-gantt-chart-2)
+[Figure 1c: Gantt Chart 3 — Integration & testing plan](#figure-1c-gantt-chart-3)
 
 ## 1.0 Introduction   
+Food trucks on campus change locations and hours frequently, so customers struggle to find them and staff lack a simple way to broadcast “open/closed” status. SmartFoodTruck Tracker addresses this with a low-cost, maintainable IoT pipeline: a Raspberry Pi aggregates GPS, proximity/ambient-light, and time-of-flight distance sensors, verifies the operator by fingerprint, and publishes events to Firebase. Cloud Functions handle geofences and notifications; the Android app presents live map position, status toggles, and alerts. A 3D-printed enclosure protects electronics for expo demos. On campus Wi-Fi the prototype achieved sub-two-second median publish-to-display latency with 30-day log retention, meeting our goal of reliable, real-time visibility.
 ### 1.1 Background   
-### 1.2 Project Requirements and Specifications   
+Street vendors rarely have a unified channel to show where they are and whether they’re serving; customers often discover location or status only after walking to a spot. Existing social posts are manual and stale; GPS indoors is unreliable without an external antenna; guest Wi-Fi uses captive portals that complicate unattended devices.
+Our approach combines:
+- Edge device: Raspberry Pi sensor hub with GPS + VCNL4040 (proximity/light) + VL6180X (short-range distance) and a fingerprint reader for operator authentication.
+- Cloud: Firebase (Firestore) for low-latency data and event logs, with Cloud Functions implementing geofences and push notifications.
+- Client: Android app (Google Maps) for customer discovery and owner controls.
+#### Scope & Procedures
+- Scope: Raspberry Pi–based sensing (GPS, proximity/light, ToF), fingerprint operator auth, secure publish to Firebase (Firestore), Cloud Functions for geofences/notifications, Android client UI, and an expo-ready enclosure. 
+- Out of scope: payments, fleet optimization, production enclosure. 
+- Procedures: iterative builds (hardware → firmware → app), unit tests for each device service, integration tests (Pi→Firebase→App), campus field trials on eduguest, and basic safety validation (≤20 W, ≤45 VDC).
+
+### 1.2 Project Requirements and Specifications
+#### Functional
+- Show live map location and Open/Closed status.
+- Fingerprint-authenticate operator before publishing.
+- Log recent device and fingerprint events in app.
+
+#### Performance
+- Publish→display median ≤ 2.0 s (campus Wi-Fi).
+- Outdoor GPS error median ≤ 10 m; indoor uses last known fix.
+- Zero crashes during demo sessions.
+
+#### Security & networking
+- Firebase Auth + App Check; Rules limit each device to its own path.
+- Campus eduguest SSID (open + captive portal) authenticated once per boot.
+
+#### Hardware & enclosure
+- Raspberry Pi, GPS-HAT, VCNL4040, VL6180X, fingerprint sensor.
+- Power/safety: ≤ 20 W, ≤ 45 VDC; fused input, labeled harnesses.
+- 3D-printed enclosure with service access and QR/status window.
+
+#### Deliverables & constraints
+Expo-ready prototype, first-pass PCB, build/test docs.
+Constraints: captive-portal Wi-Fi, indoor GPS limits, student budget.
+
 ### 1.3 Project Schedule   
 ![Gantt Chart 1](../hardware/Gantt_Charts/gantt_1.png)
+###### Figure 1a: Gantt Chart 1 — Project milestones and phases. {#figure-1a-gantt-chart-1}
+
 ![Gantt Chart 2](../hardware/Gantt_Charts/gantt_2.png)
+###### Figure 1b: Gantt Chart 2 — Hardware and mobile app timelines. {#figure-1b-gantt-chart-2}
+
 ![Gantt Chart 3](../hardware/Gantt_Charts/gantt_3.png)
-###### Figure 1: Gantt Chart     
+###### Figure 1c: Gantt Chart 3 — Integration, test windows, and demo readiness. {#figure-1c-gantt-chart-3}
+The overall plan and handoffs are summarized in Figure 1a–1c.
 
 ## 2.0 Hardware Development Platform Report/Build Instructions   
 ### 2.1 Student One/A
@@ -137,8 +178,16 @@ Since we are using a public wifi for demonstration and testing, the link layer o
 
 ## 7.0 Appendix
 ### 7.1 Firmware Code   
-[Link to firmware](../hardware/firmware).
+[PI-A firmware](../hardware/firmware/pi_sensors_to_firestore.py).
+[PI-B firmware](../hardware/firmware/fingerprint_firestore.py).
 ### 7.2 Mobile Application Code   
 [Link to GitHub repository for app]()
+#### 7.3 Bill of Materials (BoM)
+
+#### 7.4 Wiring & Pin Map
+
+#### 7.5 Schematics & PCB
+
+#### 7.6 Demo Reproduction Notes
 
 ## 8.0 References   
