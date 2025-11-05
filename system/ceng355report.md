@@ -137,7 +137,7 @@ Since we are using a public wifi for demonstration and testing, the link layer o
 
 ## 7.0 Appendix
 ### 7.1 Firmware Code   
-[Link to firmware](hardware/firmware).
+[Link to firmware](../hardware/firmware).
 ### 7.2 Mobile Application Code   
 [Link to GitHub repository for app]()
 
