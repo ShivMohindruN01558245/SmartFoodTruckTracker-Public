@@ -1,4 +1,4 @@
-# CENG 355 Project Name
+# SmartFoodTruck Tracker: Real-Time IoT Tracker for Food Trucks
 Title Page (1st odd page not numbered, X.0 sections begin on odd pages, otherwise double sided and numbered)  
 ## Declaration of Joint Authorship   
 [Declaration of Joint Authorship](../hardware/Declaration_of_Authorship.md)
@@ -90,12 +90,45 @@ SmartFoodTruck Tracker is a low-cost IoT system that lets customers and staff se
 
 ## 4.0 Integration   
 ### 4.1 Enterprise Wireless Connectivity   
+We connect the Raspberry Pi to the campus guest SSID “eduguest”. This network is open (no 802.1X), but presents a short captive-portal step after boot. Operators complete that quick authentication once per power cycle; afterwards DHCP and DNS resolve immediately and the Pi stays online without issues.
 ### 4.2 Database Configuration   
+We use Firebase Cloud Firestore (Native mode). Each physical unit has a document under devices/{deviceId} (deviceId for our prototype is pi-smart-truck) with two subcollections that store event logs:
+#### Collections
+devices/{deviceId}/fingerprint-read/{eventId} — successful fingerprint matches
+{
+  "device": "pi-smart-truck",
+  "type": "match",
+  "status": "ok",
+  "finger_id": 1,
+  "confidence": 113,
+  "iso": "2025-10-29T17:14:53+00:00",
+  "ts": <Firestore Timestamp>
+}
+devices/{deviceId}/readings/{eventId} — match attempts and general status events
+{
+  "device": "pi-smart-truck",
+  "type": "match",
+  "status": "no_match",
+  "result": "NOTFOUND",
+  "iso": "2025-10-29T16:59:19+00:00",
+  "ts": <Firestore Timestamp>
+}
+#### Indexes & retention
+- Single-field index on ts (descending) for time-ordered queries in both subcollections.
+- TTL on ts (e.g., 30 days) to control storage/cost while keeping recent audit history.
+- We store both an ISO string (iso) for human-readable logs and a server timestamp (ts) for ordering/TTL.
+#### Access pattern
+- Devices create event docs under their own subcollections.
+- The Android app listens to the latest fingerprint-read and readings docs (order by ts desc, limit 25) to update UI and notifications.
 ### 4.3 Network and Security Considerations   
+Since we are using a public wifi for demonstration and testing, the link layer on eduguest is open, so confidentiality/integrity is an issue, however Android uses Firebase Auth and App Check to make sure the data stays safe.
 ### 4.4 Unit Testing   
 ### 4.5 Production Testing   
 ### 4.6 Sustainability Considerations
 ### 4.7 Challenges/Problems   
+- GPS unreliable indoors and without an external antenna.
+- WPA2-Enterprise quirks (cert chain & time drift causing auth failures).
+- Python 3.9 EOL warnings on the Pi; dependency pinning friction.
 ### 4.8 Solutions   
 
 ## 5.0 Results and Discussion   
