@@ -28,14 +28,14 @@ describe the section or subsection content?
 *The situation with the Body of our report is... Needs a dedicated subsection: methodology exists across 4.x (hardware, data path, auth, testing) and will be consolidated into a short “Methodology” block for clarity.*
 
 - [ ] 8. Does the Body include recent research findings?
-*The situation with the Body of our report is... Not acquired yet: project still ongoing*
+*It does not.*
 
 - [ ] 9. Does the Body include results/data from the study?
-*The situation with the Body of our report is... Not acquired yet: project still ongoing*
+*We do not have a study, but we have data from the app and database which comes from the sensors.*
 
 - [x] 10. Are illustrations, tables, diagrams and charts clearly drawn, labelled and
 Numbered?
-*The situation with our diagrams is... We haven't uploaded all of these yet. However, the ones present in the report are correctly labelled and numbered*
+*We haven't uploaded all of these yet. However, the ones present in the report are correctly labelled and numbered*
 
 - [ ] 11. Is each Conclusion, and if applicable, each Recommendation, stated in a
 separate paragraph and in a positive way?
