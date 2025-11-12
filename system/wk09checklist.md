@@ -41,8 +41,7 @@ Numbered?
 separate paragraph and in a positive way?
 *The situation with our Conclusion is... Incomplete: our project is not finalized yet*
 
-- [ ] 12. Are the References/Bibliography complete?
-*The situation with our References is... Incomplete: currently only OACETT. We’ll add sensor/GNSS datasheets, Firebase Auth/Firestore/App Check/Cloud Functions docs, and any reused diagrams/tutorials, formatted consistently (APA/IEEE).*
+- [x] 12. Are the References/Bibliography complete?
 
 - [ ] 13. Do the Appendices support the study?
 *The situation with our Appendices is we're currently working on it, it should be done by next week.*
