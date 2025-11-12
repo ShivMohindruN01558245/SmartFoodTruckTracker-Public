@@ -2,7 +2,7 @@
 Title Page (1st odd page not numbered, X.0 sections begin on odd pages, otherwise double sided and numbered)  
 ## Declaration of Joint Authorship   
 [Declaration of Joint Authorship](../hardware/Declaration_of_Authorship.md)
-[^1]: Technology Report Guidelines. OACETT, Revised September 2022. Available at: https://www.oacett.org/getmedia/5ad707d7-f472-4b24-a7fe-f34e270b0c41/2022_TR_Guidelines_-_Updated_Version_-_Sept_2022.pdf
+
 ## Proposal/Project Specifications   
 [Link to proposal](wk01proposal.md).   
 ## Executive Summary   
@@ -64,7 +64,7 @@ Food trucks on campus change locations and hours frequently, so customers strugg
 ### 1.1 Background   
 Street vendors rarely have a unified channel to show where they are and whether they’re serving; customers often discover location or status only after walking to a spot. Existing social posts are manual and stale; GPS indoors is unreliable without an external antenna; guest Wi-Fi uses captive portals that complicate unattended devices.
 Our approach combines:
-- Edge device: Raspberry Pi sensor hub with GPS + VCNL4040 (proximity/light) + VL6180X (short-range distance) and a fingerprint reader for operator authentication.
+- Edge device: Raspberry Pi sensor hub with GPS[^2] + VCNL4040[^3] (proximity/light) + VL6180X[^4] (short-range distance) and a fingerprint reader for operator authentication.
 - Cloud: Firebase (Firestore) for low-latency data and event logs, with Cloud Functions implementing geofences and push notifications.
 - Client: Android app (Google Maps) for customer discovery and owner controls.
 #### Scope & Procedures
@@ -191,3 +191,8 @@ Since we are using a public wifi for demonstration and testing, the link layer o
 #### 7.6 Demo Reproduction Notes
 
 ## 8.0 References   
+
+[^1]: Technology Report Guidelines. OACETT, Revised September 2022. Available at: https://www.oacett.org/getmedia/5ad707d7-f472-4b24-a7fe-f34e270b0c41/2022_TR_Guidelines_-_Updated_Version_-_Sept_2022.pdf
+[^2]: GPS Hat Datasheet. Lady ada, Revised June 2025. Available at: https://cdn-learn.adafruit.com/downloads/pdf/adafruit-ultimate-gps-hat-for-raspberry-pi.pdf
+[^3]: VCNL4040 Datasheet. Bryan Siepert, Revised April 2025. Available at: https://cdn-learn.adafruit.com/downloads/pdf/adafruit-vcnl4040-proximity-sensor.pdf
+[^4]: VL6180x Datasheet. Lady ada, Revised September 2025. Available at: https://cdn-learn.adafruit.com/downloads/pdf/adafruit-vl6180x-time-of-flight-micro-lidar-distance-sensor-breakout.pdf
