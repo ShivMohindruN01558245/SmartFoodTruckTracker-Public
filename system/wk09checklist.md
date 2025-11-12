@@ -41,7 +41,8 @@ Numbered?
 separate paragraph and in a positive way?
 *The situation with our Conclusion is... Incomplete: our project is not finalized yet*
 
-- [x] 12. Are the References/Bibliography complete?
+- [ ] 12. Are the References/Bibliography complete?
+*Not yet - We started adding the references*
 
 - [ ] 13. Do the Appendices support the study?
 *The situation with our Appendices is we're currently working on it, it should be done by next week.*
