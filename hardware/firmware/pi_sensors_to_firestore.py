@@ -5,7 +5,7 @@ Pi Sensors ? Firebase Firestore uploader
 Reads: GPS HAT (NMEA over serial), VCNL4040 (I2C), VL6180X (I2C)
 Pushes samples to Firestore: devices/{DEVICE_ID}/readings/{auto-id}
 
-Author: (you) Arthur Gaudio - n01582002
+Author: Arthur Gaudio - n01582002
 Date: 2025-10-29
 """
 
