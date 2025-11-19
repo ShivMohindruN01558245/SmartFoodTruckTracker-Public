@@ -1,4 +1,4 @@
-package ca.streeteats.innovators.smartfoodtrucktracker.fragments;
+package ca.streeteats.innovators.smartfoodtrucktracker.models;
 
 import android.content.Context;
 import android.content.Intent;
