@@ -38,7 +38,7 @@ public class OwnerDashboardFragment extends Fragment {
     private SwitchMaterial switchStatus;
     private TextView tvStatusText;
     private LinearLayout activeOrdersContainer, llIncomingOrders;
-    private MaterialCardView cardMenuManagement, cardAnalytics, cardLocation, cardReviews, cardTruckInfo;
+    private MaterialCardView cardMenuManagement, cardAnalytics, cardLocation, cardReviews, cardTruckInfo, cardSensorReadings;
 
     // Add the new dynamic TextViews
     private TextView tvOrdersToday, tvTodaysRevenue;
@@ -108,6 +108,7 @@ public class OwnerDashboardFragment extends Fragment {
             cardLocation = view.findViewById(R.id.cardLocation);
             cardReviews = view.findViewById(R.id.cardReviews);
             cardTruckInfo = view.findViewById(R.id.cardTruckInfo);
+            cardSensorReadings = view.findViewById(R.id.cardSensorReadings);
 
             // Initialize the new dynamic TextViews
             llIncomingOrders = view.findViewById(R.id.ll_incoming_orders);
@@ -116,6 +117,7 @@ public class OwnerDashboardFragment extends Fragment {
 
             Log.d(TAG, "✅ All views initialized");
             Log.d(TAG, "llIncomingOrders: " + (llIncomingOrders != null ? "Found" : "Not found"));
+            Log.d(TAG, "cardSensorReadings: " + (cardSensorReadings != null ? "Found" : "Not found"));
 
             // Hide sample order card if it exists
             View sampleOrderCard = view.findViewById(R.id.sampleOrderCard);
@@ -139,7 +141,7 @@ public class OwnerDashboardFragment extends Fragment {
                 });
             }
 
-            // Navigation click listeners - RESTORED
+            // Navigation click listeners
             if (cardMenuManagement != null) {
                 cardMenuManagement.setOnClickListener(v -> {
                     try {
@@ -186,6 +188,19 @@ public class OwnerDashboardFragment extends Fragment {
 
             if (cardTruckInfo != null) {
                 cardTruckInfo.setOnClickListener(v -> showTruckInfoDialog());
+            }
+
+            // NEW: Sensor Readings navigation
+            if (cardSensorReadings != null) {
+                cardSensorReadings.setOnClickListener(v -> {
+                    try {
+                        Navigation.findNavController(v).navigate(R.id.nav_truck_readings);
+                        Log.d(TAG, "✅ Navigating to Truck Readings");
+                    } catch (Exception e) {
+                        Log.e(TAG, "Navigation error to sensor readings", e);
+                        Toast.makeText(getContext(), "Navigation error", Toast.LENGTH_SHORT).show();
+                    }
+                });
             }
 
             Log.d(TAG, "✅ All click listeners set up");
