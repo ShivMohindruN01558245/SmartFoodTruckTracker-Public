@@ -10,7 +10,7 @@
 SmartFoodTruck Tracker
 
 ####  Executive Summary/Description of the Project (75 to 100 words): 
-Write here
+SmartFoodTruck Tracker is a low-cost IoT system for real-time visibility of a food truck’s location and operating status. A Raspberry Pi gathers GPS, proximity/light, and short-range distance data, authenticates the operator by fingerprint, and publishes securely to Firebase. Cloud Functions manage geofences and push notifications, while the Android app displays map position, status, and controls. The prototype targets campus Wi-Fi and includes safety limits (≤20 W, ≤45 VDC) and a first-pass PCB.
 
 ####  Has this project been approved by all parties for posting (Y/N)?
 -  [x] Yes
