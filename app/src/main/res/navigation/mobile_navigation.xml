@@ -18,6 +18,13 @@
         tools:layout="@layout/fragment_analytics" />
 
     <fragment
+        android:id="@+id/nav_truck_readings"
+        android:name="ca.streeteats.innovators.smartfoodtrucktracker.fragments.owner.TruckReadingsFragment"
+        android:label="Truck Readings"
+        tools:layout="@layout/fragment_truck_readings" />
+
+
+    <fragment
         android:id="@+id/nav_owner_location"
         android:name="ca.streeteats.innovators.smartfoodtrucktracker.fragments.owner.LocationFragment"
         android:label="Location"
