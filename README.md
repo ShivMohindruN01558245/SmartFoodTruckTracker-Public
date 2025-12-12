@@ -1,9 +1,9 @@
 ## SmartFoodTruckTracker
 
-#[Newkarin Rai] - N01558307
-#[Shiv Mohindru] - N01558245
-#[Renz Jubran Abdul Baki] - N01556548
-#[Arya Ketankumar Patel] - N01540737
+#[Newkarin Rai] - 
+#[Shiv Mohindru] - 
+#[Renz Jubran Abdul Baki] - 
+#[Arya Ketankumar Patel] - 
 
 ![SmartFoodTruckTracker Logo](screenshots/smart_food_truck_tracker.png)
 
